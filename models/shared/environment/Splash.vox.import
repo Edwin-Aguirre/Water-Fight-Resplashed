@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://h65vvtwcv2cd"
+path="res://.godot/imported/Splash.vox-169671e22e882e4d616fea71bde83777.meshlib"
+
+[deps]
+
+source_file="res://models/shared/environment/Splash.vox"
+dest_files=["res://.godot/imported/Splash.vox-169671e22e882e4d616fea71bde83777.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

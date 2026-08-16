@@ -1,0 +1,18 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.Mesh"
+type="Mesh"
+uid="uid://ixnxoedeodo3"
+path="res://.godot/imported/Beach Umbrella.vox-e27f5e6ef3b4cd1f6780fefb74dc85ad.mesh"
+
+[deps]
+
+source_file="res://models/level_2/objects/Beach Umbrella.vox"
+dest_files=["res://.godot/imported/Beach Umbrella.vox-e27f5e6ef3b4cd1f6780fefb74dc85ad.mesh"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false
+FirstKeyframeOnly=true

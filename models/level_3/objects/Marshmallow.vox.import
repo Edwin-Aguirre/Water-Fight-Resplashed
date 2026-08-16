@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://cx2ghsm2ucwhj"
+path="res://.godot/imported/Marshmallow.vox-584c55951bd044cac29c9d33b7bbab57.meshlib"
+
+[deps]
+
+source_file="res://models/level_3/objects/Marshmallow.vox"
+dest_files=["res://.godot/imported/Marshmallow.vox-584c55951bd044cac29c9d33b7bbab57.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

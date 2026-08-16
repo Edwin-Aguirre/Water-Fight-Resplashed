@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://cuacmxterfiet"
+path="res://.godot/imported/Hat.vox-17e1ab45db40c890d2a45487ebd5c288.meshlib"
+
+[deps]
+
+source_file="res://models/shared/player/Hat.vox"
+dest_files=["res://.godot/imported/Hat.vox-17e1ab45db40c890d2a45487ebd5c288.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

@@ -1,0 +1,76 @@
+[gd_scene format=4 uid="uid://7cceiwevnvsf"]
+
+[ext_resource type="PackedScene" uid="uid://clk8xjuvpulef" path="res://scenes/shared/objects/static_object.tscn" id="1_uugfr"]
+[ext_resource type="MeshLibrary" uid="uid://be3qm734q5ecc" path="res://models/level_3/animals/Bug.vox" id="2_2f8he"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wcf2r"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_pk0gl"]
+_surfaces = [{
+"aabb": AABB(-0.1, 0, -0.2, 0.3, 0.1, 0.3),
+"attribute_data": PackedByteArray("vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/vKyx/7yssf+8rLH/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/"),
+"format": 34359738383,
+"material": SubResource("StandardMaterial3D_wcf2r"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 108,
+"vertex_data": PackedByteArray("zczMvc3MzD3NzMy9AAAAAM3MzD3NzMy9AAAAAM3MzD0AAAAAAAAAAM3MzD0AAAAAzczMvc3MzD0AAAAAzczMvc3MzD3NzMy9AAAAAM3MzD3NzEy+zczMPc3MzD3NzEy+zczMPc3MzD3NzMw9zczMPc3MzD3NzMw9AAAAAM3MzD3NzMw9AAAAAM3MzD3NzEy+zczMPc3MzD3NzMy9zcxMPs3MzD3NzMy9zcxMPs3MzD0AAAAAzcxMPs3MzD0AAAAAzczMPc3MzD0AAAAAzczMPc3MzD3NzMy9AAAAAAAAAAAAAAAAAAAAAAAAAADNzMy9zczMvQAAAADNzMy9zczMvQAAAADNzMy9zczMvQAAAAAAAAAAAAAAAAAAAAAAAAAAzczMPQAAAADNzMw9zczMPQAAAADNzEy+AAAAAAAAAADNzEy+AAAAAAAAAADNzEy+AAAAAAAAAADNzMw9zczMPQAAAADNzMw9zcxMPgAAAAAAAAAAzcxMPgAAAADNzMy9zczMPQAAAADNzMy9zczMPQAAAADNzMy9zczMPQAAAAAAAAAAzcxMPgAAAAAAAAAAzczMvc3MzD3NzMy9zczMvc3MzD0AAAAAzczMvQAAAAAAAAAAzczMvQAAAAAAAAAAzczMvQAAAADNzMy9zczMvc3MzD3NzMy9AAAAAM3MzD0AAAAAAAAAAM3MzD3NzMw9AAAAAAAAAADNzMw9AAAAAAAAAADNzMw9AAAAAAAAAAAAAAAAAAAAAM3MzD0AAAAAAAAAAM3MzD3NzEy+AAAAAM3MzD3NzMy9AAAAAAAAAADNzMy9AAAAAAAAAADNzMy9AAAAAAAAAADNzEy+AAAAAM3MzD3NzEy+zczMPc3MzD0AAAAAzczMPQAAAAAAAAAAzczMPQAAAADNzMw9zczMPQAAAADNzMw9zczMPc3MzD3NzMw9zczMPc3MzD0AAAAAzczMPc3MzD3NzEy+zczMPQAAAADNzEy+zczMPQAAAADNzMy9zczMPQAAAADNzMy9zczMPc3MzD3NzMy9zczMPc3MzD3NzEy+zcxMPs3MzD3NzMy9zcxMPgAAAADNzMy9zcxMPgAAAAAAAAAAzcxMPgAAAAAAAAAAzcxMPs3MzD0AAAAAzcxMPs3MzD3NzMy9AAAAAAAAAADNzMw9AAAAAM3MzD3NzMw9zczMPc3MzD3NzMw9zczMPc3MzD3NzMw9zczMPQAAAADNzMw9AAAAAAAAAADNzMw9zczMvQAAAAAAAAAAzczMvc3MzD0AAAAAAAAAAM3MzD0AAAAAAAAAAM3MzD0AAAAAAAAAAAAAAAAAAAAAzczMvQAAAAAAAAAAzczMPQAAAAAAAAAAzczMPc3MzD0AAAAAzcxMPs3MzD0AAAAAzcxMPs3MzD0AAAAAzcxMPgAAAAAAAAAAzczMPQAAAAAAAAAAAAAAAM3MzD3NzMy9zczMvc3MzD3NzMy9zczMvQAAAADNzMy9zczMvQAAAADNzMy9AAAAAAAAAADNzMy9AAAAAM3MzD3NzMy9zcxMPs3MzD3NzMy9zczMPc3MzD3NzMy9zczMPQAAAADNzMy9zczMPQAAAADNzMy9zcxMPgAAAADNzMy9zcxMPs3MzD3NzMy9zczMPc3MzD3NzEy+AAAAAM3MzD3NzEy+AAAAAAAAAADNzEy+AAAAAAAAAADNzEy+zczMPQAAAADNzEy+zczMPc3MzD3NzEy+/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA")
+}]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dg0f1"]
+points = PackedVector3Array(-9.790063e-06, 0, -0.2, -0.1, 0, -0.10000979, -9.790063e-06, 0.1, -0.2, 0.09998042, 0, -0.2, -0.1, 0.1, -0.10000979, -0.1, 0, -1.9580126e-05, 0.09998042, 0.1, -0.2, 0.20000002, 0, -0.10000979, -0.1, 0.1, -1.9580126e-05, -9.790063e-06, 0, 0.10000001, 0.20000002, 0.1, -0.10000979, 0.20000002, 0, -1.9580126e-05, -9.790063e-06, 0.1, 0.10000001, 0.09998042, 0, 0.10000001, 0.20000002, 0.1, -1.9580126e-05, 0.09998042, 0.1, 0.10000001)
+
+[sub_resource type="Animation" id="Animation_h03in"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FramedMeshInstance:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sf8y0"]
+resource_name = "bug"
+length = 2.0
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FramedMeshInstance:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0), Vector3(0, 0.4, 0), Vector3(0, 0.5, 0), Vector3(0, 0.6, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i4iuc"]
+_data = {
+&"RESET": SubResource("Animation_h03in"),
+&"bug": SubResource("Animation_sf8y0")
+}
+
+[node name="Bug" unique_id=145104145 instance=ExtResource("1_uugfr")]
+
+[node name="FramedMeshInstance" parent="." index="0" unique_id=1272632924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("ArrayMesh_pk0gl")
+frames = ExtResource("2_2f8he")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1770966324]
+shape = SubResource("ConvexPolygonShape3D_dg0f1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=608804676]
+libraries/ = SubResource("AnimationLibrary_i4iuc")
+autoplay = &"bug"

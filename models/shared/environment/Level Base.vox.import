@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://q75jx1x0tngd"
+path="res://.godot/imported/Level Base.vox-1d0f02532e07bc6c34b9d7da2726a967.meshlib"
+
+[deps]
+
+source_file="res://models/shared/environment/Level Base.vox"
+dest_files=["res://.godot/imported/Level Base.vox-1d0f02532e07bc6c34b9d7da2726a967.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

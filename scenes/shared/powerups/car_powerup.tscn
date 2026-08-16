@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bhgpdrjv51xdd"]
+
+[ext_resource type="PackedScene" uid="uid://3obeqgexetyi" path="res://scenes/shared/powerups/powerup_pickup.tscn" id="1_r80l2"]
+[ext_resource type="Script" uid="uid://b6iygommi0dq8" path="res://scripts/powerups/car_powerup.gd" id="2_6771s"]
+[ext_resource type="Script" uid="uid://c1q3ncnotj7aw" path="res://scripts/powerups/powerup.gd" id="2_slj3t"]
+[ext_resource type="ArrayMesh" uid="uid://ij4g75pruyap" path="res://models/shared/mounts/Car.vox" id="3_6771s"]
+
+[sub_resource type="Resource" id="Resource_wwwwe"]
+script = ExtResource("2_slj3t")
+name = "CarPowerup"
+duration = 0.0
+effect = ExtResource("2_6771s")
+unlimited_stacks = true
+metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7sawh"]
+points = PackedVector3Array(-0.2, 0, -0.40004897, -0.2, 0.09996085, -0.5000783, 0.3, 0, -0.40004897, -0.2, 0, 0.2999413, -0.2, 0.19998042, -0.6, 0.3, 0.09996085, -0.5000783, 0.3, 0, 0.2999413, -0.2, 0.09996085, 0.39997065, 0.3, 0.19998042, -0.6, -0.2, 0.3, -0.6, 0.3, 0.09996085, 0.39997065, -0.2, 0.19998042, 0.5, 0.3, 0.3, -0.6, -1.9580126e-05, 0.6, -0.6, -0.2, 0.39996085, -0.5000783, 0.3, 0.19998042, 0.5, -0.2, 0.3, 0.5, 0.099970624, 0.6, -0.6, 0.3, 0.39996085, -0.5000783, -0.2, 0.6, -3.916025e-05, 0.3, 0.3, 0.5, -0.10000979, 0.49998042, 0.2999413, -0.2, 0.39996085, 0.39997065, 0.3, 0.6, -3.916025e-05, -0.2, 0.6, 0.09999019, 0.3, 0.39996085, 0.39997065, 0.19996084, 0.49998042, 0.2999413, 0.3, 0.6, 0.09999019)
+
+[node name="CarPowerup" unique_id=1595051638 instance=ExtResource("1_r80l2")]
+powerup = SubResource("Resource_wwwwe")
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=31950036]
+mesh = ExtResource("3_6771s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1541088004]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_7sawh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

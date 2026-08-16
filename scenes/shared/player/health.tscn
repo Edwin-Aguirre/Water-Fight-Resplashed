@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ytp6hrsclkew"]
+
+[ext_resource type="Script" uid="uid://baybw1jdg8cwv" path="res://scripts/player/health.gd" id="1_bx572"]
+[ext_resource type="PackedScene" uid="uid://brux35p2bdpq4" path="res://scenes/shared/player/heart.tscn" id="1_mktu6"]
+
+[node name="Health" type="Node3D" unique_id=353561195 node_paths=PackedStringArray("hearts")]
+script = ExtResource("1_bx572")
+heart_scene = ExtResource("1_mktu6")
+hearts = [NodePath("Heart"), NodePath("Heart2"), NodePath("Heart3")]
+
+[node name="Heart" parent="." unique_id=1900946785 instance=ExtResource("1_mktu6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Heart2" parent="." unique_id=2091929077 instance=ExtResource("1_mktu6")]
+
+[node name="Heart3" parent="." unique_id=355218550 instance=ExtResource("1_mktu6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)

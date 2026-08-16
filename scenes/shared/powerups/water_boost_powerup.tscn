@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c8gktsny40urc"]
+
+[ext_resource type="PackedScene" uid="uid://3obeqgexetyi" path="res://scenes/shared/powerups/powerup_pickup.tscn" id="1_aryku"]
+[ext_resource type="Script" uid="uid://bj5jouwsqa2a8" path="res://scripts/powerups/water_boost_powerup.gd" id="2_16r5p"]
+[ext_resource type="Script" uid="uid://c1q3ncnotj7aw" path="res://scripts/powerups/powerup.gd" id="2_fioim"]
+[ext_resource type="ArrayMesh" uid="uid://dl1c4c2l8ms4b" path="res://models/shared/powerups/Water Bottle.vox" id="3_16r5p"]
+
+[sub_resource type="Resource" id="Resource_246kx"]
+script = ExtResource("2_fioim")
+name = "WaterBoostPowerup"
+duration = 0.0
+effect = ExtResource("2_16r5p")
+max_stacks = 2
+metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fv8g1"]
+points = PackedVector3Array(-0.1, 0, -0.10000979, -0.1, 0, -1.9580126e-05, -0.1, 0.1, -0.2, -9.790063e-06, 0, -0.2, -9.790063e-06, 0, 0.10000001, -0.1, 0.1, 0.10000001, -0.1, 0.59999996, -0.2, 0.09998042, 0, -0.2, 0.09998042, 0, 0.10000001, -0.1, 0.59999996, 0.10000001, -0.1, 0.7, -0.10000979, -9.790063e-06, 0.7, -0.2, 0.20000002, 0, -0.10000979, 0.20000002, 0.1, -0.2, 0.20000002, 0, -1.9580126e-05, 0.20000002, 0.1, 0.10000001, -9.790063e-06, 0.7, 0.10000001, -0.1, 0.7, -1.9580126e-05, -9.790063e-06, 0.8, -0.10000979, 0.09998042, 0.7, -0.2, 0.20000002, 0.59999996, -0.2, 0.20000002, 0.59999996, 0.10000001, 0.09998042, 0.7, 0.10000001, -9.790063e-06, 0.8, -1.9580126e-05, 0.09998042, 0.8, -0.10000979, 0.20000002, 0.7, -0.10000979, 0.20000002, 0.7, -1.9580126e-05, 0.09998042, 0.8, -1.9580126e-05)
+
+[node name="WaterBoostPowerup" unique_id=1595051638 instance=ExtResource("1_aryku")]
+powerup = SubResource("Resource_246kx")
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=31950036]
+transparency = 0.25
+mesh = ExtResource("3_16r5p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=836949238]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_fv8g1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

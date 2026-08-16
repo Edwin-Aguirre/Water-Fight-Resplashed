@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://bahqtnkuh53f3"
+path="res://.godot/imported/Bush.vox-eead8d4b4cd07d370249f67a3c9c0bd6.meshlib"
+
+[deps]
+
+source_file="res://models/level_1/objects/Bush.vox"
+dest_files=["res://.godot/imported/Bush.vox-eead8d4b4cd07d370249f67a3c9c0bd6.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

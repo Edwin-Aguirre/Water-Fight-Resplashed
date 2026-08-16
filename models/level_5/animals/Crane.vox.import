@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://e6w71f00uq85"
+path="res://.godot/imported/Crane.vox-9262fed1b8a783cf173db5a542f9013b.meshlib"
+
+[deps]
+
+source_file="res://models/level_5/animals/Crane.vox"
+dest_files=["res://.godot/imported/Crane.vox-9262fed1b8a783cf173db5a542f9013b.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

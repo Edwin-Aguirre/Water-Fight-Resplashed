@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dt657iqj81fuu"
+path="res://.godot/imported/Market.vox-59c823bc540236e165984e7738e91958.meshlib"
+
+[deps]
+
+source_file="res://models/level_4/objects/Market.vox"
+dest_files=["res://.godot/imported/Market.vox-59c823bc540236e165984e7738e91958.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

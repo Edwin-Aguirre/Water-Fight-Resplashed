@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dvs6at7bqpxvs"
+path="res://.godot/imported/Scorpion.vox-443717adec329b899282d78657bb7e0c.meshlib"
+
+[deps]
+
+source_file="res://models/level_4/animals/Scorpion.vox"
+dest_files=["res://.godot/imported/Scorpion.vox-443717adec329b899282d78657bb7e0c.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

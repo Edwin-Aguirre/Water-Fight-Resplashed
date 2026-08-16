@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://cynutex32fsrx"
+path="res://.godot/imported/Zen Garden.vox-c699477c4bea3e28e9e7eaa6239d0960.meshlib"
+
+[deps]
+
+source_file="res://models/level_5/objects/Zen Garden.vox"
+dest_files=["res://.godot/imported/Zen Garden.vox-c699477c4bea3e28e9e7eaa6239d0960.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

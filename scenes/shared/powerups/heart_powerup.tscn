@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ba7130s4g377y"]
+
+[ext_resource type="PackedScene" uid="uid://3obeqgexetyi" path="res://scenes/shared/powerups/powerup_pickup.tscn" id="1_hq2vc"]
+[ext_resource type="Script" uid="uid://c1q3ncnotj7aw" path="res://scripts/powerups/powerup.gd" id="2_krlu4"]
+[ext_resource type="Script" uid="uid://r3xowf1icuul" path="res://scripts/powerups/heart_powerup.gd" id="2_rdm5j"]
+[ext_resource type="ArrayMesh" uid="uid://cp4cu8hycp4xw" path="res://models/shared/powerups/Heart.vox" id="3_rdm5j"]
+
+[sub_resource type="Resource" id="Resource_1elv6"]
+script = ExtResource("2_krlu4")
+name = "HeartPowerup"
+duration = 0.0
+effect = ExtResource("2_rdm5j")
+max_stacks = 0
+unlimited_stacks = true
+metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xqcjq"]
+points = PackedVector3Array(0.29996085, 0.6999315, -1.9580126e-05, 0.39999998, 0.59996086, -1.9580126e-05, 0.29996085, 0.6999315, -0.10000979, 0.19999021, 0.6999315, 0.10000001, 0.39999998, 0.59996086, -0.10000979, 0.39999998, 0.49999022, 0.10000001, 0.19999021, 0.6999315, -0.2, -0.100058734, 0.6999315, 0.10000001, 0.39999998, 0.49999022, -0.2, 0.39999998, 0.39995107, 0.10000001, -0.100058734, 0.6999315, -0.2, -0.20002937, 0.6999315, -1.9580126e-05, -0.3, 0.49999022, 0.10000001, 0.39999998, 0.39995107, -0.2, 0.39999998, 0.29998043, -1.9580126e-05, 0.19999021, 0.19994128, 0.10000001, -0.3, 0.49999022, -0.2, -0.20002937, 0.6999315, -0.10000979, -0.3, 0.59996086, -1.9580126e-05, -0.3, 0.39995107, 0.10000001, 0.39999998, 0.29998043, -0.10000979, 0.19999021, 0.19994128, -0.2, 0.19999021, 0.09997064, -1.9580126e-05, 0.09995106, 0.09997064, 0.10000001, -0.3, 0.39995107, -0.2, -0.3, 0.59996086, -0.10000979, -0.3, 0.29998043, -1.9580126e-05, -0.20002937, 0.19994128, -1.9580126e-05, -0.100058734, 0.19994128, 0.10000001, 0.19999021, 0.09997064, -0.10000979, 0.09995106, 0.09997064, -0.2, 0.09995106, 0, -1.9580126e-05, -1.9580126e-05, 0.09997064, 0.10000001, -0.20002937, 0.19994128, -0.10000979, -0.3, 0.29998043, -0.10000979, -0.100058734, 0.19994128, -0.2, -0.100058734, 0.09997064, -1.9580126e-05, 0.09995106, 0, -0.10000979, -1.9580126e-05, 0.09997064, -0.2, -1.9580126e-05, 0, -1.9580126e-05, -0.100058734, 0.09997064, -0.10000979, -1.9580126e-05, 0, -0.10000979)
+
+[node name="HeartPowerup" unique_id=1595051638 instance=ExtResource("1_hq2vc")]
+powerup = SubResource("Resource_1elv6")
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=31950036]
+mesh = ExtResource("3_rdm5j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=965439907]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_xqcjq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

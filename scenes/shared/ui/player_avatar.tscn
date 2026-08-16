@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://dmfk38yrkebit"]
+
+[ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="1_0hw60"]
+[ext_resource type="Script" uid="uid://bnho1atsq18kb" path="res://scripts/player/player_avatar.gd" id="1_y5fdd"]
+[ext_resource type="Texture2D" uid="uid://b7mw051manol4" path="res://sprites/Blue.png" id="2_y5fdd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mawj"]
+bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_ar1i7"]
+font = ExtResource("1_0hw60")
+font_size = 25
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3y2m6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fewol"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5fdd"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4cihr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_y5fdd"]
+property_count = 3
+properties/0/path = NodePath(".:network_icon")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/1/path = NodePath(".:network_name")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
+properties/2/path = NodePath(":is_host")
+properties/2/max_array_capacity = 0
+properties/2/interface_tag = ""
+
+[node name="PlayerAvatar" type="MarginContainer" unique_id=1817188205]
+offset_right = 190.0
+offset_bottom = 359.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+script = ExtResource("1_y5fdd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1068434816]
+layout_mode = 2
+
+[node name="NicknameLabel" type="Label" parent="VBoxContainer" unique_id=1914505964]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_5mawj")
+text = "Nickname"
+label_settings = SubResource("LabelSettings_ar1i7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="MarginContainer" parent="VBoxContainer" unique_id=164537009]
+layout_mode = 2
+theme_override_constants/margin_top = 5
+
+[node name="PlayerIcon" type="TextureRect" parent="VBoxContainer" unique_id=1700393011]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 2
+texture = ExtResource("2_y5fdd")
+stretch_mode = 3
+
+[node name="Spacer2" type="MarginContainer" parent="VBoxContainer" unique_id=778382784]
+layout_mode = 2
+theme_override_constants/margin_top = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1537042799]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="LeftButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1294546430]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("1_0hw60")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_3y2m6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y2m6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fewol")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3y2m6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_y5fdd")
+text = "  <  "
+
+[node name="RightButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=923272640]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("1_0hw60")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_3y2m6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3y2m6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4cihr")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_3y2m6")
+theme_override_styles/focus = SubResource("StyleBoxFlat_y5fdd")
+text = "  >  "
+
+[node name="HostLabel" type="Label" parent="VBoxContainer" unique_id=1775385067]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_5mawj")
+text = "Host"
+label_settings = SubResource("LabelSettings_ar1i7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="." unique_id=1129145361]
+replication_config = SubResource("FusionReplicationConfig_y5fdd")
+root_smoothing = false
+process_priority = -2147483647
+process_physics_priority = -2147483647

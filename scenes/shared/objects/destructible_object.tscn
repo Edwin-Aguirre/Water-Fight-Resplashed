@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bhlpe87e6iocr"]
+
+[ext_resource type="Script" uid="uid://cb2kmwr7n232m" path="res://scripts/objects/destructible_object.gd" id="1_vkch1"]
+[ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="2_071pu"]
+[ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="3_mfeqo"]
+[ext_resource type="PackedScene" uid="uid://dpbsm5gy0quff" path="res://scenes/shared/objects/particle_explosion.tscn" id="4_k7ne8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s8h25"]
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_vxu4p"]
+
+[node name="DestructibleObject" type="Area3D" unique_id=1104132567]
+script = ExtResource("1_vkch1")
+
+[node name="FramedMeshInstance" type="MeshInstance3D" parent="." unique_id=499532854]
+material_override = ExtResource("2_071pu")
+script = ExtResource("3_mfeqo")
+metadata/_custom_type_script = "uid://3ok6uhdu8yf1"
+
+[node name="StaticBody3D" type="StaticBody3D" parent="FramedMeshInstance" unique_id=1483471800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FramedMeshInstance/StaticBody3D" unique_id=199219520]
+shape = SubResource("BoxShape3D_s8h25")
+
+[node name="ParticleExplosion" parent="." unique_id=745547237 instance=ExtResource("4_k7ne8")]
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="." unique_id=176030757]
+replication_config = SubResource("FusionReplicationConfig_vxu4p")
+root_replication_mode = 1
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

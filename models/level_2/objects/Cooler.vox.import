@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://yhuw668p20g4"
+path="res://.godot/imported/Cooler.vox-0c9c9db3dd7bd30cb03e75f442c06859.meshlib"
+
+[deps]
+
+source_file="res://models/level_2/objects/Cooler.vox"
+dest_files=["res://.godot/imported/Cooler.vox-0c9c9db3dd7bd30cb03e75f442c06859.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

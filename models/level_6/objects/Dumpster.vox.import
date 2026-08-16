@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://qlkj1udevfv5"
+path="res://.godot/imported/Dumpster.vox-cb9a50df003d332abdaf12af09624e1c.meshlib"
+
+[deps]
+
+source_file="res://models/level_6/objects/Dumpster.vox"
+dest_files=["res://.godot/imported/Dumpster.vox-cb9a50df003d332abdaf12af09624e1c.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

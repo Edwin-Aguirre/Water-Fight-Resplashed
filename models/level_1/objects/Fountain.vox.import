@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://qst35v6yj57x"
+path="res://.godot/imported/Fountain.vox-ca71b2a591f0ddf3edc2c1ec6fe27a23.meshlib"
+
+[deps]
+
+source_file="res://models/level_1/objects/Fountain.vox"
+dest_files=["res://.godot/imported/Fountain.vox-ca71b2a591f0ddf3edc2c1ec6fe27a23.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

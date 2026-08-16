@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dgpc3lcyjvoil"
+path="res://.godot/imported/Fish.vox-cada560b02fb4f11848ae8b95215db5c.meshlib"
+
+[deps]
+
+source_file="res://models/level_2/animals/Fish.vox"
+dest_files=["res://.godot/imported/Fish.vox-cada560b02fb4f11848ae8b95215db5c.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

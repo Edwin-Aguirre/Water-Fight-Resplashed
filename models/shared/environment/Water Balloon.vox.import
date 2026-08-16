@@ -1,0 +1,18 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.Mesh"
+type="Mesh"
+uid="uid://cxe426rmrxscd"
+path="res://.godot/imported/Water Balloon.vox-a7f0570a65b5905ba408971953f2d298.mesh"
+
+[deps]
+
+source_file="res://models/shared/environment/Water Balloon.vox"
+dest_files=["res://.godot/imported/Water Balloon.vox-a7f0570a65b5905ba408971953f2d298.mesh"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false
+FirstKeyframeOnly=true

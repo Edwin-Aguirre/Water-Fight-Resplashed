@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://jk8fllguatn0"
+path="res://.godot/imported/Mount.vox-cbcfc5bbb866f7abe90a7ca043c139a4.meshlib"
+
+[deps]
+
+source_file="res://models/shared/mounts/Mount.vox"
+dest_files=["res://.godot/imported/Mount.vox-cbcfc5bbb866f7abe90a7ca043c139a4.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

@@ -1,0 +1,189 @@
+extends Control
+
+const LEVEL_1 = preload("uid://bbrkdadvg1do8")
+const LEVEL_2 = preload("uid://ctkgnsbo4u3oy")
+const LEVEL_3 = preload("uid://vnbypfwfs7ba")
+const LEVEL_4 = preload("uid://oiq4ag2g2if3")
+const LEVEL_5 = preload("uid://domkxv2v7n2cx")
+const LEVEL_6 = preload("uid://cp3jqnc23niwx")
+
+@onready var nickname_input: LineEdit = %NicknameInput
+@onready var room_input: LineEdit = %RoomInput
+@onready var create_player_panel: Panel = %CreatePlayerPanel
+@onready var lobby_panel: Panel = %LobbyPanel
+@onready var player_avatar_spawner: FusionSpawner = %PlayerAvatarSpawner
+@onready var host_buttons: HBoxContainer = %HostButtons
+@onready var room_label: Label = %RoomLabel
+@onready var levels_panel: Panel = %LevelsPanel
+@onready var starter_player_avatar: MarginContainer = %PlayerAvatar
+@onready var status_label: Label = %StatusLabel
+
+@onready var level_1_button: Button = %Level1Button
+@onready var level_2_button: Button = %Level2Button
+@onready var level_3_button: Button = %Level3Button
+@onready var level_4_button: Button = %Level4Button
+@onready var level_5_button: Button = %Level5Button
+@onready var level_6_button: Button = %Level6Button
+@onready var connect_button: Button = %ConnectButton
+
+var user_id: String
+var my_avatar: MarginContainer
+var level_to_load: PackedScene = LEVEL_6
+var default_status_font_size: int = 25
+static var _error: String
+
+func _ready() -> void:
+	get_tree().set_auto_accept_quit(false)
+	
+	add_to_group("Lobby")
+	
+	Fusion.connected_to_photon.connect(_on_connected_to_server)
+	Fusion.room_joined.connect(_on_room_joined)
+	Fusion.player_left.connect(_on_player_left)
+	Fusion.connection_failed.connect(_on_connection_failed)
+	Fusion.connection_status_changed.connect(_on_connection_status_changed)
+	
+	level_1_button.pressed.connect(_select_level.bind(LEVEL_1))
+	level_2_button.pressed.connect(_select_level.bind(LEVEL_2))
+	level_3_button.pressed.connect(_select_level.bind(LEVEL_3))
+	level_4_button.pressed.connect(_select_level.bind(LEVEL_4))
+	level_5_button.pressed.connect(_select_level.bind(LEVEL_5))
+	level_6_button.pressed.connect(_select_level.bind(LEVEL_6))
+	
+	status_label.label_settings = status_label.label_settings.duplicate()
+	default_status_font_size = status_label.label_settings.font_size
+	connect_button.text = "Create/Join Room"
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		await _on_disconnect_from_server()
+		get_tree().quit()
+
+func _connect_and_join_room():
+	if Fusion.is_connected_to_photon():
+		Fusion.disconnect_from_photon()
+
+	PlayerData.nickname = nickname_input.text
+	user_id = nickname_input.text
+	Fusion.connect_to_photon(user_id)
+
+func _on_connected_to_server():
+	await get_tree().process_frame
+	Fusion.join_or_create_room(room_input.text, {"max_players": 6})
+
+func _on_room_joined():
+	create_player_panel.hide()
+	lobby_panel.show()
+	my_avatar = player_avatar_spawner.spawn()
+	room_label.text = "Room: " + room_input.text
+	
+	if Fusion.is_master_client():
+		host_buttons.show()
+	else:
+		host_buttons.hide()
+
+func _on_player_left(_peer_id: int, _is_inactive: bool = false) -> void:
+	if Fusion.is_master_client():
+		host_buttons.show()
+
+func _on_disconnect_from_server():
+	if is_instance_valid(starter_player_avatar) and is_instance_valid(my_avatar):
+		starter_player_avatar.network_icon = my_avatar.network_icon
+	if is_instance_valid(my_avatar):
+		player_avatar_spawner.despawn(my_avatar)
+	if is_instance_valid(create_player_panel):
+		create_player_panel.show()
+	if is_instance_valid(lobby_panel):
+		lobby_panel.hide()
+	await get_tree().create_timer(0.15).timeout
+	Fusion.disconnect_from_photon()
+
+func _select_level(level: PackedScene):
+	level_to_load = level
+	print("Selected level:", level.resource_path)
+
+func _on_change_level():
+	lobby_panel.hide()
+	levels_panel.show()
+
+func _on_load_level():
+	if Fusion.is_master_client():
+		Fusion.load_scene(level_to_load)
+		Fusion.get_room().open = false
+
+func _on_back_to_lobby():
+	lobby_panel.show()
+	levels_panel.hide()
+
+func _on_connection_failed(error: String) -> void:
+	_error = error
+	_update_status()
+	_fit_error_text()
+	connect_button.text = "Disconnect"
+
+func _on_connection_status_changed(status: int) -> void:
+	if status == Fusion.STATUS_DISCONNECTED:
+		get_tree().reload_current_scene()
+	else:
+		_error = ""
+		_reset_status_font()
+
+	_update_status()
+
+func _update_status() -> void:
+	var status := Fusion.get_connection_status()
+	var status_text := _get_connection_status_text(status)
+
+	if _error:
+		status_label.text = _error
+		status_label.visible = true
+	else:
+		status_label.text = status_text
+		status_label.visible = status != Fusion.STATUS_IN_ROOM and status != Fusion.STATUS_DISCONNECTED
+
+func _get_connection_status_text(status: int) -> String:
+	match status:
+		Fusion.STATUS_DISCONNECTED:
+			return "Disconnected"
+		Fusion.STATUS_CONNECTING_TO_PHOTON:
+			return "Connecting..."
+		Fusion.STATUS_CONNECTED_TO_PHOTON:
+			return "Connected"
+		Fusion.STATUS_JOINING_ROOM:
+			return "Joining Room..."
+		Fusion.STATUS_IN_ROOM:
+			return "In Room"
+		Fusion.STATUS_ERROR:
+			return "Error"
+
+	return "Unknown"
+
+func _reset_status_font():
+	status_label.label_settings.font_size = default_status_font_size
+
+func _fit_error_text():
+	var settings := status_label.label_settings
+
+	if settings == null:
+		return
+
+	var max_size := 25
+	var min_size := 10
+	var current_size := max_size
+
+	var font := settings.font
+
+	while current_size >= min_size:
+		var text_size = font.get_string_size(
+			status_label.text,
+			HORIZONTAL_ALIGNMENT_LEFT,
+			-1,
+			current_size
+		)
+
+		if text_size.x <= status_label.size.x:
+			break
+
+		current_size -= 1
+
+	settings.font_size = current_size

@@ -1,0 +1,18 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.Mesh"
+type="Mesh"
+uid="uid://dl1c4c2l8ms4b"
+path="res://.godot/imported/Water Bottle.vox-0c7e6fb927ced511a0f8b665ceac2c11.mesh"
+
+[deps]
+
+source_file="res://models/shared/powerups/Water Bottle.vox"
+dest_files=["res://.godot/imported/Water Bottle.vox-0c7e6fb927ced511a0f8b665ceac2c11.mesh"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false
+FirstKeyframeOnly=true

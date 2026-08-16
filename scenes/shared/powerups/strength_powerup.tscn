@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c8c3irtybml6n"]
+
+[ext_resource type="PackedScene" uid="uid://3obeqgexetyi" path="res://scenes/shared/powerups/powerup_pickup.tscn" id="1_s0x3j"]
+[ext_resource type="Script" uid="uid://gi8iq61lpka4" path="res://scripts/powerups/strength_powerup.gd" id="2_7lckv"]
+[ext_resource type="ArrayMesh" uid="uid://cldhk6w63bolo" path="res://models/shared/powerups/Dumbbell.vox" id="2_c2x3b"]
+[ext_resource type="Script" uid="uid://c1q3ncnotj7aw" path="res://scripts/powerups/powerup.gd" id="2_s2bpr"]
+
+[sub_resource type="Resource" id="Resource_7lckv"]
+script = ExtResource("2_s2bpr")
+name = "StrengthPowerup"
+duration = 0.0
+effect = ExtResource("2_7lckv")
+max_stacks = 2
+metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s2bpr"]
+points = PackedVector3Array(0.49999997, 0.3, -1.9580126e-05, 0.49999997, 0.3, -0.10000979, 0.39992163, 0.3, 0.10000001, 0.49999997, 0.19998042, 0.10000001, 0.49999997, 0.19998042, -0.2, 0.39992163, 0.3, -0.2, -0.3000098, 0.3, 0.10000001, 0.49999997, 0.09999021, 0.10000001, 0.49999997, 0.09999021, -0.2, -0.3000098, 0.3, -0.2, -0.4, 0.3, -1.9580126e-05, -0.4, 0.19998042, 0.10000001, 0.49999997, 0, -1.9580126e-05, 0.39992163, 0, 0.10000001, 0.49999997, 0, -0.10000979, 0.39992163, 0, -0.2, -0.4, 0.19998042, -0.2, -0.4, 0.3, -0.10000979, -0.4, 0.09999021, 0.10000001, -0.3000098, 0, 0.10000001, -0.3000098, 0, -0.2, -0.4, 0.09999021, -0.2, -0.4, 0, -1.9580126e-05, -0.4, 0, -0.10000979)
+
+[node name="StrengthPowerup" unique_id=1595051638 instance=ExtResource("1_s0x3j")]
+powerup = SubResource("Resource_7lckv")
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=31950036]
+mesh = ExtResource("2_c2x3b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1850440676]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_s2bpr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

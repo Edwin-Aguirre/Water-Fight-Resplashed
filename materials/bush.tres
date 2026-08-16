@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b80064s4nshlb"]
+
+[ext_resource type="Shader" uid="uid://dqa6qmndgeds" path="res://shaders/sway.gdshader" id="1_eoxft"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_eoxft")
+shader_parameter/sway_strength = 0.1
+shader_parameter/sway_speed = 1.5
+shader_parameter/wind_direction = Vector3(1, 0, 0)
+shader_parameter/grass_height = 1.5
+shader_parameter/variation_scale = 0.5

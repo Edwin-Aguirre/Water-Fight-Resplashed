@@ -1,0 +1,9 @@
+extends PowerUpEffect
+
+@export var extra_amount : int = 1
+
+func apply():
+	player.extra_projectiles += extra_amount
+
+func remove():
+	pass

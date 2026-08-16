@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://drweo6uhlksqr"
+path="res://.godot/imported/Camel.vox-e002341972508f1226f78e1225e1b508.meshlib"
+
+[deps]
+
+source_file="res://models/level_4/animals/Camel.vox"
+dest_files=["res://.godot/imported/Camel.vox-e002341972508f1226f78e1225e1b508.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

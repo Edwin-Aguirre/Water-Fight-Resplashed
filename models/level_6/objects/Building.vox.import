@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://bo3lgvabkr4x8"
+path="res://.godot/imported/Building.vox-a3c7e90d037ba14634d48c5550808434.meshlib"
+
+[deps]
+
+source_file="res://models/level_6/objects/Building.vox"
+dest_files=["res://.godot/imported/Building.vox-a3c7e90d037ba14634d48c5550808434.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

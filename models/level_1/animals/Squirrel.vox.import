@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://c1he4jsq1drw8"
+path="res://.godot/imported/Squirrel.vox-e9a132d37187c021cd026c6be33ff280.meshlib"
+
+[deps]
+
+source_file="res://models/level_1/animals/Squirrel.vox"
+dest_files=["res://.godot/imported/Squirrel.vox-e9a132d37187c021cd026c6be33ff280.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

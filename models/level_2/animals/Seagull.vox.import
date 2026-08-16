@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://cmul5a46kuuki"
+path="res://.godot/imported/Seagull.vox-e527fd343f3b608573bb210ae9784f45.meshlib"
+
+[deps]
+
+source_file="res://models/level_2/animals/Seagull.vox"
+dest_files=["res://.godot/imported/Seagull.vox-e527fd343f3b608573bb210ae9784f45.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

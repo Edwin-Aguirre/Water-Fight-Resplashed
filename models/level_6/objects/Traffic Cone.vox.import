@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://bl08ptmu4crlx"
+path="res://.godot/imported/Traffic Cone.vox-23fcdb4d4721bf5931547649c3e6ce98.meshlib"
+
+[deps]
+
+source_file="res://models/level_6/objects/Traffic Cone.vox"
+dest_files=["res://.godot/imported/Traffic Cone.vox-23fcdb4d4721bf5931547649c3e6ce98.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

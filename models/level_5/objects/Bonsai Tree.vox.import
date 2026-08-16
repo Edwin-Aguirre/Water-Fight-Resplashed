@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://bgqnkg1rx03vd"
+path="res://.godot/imported/Bonsai Tree.vox-5218d487075bd3b03d103ff2445214c7.meshlib"
+
+[deps]
+
+source_file="res://models/level_5/objects/Bonsai Tree.vox"
+dest_files=["res://.godot/imported/Bonsai Tree.vox-5218d487075bd3b03d103ff2445214c7.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

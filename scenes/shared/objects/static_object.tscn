@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://clk8xjuvpulef"]
+
+[ext_resource type="Script" uid="uid://d3sh0lln8yu6t" path="res://scripts/objects/static_object.gd" id="1_liiif"]
+[ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="2_o7ggi"]
+[ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="3_4tur1"]
+
+[node name="StaticObject" type="StaticBody3D" unique_id=145104145]
+script = ExtResource("1_liiif")
+
+[node name="FramedMeshInstance" type="MeshInstance3D" parent="." unique_id=1272632924]
+material_override = ExtResource("2_o7ggi")
+script = ExtResource("3_4tur1")
+metadata/_custom_type_script = "uid://3ok6uhdu8yf1"

@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://blcemhrsnxgym"
+path="res://.godot/imported/Lifeguard Chair.vox-1bedb597d8ac91eb58dd8a0b399aef2f.meshlib"
+
+[deps]
+
+source_file="res://models/level_2/objects/Lifeguard Chair.vox"
+dest_files=["res://.godot/imported/Lifeguard Chair.vox-1bedb597d8ac91eb58dd8a0b399aef2f.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

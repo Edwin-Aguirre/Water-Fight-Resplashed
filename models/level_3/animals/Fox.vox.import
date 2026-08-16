@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://c0vupi3fiyj4m"
+path="res://.godot/imported/Fox.vox-c124bd09267eaf8e4d99f694f01c1d64.meshlib"
+
+[deps]
+
+source_file="res://models/level_3/animals/Fox.vox"
+dest_files=["res://.godot/imported/Fox.vox-c124bd09267eaf8e4d99f694f01c1d64.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

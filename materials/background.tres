@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://betfcqg5ji5go"]
+
+[ext_resource type="Shader" uid="uid://cg3yrefgeuooh" path="res://shaders/stripe.gdshader" id="1_a76fm"]
+
+[resource]
+shader = ExtResource("1_a76fm")
+shader_parameter/block_size = 1.00000004424012
+shader_parameter/pixel_size = 5.00000019
+shader_parameter/wave_amplitude = 0.050000002375
+shader_parameter/wave_frequency = 1.5000000679901202
+shader_parameter/wave_speed = 1.5
+shader_parameter/color_a = Color(0.27450982, 0.5803922, 0.65882355, 1)
+shader_parameter/color_b = Color(0.20392157, 0.3882353, 0.4627451, 1)

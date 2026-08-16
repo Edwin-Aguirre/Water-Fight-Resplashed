@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://maisg03asx0x"
+path="res://.godot/imported/Heart Effect.vox-c28937e6fd58ef740b681ef2a4e41750.meshlib"
+
+[deps]
+
+source_file="res://models/shared/player/Heart Effect.vox"
+dest_files=["res://.godot/imported/Heart Effect.vox-c28937e6fd58ef740b681ef2a4e41750.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

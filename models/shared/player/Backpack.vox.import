@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://bnl688wv5pkyb"
+path="res://.godot/imported/Backpack.vox-5f910f73c5ec23e9f94b92042b0f2fe1.meshlib"
+
+[deps]
+
+source_file="res://models/shared/player/Backpack.vox"
+dest_files=["res://.godot/imported/Backpack.vox-5f910f73c5ec23e9f94b92042b0f2fe1.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

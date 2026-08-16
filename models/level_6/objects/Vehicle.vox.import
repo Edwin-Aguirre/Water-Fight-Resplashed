@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://0e2qgoas1ydm"
+path="res://.godot/imported/Vehicle.vox-1f808251c64f3bb1d57dfc4230bc4756.meshlib"
+
+[deps]
+
+source_file="res://models/level_6/objects/Vehicle.vox"
+dest_files=["res://.godot/imported/Vehicle.vox-1f808251c64f3bb1d57dfc4230bc4756.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

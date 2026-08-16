@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cmqs5eho6q1eu"]
+
+[ext_resource type="PackedScene" uid="uid://3obeqgexetyi" path="res://scenes/shared/powerups/powerup_pickup.tscn" id="1_srera"]
+[ext_resource type="Script" uid="uid://7wjxor33icpc" path="res://scripts/powerups/speed_powerup.gd" id="2_36fcr"]
+[ext_resource type="Script" uid="uid://c1q3ncnotj7aw" path="res://scripts/powerups/powerup.gd" id="2_qa1gk"]
+[ext_resource type="ArrayMesh" uid="uid://dsgnp71gs3scn" path="res://models/shared/powerups/Shoes.vox" id="2_x3suk"]
+
+[sub_resource type="Resource" id="Resource_36fcr"]
+script = ExtResource("2_qa1gk")
+name = "SpeedPowerup"
+effect = ExtResource("2_36fcr")
+max_stacks = 0
+unlimited_stacks = true
+metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qa1gk"]
+points = PackedVector3Array(-0.4, 0.1, -0.4, -0.4, 0, -0.30002937, -0.4, 0.29999998, -0.4, 0.49999997, 0.1, -0.4, -0.4, 0, -0.100019574, 0.49999997, 0, -0.30002937, -0.4, 0.29999998, -0.30002937, -0.3000098, 0.4, -0.20005873, 0.49999997, 0.29999998, -0.4, -0.4, 0.1, -0.100019574, -0.3000098, 0, 0.29999998, 0.49999997, 0, -0.100019574, -0.3000098, 0.2, 0.29999998, -0.3000098, 0.4, -4.8935413e-05, 0.39992163, 0.4, -0.20005873, 0.49999997, 0.29999998, -0.30002937, 0.39992163, 0, 0.29999998, 0.49999997, 0.1, -0.100019574, 0.39992163, 0.2, 0.29999998, 0.39992163, 0.4, -4.8935413e-05)
+
+[node name="SpeedPowerup" unique_id=1595051638 instance=ExtResource("1_srera")]
+powerup = SubResource("Resource_36fcr")
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=31950036]
+mesh = ExtResource("2_x3suk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1504489173]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_qa1gk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

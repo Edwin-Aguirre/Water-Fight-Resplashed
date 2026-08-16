@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://bsxebyxi70cky"
+path="res://.godot/imported/Tree.vox-f358ffeb26ce90cc2f3751ed3b0a91ff.meshlib"
+
+[deps]
+
+source_file="res://models/level_1/objects/Tree.vox"
+dest_files=["res://.godot/imported/Tree.vox-f358ffeb26ce90cc2f3751ed3b0a91ff.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

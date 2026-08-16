@@ -1,0 +1,96 @@
+extends Node3D
+
+@export var heart_scene: PackedScene
+@export var hearts: Array[Node3D]
+
+@export var max_health: int = 3
+var health: int = 3
+
+@export var spacing: float = 1.0
+
+# =========================
+# Ready (ensure correct start)
+# =========================
+func _ready() -> void:
+	# Sync health with existing hearts (prevents mismatch bugs)
+	health = hearts.size()
+	update_heart_positions()
+	show_hearts()
+
+# =========================
+# Damage
+# =========================
+func take_damage() -> void:
+	show_hearts()
+	if health <= 0:
+		return
+	
+	health -= 1
+	
+	var lost_heart = hearts[health]
+	var anim_player = lost_heart.get_node("AnimationPlayer")
+	anim_player.play("heart")
+	
+	# Remove from array BEFORE freeing
+	hearts.remove_at(health)
+	
+	# Wait for animation, then free
+	await anim_player.animation_finished
+	lost_heart.queue_free()
+	
+	update_heart_positions()
+
+# =========================
+# Add Heart (CAPPED)
+# =========================
+func add_heart() -> void:
+	show_hearts()
+	# Prevent exceeding max health
+	if health >= max_health:
+		return
+	
+	var new_heart = heart_scene.instantiate()
+	add_child(new_heart)
+	
+	new_heart.scale = Vector3.ZERO
+	
+	# Add FIRST so layout is correct
+	hearts.append(new_heart)
+	health += 1
+	
+	# Animate scale
+	var tween = create_tween()
+	tween.tween_property(new_heart, "scale", Vector3.ONE, 0.2)
+	
+	update_heart_positions()
+
+# =========================
+# Layout System
+# =========================
+func update_heart_positions() -> void:
+	if hearts.is_empty():
+		return
+	
+	var count = hearts.size()
+	
+	for i in range(count):
+		var heart = hearts[i]
+		
+		if not is_instance_valid(heart):
+			continue
+		
+		# Centered layout (stable, no drift)
+		var target_x = (i - (count - 1) / 2.0) * spacing
+		
+		var tween = create_tween()
+		tween.tween_property(heart, "position:x", target_x, 0.2)
+
+func show_hearts() -> void:
+	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector3(0.75, 0.75, 0.75), 0.2)\
+	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	tween.tween_interval(3.0)
+	
+	tween.tween_property(self, "scale", Vector3(0.0, 0.0, 0.0), 0.2)\
+	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)

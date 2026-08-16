@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://d3ge34r8o8nt0"
+path="res://.godot/imported/Seat.vox-bf1d09e9985bdd75f23d126bce90dc49.meshlib"
+
+[deps]
+
+source_file="res://models/level_3/objects/Seat.vox"
+dest_files=["res://.godot/imported/Seat.vox-bf1d09e9985bdd75f23d126bce90dc49.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

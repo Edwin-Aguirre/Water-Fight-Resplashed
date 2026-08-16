@@ -1,0 +1,789 @@
+[gd_scene format=3 uid="uid://bbrkdadvg1do8"]
+
+[ext_resource type="Shader" uid="uid://dkcxlfypkwi85" path="res://shaders/vignette.gdshader" id="1_iav0o"]
+[ext_resource type="Script" uid="uid://dcpny6rl5m4ab" path="res://scripts/player/player_spawner.gd" id="1_wtwp4"]
+[ext_resource type="Shader" uid="uid://dmkkg40vmjjld" path="res://shaders/blur.gdshader" id="2_dnkej"]
+[ext_resource type="PackedScene" uid="uid://dyr2p36uebkyl" path="res://scenes/level_1/animals/frog.tscn" id="6_iav0o"]
+[ext_resource type="PackedScene" uid="uid://burri045mbtsi" path="res://scenes/level_1/animals/squirrel.tscn" id="11_excbq"]
+[ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="12_7h2jl"]
+[ext_resource type="PackedScene" uid="uid://bdi3c8amgkfpn" path="res://scenes/level_1/objects/crate.tscn" id="13_dnkej"]
+[ext_resource type="PackedScene" uid="uid://dcq6nugehw7lt" path="res://scenes/level_1/objects/flower_bed.tscn" id="13_mm8aj"]
+[ext_resource type="PackedScene" uid="uid://chlh8vhsflsl6" path="res://scenes/level_1/objects/grass.tscn" id="13_wtwp4"]
+[ext_resource type="PackedScene" uid="uid://dp4tucosk0dyq" path="res://scenes/shared/parachute/parachute_spawner.tscn" id="14_iwr0g"]
+[ext_resource type="PackedScene" uid="uid://dndahf7g0w7j8" path="res://scenes/level_1/objects/bush.tscn" id="14_mm8aj"]
+[ext_resource type="PackedScene" uid="uid://caw404mlixnk1" path="res://scenes/level_1/objects/flower.tscn" id="14_wtwp4"]
+[ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="16_iwr0g"]
+[ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="17_7o3do"]
+[ext_resource type="PackedScene" uid="uid://c1lbfaxavgt8q" path="res://scenes/level_1/objects/tree.tscn" id="17_bahl2"]
+[ext_resource type="PackedScene" uid="uid://dljyrk0v4ihoh" path="res://scenes/level_1/objects/fountain.tscn" id="18_np2pn"]
+[ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="18_o7j4k"]
+[ext_resource type="PackedScene" uid="uid://b6r8cyx02pa0o" path="res://scenes/shared/objects/ground.tscn" id="18_v6ha0"]
+[ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="19_31oqk"]
+[ext_resource type="PackedScene" uid="uid://dscvxa0lbufh2" path="res://scenes/shared/powerups/shopping_cart_powerup.tscn" id="20_x7jkp"]
+[ext_resource type="PackedScene" uid="uid://cgbfn3f1sm32k" path="res://scenes/shared/powerups/snail_powerup.tscn" id="21_0qwwm"]
+[ext_resource type="PackedScene" uid="uid://cmqs5eho6q1eu" path="res://scenes/shared/powerups/speed_powerup.tscn" id="22_t4umt"]
+[ext_resource type="PackedScene" uid="uid://c8c3irtybml6n" path="res://scenes/shared/powerups/strength_powerup.tscn" id="23_4yk0h"]
+[ext_resource type="PackedScene" uid="uid://ca2qnjyb1p344" path="res://scenes/shared/powerups/waterballoon_powerup.tscn" id="24_vmrhw"]
+[ext_resource type="PackedScene" uid="uid://c8gktsny40urc" path="res://scenes/shared/powerups/water_boost_powerup.tscn" id="25_cfnpk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fcfvj"]
+shader = ExtResource("1_iav0o")
+shader_parameter/inner_radius = 0.1
+shader_parameter/outer_radius = 2.0
+shader_parameter/vignette_strength = 1.5
+shader_parameter/dither_strength = 0.03
+shader_parameter/vignette_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pa8r4"]
+shader = ExtResource("2_dnkej")
+shader_parameter/limit = 0.350000016625
+shader_parameter/blur = 2.0
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bswci"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_7o3do"]
+sky_material = SubResource("ProceduralSkyMaterial_bswci")
+
+[sub_resource type="Environment" id="Environment_5xbjy"]
+background_mode = 1
+background_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+sky = SubResource("Sky_7o3do")
+ambient_light_source = 2
+ambient_light_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
+tonemap_mode = 2
+ssao_enabled = true
+ssil_enabled = true
+
+[node name="Level 1" type="Node3D" unique_id=1120261711]
+script = ExtResource("1_wtwp4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1111960924]
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=735337722]
+material = SubResource("ShaderMaterial_fcfvj")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=465534402]
+material = SubResource("ShaderMaterial_pa8r4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=965163645]
+environment = SubResource("Environment_5xbjy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=668819765]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="LevelBoundary" type="CSGBox3D" parent="." unique_id=1035168669]
+transform = Transform3D(20, 0, 0, 0, 5, 0, 0, 0, 20, 0, 7.5, 0)
+visible = false
+use_collision = true
+flip_faces = true
+size = Vector3(1, 2.4089355, 1)
+
+[node name="Ground" parent="." unique_id=1470063465 instance=ExtResource("18_v6ha0")]
+
+[node name="Fountain" parent="." unique_id=521466300 instance=ExtResource("18_np2pn")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.6, 0)
+
+[node name="Frog" parent="Fountain" unique_id=145104145 instance=ExtResource("6_iav0o")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0.3, 0.7)
+
+[node name="Trees" type="Node3D" parent="." unique_id=1648701210]
+
+[node name="Tree" parent="Trees" unique_id=1630645305 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 9)
+
+[node name="Tree2" parent="Trees" unique_id=753355924 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 5)
+model_type = 2
+
+[node name="Tree3" parent="Trees" unique_id=1382129868 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 5)
+model_type = 1
+
+[node name="Tree4" parent="Trees" unique_id=1190145115 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 9)
+
+[node name="Tree5" parent="Trees" unique_id=1201764868 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, 0)
+
+[node name="Tree6" parent="Trees" unique_id=141396493 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, -5)
+model_type = 2
+
+[node name="Tree7" parent="Trees" unique_id=277371891 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, -9)
+
+[node name="Tree8" parent="Trees" unique_id=816079952 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, -9)
+
+[node name="Tree9" parent="Trees" unique_id=430345972 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, -5)
+model_type = 1
+
+[node name="Tree10" parent="Trees" unique_id=1319895590 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, 0)
+
+[node name="Tree11" parent="Trees" unique_id=2098152073 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, 2)
+model_type = 1
+
+[node name="Tree12" parent="Trees" unique_id=2071993399 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 2)
+model_type = 1
+
+[node name="Tree13" parent="Trees" unique_id=1054876287 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, -2)
+model_type = 2
+
+[node name="Tree14" parent="Trees" unique_id=1138061581 instance=ExtResource("17_bahl2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, -2)
+model_type = 2
+
+[node name="Bushes" type="Node3D" parent="." unique_id=572843139]
+
+[node name="Bush" parent="Bushes" unique_id=1104132567 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, 6)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush2" parent="Bushes" unique_id=1129008551 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.6, 6)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush3" parent="Bushes" unique_id=1690475543 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 6)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush4" parent="Bushes" unique_id=1981755068 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush5" parent="Bushes" unique_id=827893104 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 7)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush6" parent="Bushes" unique_id=33381848 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 9)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush8" parent="Bushes" unique_id=725744233 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, 9)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush9" parent="Bushes" unique_id=486981215 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, 9)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush10" parent="Bushes" unique_id=384767285 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, 7)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush11" parent="Bushes" unique_id=1653960722 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, 6)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush12" parent="Bushes" unique_id=1036616625 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, 6)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush13" parent="Bushes" unique_id=1384732760 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, 6)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush14" parent="Bushes" unique_id=1526717136 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 6)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush15" parent="Bushes" unique_id=2053444055 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.6, 6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush16" parent="Bushes" unique_id=1978753040 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, 6)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush17" parent="Bushes" unique_id=2146430251 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush18" parent="Bushes" unique_id=1337111789 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 7)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush19" parent="Bushes" unique_id=1814919393 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 9)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush20" parent="Bushes" unique_id=1273335435 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, 9)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush22" parent="Bushes" unique_id=1503795640 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 9)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush23" parent="Bushes" unique_id=1902796346 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 7)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush24" parent="Bushes" unique_id=2130862788 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 6)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush25" parent="Bushes" unique_id=444076619 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 6)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush26" parent="Bushes" unique_id=225380589 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, 6)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush27" parent="Bushes" unique_id=733157460 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, 6)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush28" parent="Bushes" unique_id=341075040 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.992944, 1.6, -5.8664155)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush29" parent="Bushes" unique_id=1695061657 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -7.992965, 1.6, -5.87303)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush30" parent="Bushes" unique_id=1267418903 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.992987, 1.6, -5.8796453)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush31" parent="Bushes" unique_id=417078634 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.993009, 1.6, -5.88626)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush32" parent="Bushes" unique_id=17643035 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.999624, 1.6, -6.886238)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush33" parent="Bushes" unique_id=239276469 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.0128536, 1.6, -8.886194)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush35" parent="Bushes" unique_id=307715578 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.012897, 1.6, -8.899424)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush36" parent="Bushes" unique_id=762037163 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -3.012919, 1.6, -8.906038)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush37" parent="Bushes" unique_id=1848936221 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.9996893, 1.6, -6.906082)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush38" parent="Bushes" unique_id=1506420929 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.9930747, 1.6, -5.906104)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush39" parent="Bushes" unique_id=1868299784 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -1.9930965, 1.6, -5.912719)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush40" parent="Bushes" unique_id=14798245 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.99311835, 1.6, -5.919334)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush41" parent="Bushes" unique_id=1214307864 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.00685978, 1.6, -5.9259486)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush42" parent="Bushes" unique_id=719413598 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.006838, 1.6, -5.9325633)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush43" parent="Bushes" unique_id=756454412 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.0068161, 1.6, -5.9391785)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush44" parent="Bushes" unique_id=230011623 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.0067942, 1.6, -5.945793)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush45" parent="Bushes" unique_id=754711922 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 3.0001795, 1.6, -6.945771)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush46" parent="Bushes" unique_id=1582126378 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 2.98695, 1.6, -8.945727)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush48" parent="Bushes" unique_id=1850792222 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.986906, 1.6, -8.958957)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush49" parent="Bushes" unique_id=110849914 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 5.986884, 1.6, -8.965572)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush50" parent="Bushes" unique_id=532031746 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.000114, 1.6, -6.9656153)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bush51" parent="Bushes" unique_id=698510358 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 6.0067286, 1.6, -5.965637)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush52" parent="Bushes" unique_id=1016174870 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 7.0067067, 1.6, -5.972252)
+particle_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+
+[node name="Bush53" parent="Bushes" unique_id=1574785001 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.006685, 1.6, -5.978867)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Bush54" parent="Bushes" unique_id=253741285 instance=ExtResource("14_mm8aj")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.006663, 1.6, -5.9854817)
+model_type = 2
+particle_color = Color(0.72156864, 0.8117647, 0.38039216, 1)
+
+[node name="Crates" type="Node3D" parent="." unique_id=1561976866]
+
+[node name="Crate" parent="Crates" unique_id=295016740 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 8)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate2" parent="Crates" unique_id=1245869128 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 8)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate3" parent="Crates" unique_id=801678951 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, 8)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate4" parent="Crates" unique_id=837075200 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, 8)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate5" parent="Crates" unique_id=1096527502 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 8)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate6" parent="Crates" unique_id=487684101 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, 8)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate7" parent="Crates" unique_id=1847641089 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 8)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate8" parent="Crates" unique_id=1106142699 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 8)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate9" parent="Crates" unique_id=337266070 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, -8)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate10" parent="Crates" unique_id=995787077 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, -8)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate11" parent="Crates" unique_id=154128263 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, -8)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate12" parent="Crates" unique_id=950486701 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, -8)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate13" parent="Crates" unique_id=850161791 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, -8)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate14" parent="Crates" unique_id=1602009101 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, -8)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate15" parent="Crates" unique_id=1788523818 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, -8)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate16" parent="Crates" unique_id=374524698 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, -8)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate17" parent="Crates" unique_id=1547239777 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, -1)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate18" parent="Crates" unique_id=543627378 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 0)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate19" parent="Crates" unique_id=491132880 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 0)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate20" parent="Crates" unique_id=1023237903 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 1)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate21" parent="Crates" unique_id=1205492894 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 0)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate22" parent="Crates" unique_id=7064665 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, 0)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate23" parent="Crates" unique_id=1484767815 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 0)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate24" parent="Crates" unique_id=1578545125 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, -1)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate25" parent="Crates" unique_id=1191664583 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 0)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate26" parent="Crates" unique_id=1242104245 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 1)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate27" parent="Crates" unique_id=897471622 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 5)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate28" parent="Crates" unique_id=577753562 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate29" parent="Crates" unique_id=1784409385 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 3)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate30" parent="Crates" unique_id=2016340743 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Crate31" parent="Crates" unique_id=1631963576 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -4)
+particle_color = Color(0.87058824, 0.5803922, 0.3882353, 1)
+
+[node name="Crate32" parent="Crates" unique_id=1799446401 groups=["destructible"] instance=ExtResource("13_dnkej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -3)
+model_type = 1
+particle_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
+
+[node name="Squirrels" type="Node3D" parent="." unique_id=1591468342]
+
+[node name="Squirrel" parent="Squirrels" unique_id=26717900 instance=ExtResource("11_excbq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 0)
+
+[node name="Squirrel2" parent="Squirrels" unique_id=255957038 instance=ExtResource("11_excbq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 0)
+
+[node name="Flowers" type="Node3D" parent="." unique_id=2495820]
+
+[node name="Flower Bed" parent="Flowers" unique_id=129970044 instance=ExtResource("13_mm8aj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 1.6, 3)
+
+[node name="Flower" parent="Flowers/Flower Bed" unique_id=817671548 instance=ExtResource("14_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+model_type = 2
+
+[node name="Flower2" parent="Flowers/Flower Bed" unique_id=2074960451 instance=ExtResource("14_wtwp4")]
+model_type = 1
+
+[node name="Flower3" parent="Flowers/Flower Bed" unique_id=1347477528 instance=ExtResource("14_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+model_type = 2
+
+[node name="Flower Bed2" parent="Flowers" unique_id=1734471874 instance=ExtResource("13_mm8aj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 1.6, -3)
+
+[node name="Flower" parent="Flowers/Flower Bed2" unique_id=239330309 instance=ExtResource("14_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9999999, 0, 0)
+
+[node name="Flower2" parent="Flowers/Flower Bed2" unique_id=682575421 instance=ExtResource("14_wtwp4")]
+model_type = 3
+
+[node name="Flower3" parent="Flowers/Flower Bed2" unique_id=219132935 instance=ExtResource("14_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Flower Bed3" parent="Flowers" unique_id=1410045063 instance=ExtResource("13_mm8aj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 1.6, 3)
+
+[node name="Flower" parent="Flowers/Flower Bed3" unique_id=1196955512 instance=ExtResource("14_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+model_type = 1
+
+[node name="Flower2" parent="Flowers/Flower Bed3" unique_id=403208243 instance=ExtResource("14_wtwp4")]
+model_type = 2
+
+[node name="Flower3" parent="Flowers/Flower Bed3" unique_id=773759503 instance=ExtResource("14_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+model_type = 1
+
+[node name="Flower Bed4" parent="Flowers" unique_id=1542585069 instance=ExtResource("13_mm8aj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 1.6, -3)
+
+[node name="Flower" parent="Flowers/Flower Bed4" unique_id=1190055312 instance=ExtResource("14_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9999999, 0, 0)
+model_type = 3
+
+[node name="Flower2" parent="Flowers/Flower Bed4" unique_id=2107112600 instance=ExtResource("14_wtwp4")]
+
+[node name="Flower3" parent="Flowers/Flower Bed4" unique_id=1739181100 instance=ExtResource("14_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+model_type = 3
+
+[node name="Grass" type="Node3D" parent="." unique_id=1141556368]
+
+[node name="Grass" parent="Grass" unique_id=264774779 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 7)
+model_type = 1
+
+[node name="Grass2" parent="Grass" unique_id=1741250894 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.6, 9)
+
+[node name="Grass3" parent="Grass" unique_id=1501756037 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, 7)
+
+[node name="Grass4" parent="Grass" unique_id=2007083041 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.6, 8)
+
+[node name="Grass5" parent="Grass" unique_id=556884849 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, 9)
+model_type = 1
+
+[node name="Grass6" parent="Grass" unique_id=550399048 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 9)
+
+[node name="Grass7" parent="Grass" unique_id=681800290 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, 7)
+model_type = 1
+
+[node name="Grass8" parent="Grass" unique_id=2020773389 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, 9)
+model_type = 1
+
+[node name="Grass9" parent="Grass" unique_id=420224386 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 6)
+
+[node name="Grass10" parent="Grass" unique_id=1992617575 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, 5)
+model_type = 1
+
+[node name="Grass11" parent="Grass" unique_id=191275539 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, 5)
+model_type = 1
+
+[node name="Grass12" parent="Grass" unique_id=1090673378 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 6)
+
+[node name="Grass13" parent="Grass" unique_id=1954686110 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 1.6, -7.499999)
+model_type = 1
+
+[node name="Grass14" parent="Grass" unique_id=1492242280 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -8, 1.6, -9.499999)
+
+[node name="Grass15" parent="Grass" unique_id=965590334 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -9, 1.6, -7.499999)
+
+[node name="Grass16" parent="Grass" unique_id=1613809516 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.99999994, 1.6, -8.5)
+
+[node name="Grass17" parent="Grass" unique_id=1468367594 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.0000001, 1.6, -9.5)
+model_type = 1
+
+[node name="Grass18" parent="Grass" unique_id=438792799 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 1.6, -9.500001)
+
+[node name="Grass19" parent="Grass" unique_id=1351121284 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8, 1.6, -7.500001)
+
+[node name="Grass20" parent="Grass" unique_id=2038707162 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 1.6, -9.500001)
+model_type = 1
+
+[node name="Grass21" parent="Grass" unique_id=435620084 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 1.6, -6.5000005)
+
+[node name="Grass22" parent="Grass" unique_id=1350070289 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4, 1.6, -5.5)
+
+[node name="Grass23" parent="Grass" unique_id=1882374165 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.9999998, 1.6, -5.5)
+
+[node name="Grass24" parent="Grass" unique_id=1632162112 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 1.6, -6.4999995)
+model_type = 1
+
+[node name="Grass25" parent="Grass" unique_id=1453361269 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -7, 1.6, -2.4999995)
+model_type = 1
+
+[node name="Grass26" parent="Grass" unique_id=1120391452 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5, 1.6, -3.4999995)
+
+[node name="Grass27" parent="Grass" unique_id=112272835 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 1.6, -3.4999995)
+
+[node name="Grass28" parent="Grass" unique_id=1501012507 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1, 1.6, -2.4999995)
+model_type = 1
+
+[node name="Grass29" parent="Grass" unique_id=1159453209 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1, 1.6, -2.4999995)
+model_type = 1
+
+[node name="Grass30" parent="Grass" unique_id=1395335290 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3, 1.6, -3.4999995)
+
+[node name="Grass31" parent="Grass" unique_id=27934689 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 1.6, -3.4999995)
+
+[node name="Grass32" parent="Grass" unique_id=1465957959 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7, 1.6, -2.4999995)
+model_type = 1
+
+[node name="Grass33" parent="Grass" unique_id=526608488 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 7, 1.6, 2.4999995)
+model_type = 1
+
+[node name="Grass34" parent="Grass" unique_id=271932782 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 5, 1.6, 3.4999995)
+
+[node name="Grass35" parent="Grass" unique_id=1535661860 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 3, 1.6, 3.4999998)
+
+[node name="Grass36" parent="Grass" unique_id=734673425 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, 0.99999994, 1.6, 2.5)
+model_type = 1
+
+[node name="Grass37" parent="Grass" unique_id=1302063371 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -1, 1.6, 2.5)
+model_type = 1
+
+[node name="Grass38" parent="Grass" unique_id=681086271 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -3, 1.6, 3.5000002)
+
+[node name="Grass39" parent="Grass" unique_id=764393170 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -5, 1.6, 3.5000005)
+
+[node name="Grass40" parent="Grass" unique_id=410675691 instance=ExtResource("13_wtwp4")]
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -7, 1.6, 2.5000007)
+model_type = 1
+
+[node name="ParachuteSpawner" parent="." unique_id=1758164797 node_paths=PackedStringArray("spawn_points") instance=ExtResource("14_iwr0g")]
+spawn_points = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3"), NodePath("Marker3D4"), NodePath("Marker3D5"), NodePath("Marker3D6")]
+
+[node name="Marker3D" type="Marker3D" parent="ParachuteSpawner" unique_id=181361906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, 4)
+
+[node name="Marker3D2" type="Marker3D" parent="ParachuteSpawner" unique_id=498778013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, 4)
+
+[node name="Marker3D3" type="Marker3D" parent="ParachuteSpawner" unique_id=1194616540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, -4)
+
+[node name="Marker3D4" type="Marker3D" parent="ParachuteSpawner" unique_id=554455938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, -4)
+
+[node name="Marker3D5" type="Marker3D" parent="ParachuteSpawner" unique_id=962047353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -8)
+
+[node name="Marker3D6" type="Marker3D" parent="ParachuteSpawner" unique_id=1776449142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 8)
+
+[node name="PlayerSpawnPoints" type="Node3D" parent="." unique_id=43334286]
+
+[node name="Point1" type="Marker3D" parent="PlayerSpawnPoints" unique_id=371826717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.6, 8)
+
+[node name="Point2" type="Marker3D" parent="PlayerSpawnPoints" unique_id=672998819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 8)
+
+[node name="Point3" type="Marker3D" parent="PlayerSpawnPoints" unique_id=1438760254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, 8)
+
+[node name="Point4" type="Marker3D" parent="PlayerSpawnPoints" unique_id=1455390551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.6, -8)
+
+[node name="Point5" type="Marker3D" parent="PlayerSpawnPoints" unique_id=1071616407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -8)
+
+[node name="Point6" type="Marker3D" parent="PlayerSpawnPoints" unique_id=1970924271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, -8)
+
+[node name="PlayerSpawner" type="FusionSpawner" parent="." unique_id=881640437]
+spawnable_scenes = Array[PackedScene]([ExtResource("12_7h2jl")])
+
+[node name="WaterballoonSpawner" type="FusionSpawner" parent="." unique_id=1324687794 groups=["WaterballoonSpawner"]]
+spawnable_scenes = Array[PackedScene]([ExtResource("16_iwr0g")])
+
+[node name="PowerupSpawner" type="FusionSpawner" parent="." unique_id=1551573776 groups=["PowerupSpawner"]]
+spawnable_scenes = Array[PackedScene]([ExtResource("17_7o3do"), ExtResource("18_o7j4k"), ExtResource("19_31oqk"), ExtResource("20_x7jkp"), ExtResource("21_0qwwm"), ExtResource("22_t4umt"), ExtResource("23_4yk0h"), ExtResource("24_vmrhw"), ExtResource("25_cfnpk")])

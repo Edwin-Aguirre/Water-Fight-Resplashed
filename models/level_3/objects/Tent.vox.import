@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dkq07f0t8tg2i"
+path="res://.godot/imported/Tent.vox-4125df1a17ec35b96aa6e1908fcabef0.meshlib"
+
+[deps]
+
+source_file="res://models/level_3/objects/Tent.vox"
+dest_files=["res://.godot/imported/Tent.vox-4125df1a17ec35b96aa6e1908fcabef0.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

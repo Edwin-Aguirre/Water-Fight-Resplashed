@@ -1,0 +1,838 @@
+[gd_scene format=4 uid="uid://ctkgnsbo4u3oy"]
+
+[ext_resource type="Shader" uid="uid://dkcxlfypkwi85" path="res://shaders/vignette.gdshader" id="1_fiq81"]
+[ext_resource type="Script" uid="uid://dcpny6rl5m4ab" path="res://scripts/player/player_spawner.gd" id="1_gw1l3"]
+[ext_resource type="Shader" uid="uid://dmkkg40vmjjld" path="res://shaders/blur.gdshader" id="2_l37oo"]
+[ext_resource type="PackedScene" uid="uid://b6r8cyx02pa0o" path="res://scenes/shared/objects/ground.tscn" id="3_qpwj6"]
+[ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="4_ibugp"]
+[ext_resource type="Shader" uid="uid://bogw3koeq50ve" path="res://shaders/water.gdshader" id="5_5niy6"]
+[ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="5_qpwj6"]
+[ext_resource type="MeshLibrary" uid="uid://q75jx1x0tngd" path="res://models/shared/environment/Level Base.vox" id="6_ibugp"]
+[ext_resource type="PackedScene" uid="uid://dp4tucosk0dyq" path="res://scenes/shared/parachute/parachute_spawner.tscn" id="6_v8d84"]
+[ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="8_gw1l3"]
+[ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="9_p4se4"]
+[ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="10_sibr7"]
+[ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="11_lkn2k"]
+[ext_resource type="PackedScene" uid="uid://dscvxa0lbufh2" path="res://scenes/shared/powerups/shopping_cart_powerup.tscn" id="12_sbygb"]
+[ext_resource type="PackedScene" uid="uid://cgbfn3f1sm32k" path="res://scenes/shared/powerups/snail_powerup.tscn" id="13_5niy6"]
+[ext_resource type="PackedScene" uid="uid://cmqs5eho6q1eu" path="res://scenes/shared/powerups/speed_powerup.tscn" id="14_wikm6"]
+[ext_resource type="PackedScene" uid="uid://c8c3irtybml6n" path="res://scenes/shared/powerups/strength_powerup.tscn" id="15_1c1qw"]
+[ext_resource type="PackedScene" uid="uid://ca2qnjyb1p344" path="res://scenes/shared/powerups/waterballoon_powerup.tscn" id="16_1a10c"]
+[ext_resource type="PackedScene" uid="uid://c8gktsny40urc" path="res://scenes/shared/powerups/water_boost_powerup.tscn" id="17_mx6s3"]
+[ext_resource type="PackedScene" uid="uid://iqcmryd0n0ki" path="res://scenes/level_2/objects/cooler.tscn" id="19_lkn2k"]
+[ext_resource type="PackedScene" uid="uid://cc2tuororltqo" path="res://scenes/level_2/objects/bucket.tscn" id="20_sbygb"]
+[ext_resource type="PackedScene" uid="uid://ci4s17plw6m0f" path="res://scenes/level_2/objects/beach_chair.tscn" id="21_5niy6"]
+[ext_resource type="PackedScene" uid="uid://b2nimowdr2qc" path="res://scenes/level_2/objects/sand_castle.tscn" id="22_sbygb"]
+[ext_resource type="PackedScene" uid="uid://cfipx1otyi7bs" path="res://scenes/level_2/animals/crab.tscn" id="24_wikm6"]
+[ext_resource type="PackedScene" uid="uid://bn8kw7nmrj8hq" path="res://scenes/level_2/animals/fish.tscn" id="25_1c1qw"]
+[ext_resource type="PackedScene" uid="uid://wvh5w0v3k73g" path="res://scenes/level_2/objects/lifeguard_chair.tscn" id="26_7d3nu"]
+[ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="27_r6ket"]
+[ext_resource type="MeshLibrary" uid="uid://bfj5i0xbyg4am" path="res://models/shared/player/Player.vox" id="28_xworo"]
+[ext_resource type="Material" uid="uid://cqd34yjuf21rx" path="res://materials/tree.tres" id="29_xworo"]
+[ext_resource type="ArrayMesh" uid="uid://ixnxoedeodo3" path="res://models/level_2/objects/Beach Umbrella.vox" id="30_wwjag"]
+[ext_resource type="PackedScene" uid="uid://drhfkhm7dtare" path="res://scenes/level_2/animals/seagull.tscn" id="31_wwjag"]
+[ext_resource type="ArrayMesh" uid="uid://bucf77omoyy04" path="res://models/level_2/objects/Boat.vox" id="32_rvwo1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7d3nu"]
+shader = ExtResource("1_fiq81")
+shader_parameter/inner_radius = 0.1
+shader_parameter/outer_radius = 2.0
+shader_parameter/vignette_strength = 1.5
+shader_parameter/dither_strength = 0.03
+shader_parameter/vignette_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r6ket"]
+shader = ExtResource("2_l37oo")
+shader_parameter/limit = 0.350000016625
+shader_parameter/blur = 2.0
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xworo"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_7o3do"]
+sky_material = SubResource("ProceduralSkyMaterial_xworo")
+
+[sub_resource type="Environment" id="Environment_wwjag"]
+background_mode = 1
+background_color = Color(0.95686275, 0.7294118, 0.47843137, 1)
+sky = SubResource("Sky_7o3do")
+ambient_light_source = 2
+ambient_light_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
+tonemap_mode = 2
+ssao_enabled = true
+ssil_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oe0wt"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ymvii"]
+_surfaces = [{
+"aabb": AABB(-5, 0, -5, 10, 1.6, 10),
+"attribute_data": PackedByteArray("N5ZI/zeWSP83lkj/N5ZI/zeWSP83lkj/lElA/5RJQP+USUD/lElA/5RJQP+USUD/lElA/5RJQP+USUD/lElA/5RJQP+USUD/tmpN/7ZqTf+2ak3/tmpN/7ZqTf+2ak3/KWhK/yloSv8paEr/KWhK/yloSv8paEr/N5ZI/zeWSP83lkj/N5ZI/zeWSP83lkj/lElA/5RJQP+USUD/lElA/5RJQP+USUD/tmpN/7ZqTf+2ak3/tmpN/7ZqTf+2ak3/KWhK/yloSv8paEr/KWhK/yloSv8paEr/N5ZI/zeWSP83lkj/N5ZI/zeWSP83lkj/lElA/5RJQP+USUD/lElA/5RJQP+USUD/tmpN/7ZqTf+2ak3/tmpN/7ZqTf+2ak3/KWhK/yloSv8paEr/KWhK/yloSv8paEr/N5ZI/zeWSP83lkj/N5ZI/zeWSP83lkj/lElA/5RJQP+USUD/lElA/5RJQP+USUD/tmpN/7ZqTf+2ak3/tmpN/7ZqTf+2ak3/KWhK/yloSv8paEr/KWhK/yloSv8paEr/N5ZI/zeWSP83lkj/N5ZI/zeWSP83lkj/"),
+"format": 34359738383,
+"material": SubResource("StandardMaterial3D_oe0wt"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 108,
+"vertex_data": PackedByteArray("AACgwM3MzD8AAKDAAACgQM3MzD8AAKDAAACgQM3MzD8AAKBAAACgQM3MzD8AAKBAAACgwM3MzD8AAKBAAACgwM3MzD8AAKDAAACgQAAAAAAAAKBAAACgQAAAAAAAAKDAAACgwAAAAAAAAKDAAACgwAAAAAAAAKDAAACgwAAAAAAAAKBAAACgQAAAAAAAAKBAAACgwM3MzD4AAKDAAACgwM3MzD4AAKBAAACgwAAAAAAAAKBAAACgwAAAAAAAAKBAAACgwAAAAAAAAKDAAACgwM3MzD4AAKDAAACgwM3MTD8AAKDAAACgwM3MTD8AAKBAAACgwM3MzD4AAKBAAACgwM3MzD4AAKBAAACgwM3MzD4AAKDAAACgwM3MTD8AAKDAAACgwJqZmT8AAKDAAACgwJqZmT8AAKBAAACgwM3MTD8AAKBAAACgwM3MTD8AAKBAAACgwM3MTD8AAKDAAACgwJqZmT8AAKDAAACgwM3MzD8AAKDAAACgwM3MzD8AAKBAAACgwJqZmT8AAKBAAACgwJqZmT8AAKBAAACgwJqZmT8AAKDAAACgwM3MzD8AAKDAAACgQM3MzD4AAKDAAACgQAAAAAAAAKDAAACgQAAAAAAAAKBAAACgQAAAAAAAAKBAAACgQM3MzD4AAKBAAACgQM3MzD4AAKDAAACgQM3MTD8AAKDAAACgQM3MzD4AAKDAAACgQM3MzD4AAKBAAACgQM3MzD4AAKBAAACgQM3MTD8AAKBAAACgQM3MTD8AAKDAAACgQJqZmT8AAKDAAACgQM3MTD8AAKDAAACgQM3MTD8AAKBAAACgQM3MTD8AAKBAAACgQJqZmT8AAKBAAACgQJqZmT8AAKDAAACgQM3MzD8AAKDAAACgQJqZmT8AAKDAAACgQJqZmT8AAKBAAACgQJqZmT8AAKBAAACgQM3MzD8AAKBAAACgQM3MzD8AAKDAAACgwAAAAAAAAKBAAACgwM3MzD4AAKBAAACgQM3MzD4AAKBAAACgQM3MzD4AAKBAAACgQAAAAAAAAKBAAACgwAAAAAAAAKBAAACgwM3MzD4AAKBAAACgwM3MTD8AAKBAAACgQM3MTD8AAKBAAACgQM3MTD8AAKBAAACgQM3MzD4AAKBAAACgwM3MzD4AAKBAAACgwM3MTD8AAKBAAACgwJqZmT8AAKBAAACgQJqZmT8AAKBAAACgQJqZmT8AAKBAAACgQM3MTD8AAKBAAACgwM3MTD8AAKBAAACgwJqZmT8AAKBAAACgwM3MzD8AAKBAAACgQM3MzD8AAKBAAACgQM3MzD8AAKBAAACgQJqZmT8AAKBAAACgwJqZmT8AAKBAAACgQM3MzD4AAKDAAACgwM3MzD4AAKDAAACgwAAAAAAAAKDAAACgwAAAAAAAAKDAAACgQAAAAAAAAKDAAACgQM3MzD4AAKDAAACgQM3MTD8AAKDAAACgwM3MTD8AAKDAAACgwM3MzD4AAKDAAACgwM3MzD4AAKDAAACgQM3MzD4AAKDAAACgQM3MTD8AAKDAAACgQJqZmT8AAKDAAACgwJqZmT8AAKDAAACgwM3MTD8AAKDAAACgwM3MTD8AAKDAAACgQM3MTD8AAKDAAACgQJqZmT8AAKDAAACgQM3MzD8AAKDAAACgwM3MzD8AAKDAAACgwJqZmT8AAKDAAACgwJqZmT8AAKDAAACgQJqZmT8AAKDAAACgQM3MzD8AAKDA/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA")
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wikm6"]
+render_priority = 0
+shader = ExtResource("5_5niy6")
+shader_parameter/water_color = Color(0.3529412, 0.77254903, 0.80784315, 0.8117647)
+shader_parameter/deep_water_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+shader_parameter/foam_color = Color(0.91764706, 0.87058824, 0.8745098, 1)
+shader_parameter/transparency = 0.70000003325
+shader_parameter/depth_distance = 0.0
+shader_parameter/mesh_size = Vector2(10, 10)
+shader_parameter/outline_thickness = 0.150000007125
+shader_parameter/wave_speed = 1.5
+shader_parameter/wave_height = -0.15
+shader_parameter/wave_frequency = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x8dp7"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_v7rmm"]
+_surfaces = [{
+"aabb": AABB(-0.3, 0, -0.4, 0.70000005, 1.1, 0.8),
+"attribute_data": PackedByteArray("pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/////////////////////////////////5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/////////////////////////////////5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/////////////////////////////////5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/////////////////////////////////pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/////////////////////////////////pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/IR0l/yEdJf8hHSX/////////////////////////////////pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/////////////////////////////////5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/pbC2/6Wwtv+lsLb/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/5VhY/+VYWP/lWFj/"),
+"format": 34359738383,
+"material": SubResource("StandardMaterial3D_x8dp7"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 732,
+"vertex_data": PackedByteArray("zczMvc3MzD3NzMw9AAAAAM3MzD3NzMw9AAAAAM3MzD3NzEw+AAAAAM3MzD3NzEw+zczMvc3MzD3NzEw+zczMvc3MzD3NzMw9zczMPc3MzD3NzMw9zcxMPs3MzD3NzMw9zcxMPs3MzD3NzEw+zcxMPs3MzD3NzEw+zczMPc3MzD3NzEw+zczMPc3MzD3NzMw9zcxMvs3MzD7NzMy9AAAAAM3MzD7NzMy9AAAAAM3MzD4AAAAAAAAAAM3MzD4AAAAAzcxMvs3MzD4AAAAAzcxMvs3MzD7NzMy9zczMvc3MzD4AAAAAzcxMPs3MzD4AAAAAzcxMPs3MzD7NzMw9zcxMPs3MzD7NzMw9zczMvc3MzD7NzMw9zczMvc3MzD4AAAAAzczMvc3MzD7NzEy+zcxMPs3MzD7NzEy+zcxMPs3MzD7NzMy9zcxMPs3MzD7NzMy9zczMvc3MzD7NzMy9zczMvc3MzD7NzEy+zczMPc3MzD7NzMy9mpmZPs3MzD7NzMy9mpmZPs3MzD4AAAAAmpmZPs3MzD4AAAAAzczMPc3MzD4AAAAAzczMPc3MzD7NzMy9mpmZvs3MTD/NzMw9zcxMvs3MTD/NzMw9zcxMvs3MTD/NzEw+zcxMvs3MTD/NzEw+mpmZvs3MTD/NzEw+mpmZvs3MTD/NzMw9mpmZPs3MTD/NzMw9zczMPs3MTD/NzMw9zczMPs3MTD/NzEw+zczMPs3MTD/NzEw+mpmZPs3MTD/NzEw+mpmZPs3MTD/NzMw9mpmZvmdmZj+amZm+zcxMvmdmZj+amZm+zcxMvmdmZj/NzMw9zcxMvmdmZj/NzMw9mpmZvmdmZj/NzMw9mpmZvmdmZj+amZm+zcxMvmdmZj/NzMw9zczMvWdmZj/NzMw9zczMvWdmZj+amZk+zczMvWdmZj+amZk+zcxMvmdmZj+amZk+zcxMvmdmZj/NzMw9zcxMvmdmZj/NzMy+zczMvWdmZj/NzMy+zczMvWdmZj+amZm+zczMvWdmZj+amZm+zcxMvmdmZj+amZm+zcxMvmdmZj/NzMy+zczMvWdmZj/NzEw+AAAAAGdmZj/NzEw+AAAAAGdmZj/NzMw+AAAAAGdmZj/NzMw+zczMvWdmZj/NzMw+zczMvWdmZj/NzEw+AAAAAGdmZj+amZk+zcxMPmdmZj+amZk+zcxMPmdmZj/NzMw+zcxMPmdmZj/NzMw+AAAAAGdmZj/NzMw+AAAAAGdmZj+amZk+AAAAAGdmZj/NzEw+zczMPWdmZj/NzEw+zczMPWdmZj+amZk+zczMPWdmZj+amZk+AAAAAGdmZj+amZk+AAAAAGdmZj/NzEw+zczMPWdmZj/NzEw+mpmZPmdmZj/NzEw+mpmZPmdmZj+amZk+mpmZPmdmZj+amZk+zczMPWdmZj+amZk+zczMPWdmZj/NzEw+zcxMPmdmZj/NzMw9mpmZPmdmZj/NzMw9mpmZPmdmZj/NzEw+mpmZPmdmZj/NzEw+zcxMPmdmZj/NzEw+zcxMPmdmZj/NzMw9zcxMPmdmZj/NzMy+mpmZPmdmZj/NzMy+mpmZPmdmZj+amZm+mpmZPmdmZj+amZm+zcxMPmdmZj+amZm+zcxMPmdmZj/NzMy+mpmZPmdmZj+amZm+zczMPmdmZj+amZm+zczMPmdmZj/NzMw9zczMPmdmZj/NzMw9mpmZPmdmZj/NzMw9mpmZPmdmZj+amZm+zcxMvgAAgD+amZm+zczMvQAAgD+amZm+zczMvQAAgD/NzMw9zczMvQAAgD/NzMw9zcxMvgAAgD/NzMw9zcxMvgAAgD+amZm+zczMvQAAgD/NzMw9zcxMPgAAgD/NzMw9zcxMPgAAgD/NzEw+zcxMPgAAgD/NzEw+zczMvQAAgD/NzEw+zczMvQAAgD/NzMw9zczMvQAAgD/NzMy+zcxMPgAAgD/NzMy+zcxMPgAAgD+amZm+zcxMPgAAgD+amZm+zczMvQAAgD+amZm+zczMvQAAgD/NzMy+zcxMPgAAgD+amZm+mpmZPgAAgD+amZm+mpmZPgAAgD/NzMw9mpmZPgAAgD/NzMw9zcxMPgAAgD/NzMw9zcxMPgAAgD+amZm+zczMvc3MjD+amZm+AAAAAM3MjD+amZm+AAAAAM3MjD/NzMw9AAAAAM3MjD/NzMw9zczMvc3MjD/NzMw9zczMvc3MjD+amZm+AAAAAM3MjD8AAAAAzczMPc3MjD8AAAAAzczMPc3MjD/NzMw9zczMPc3MjD/NzMw9AAAAAM3MjD/NzMw9AAAAAM3MjD8AAAAAAAAAAM3MjD+amZm+zcxMPs3MjD+amZm+zcxMPs3MjD8AAAAAzcxMPs3MjD8AAAAAAAAAAM3MjD8AAAAAAAAAAM3MjD+amZm+zczMPc3MjD8AAAAAzcxMPs3MjD8AAAAAzcxMPs3MjD/NzMw9zcxMPs3MjD/NzMw9zczMPc3MjD/NzMw9zczMPc3MjD8AAAAAAAAAAAAAAADNzEw+AAAAAAAAAADNzMy9zczMvQAAAADNzMy9zczMvQAAAADNzMy9zczMvQAAAADNzEw+AAAAAAAAAADNzEw+zcxMPgAAAAAAAAAAzcxMPgAAAADNzMy9AAAAAAAAAADNzMy9AAAAAAAAAADNzMy9AAAAAAAAAAAAAAAAzcxMPgAAAAAAAAAAzcxMPgAAAADNzEw+zcxMPgAAAAAAAAAAzczMPQAAAAAAAAAAzczMPQAAAAAAAAAAzczMPQAAAADNzEw+zcxMPgAAAADNzEw+zczMvc3MzD0AAAAAzczMvc3MzD3NzMy9zcxMvs3MzD3NzMy9zcxMvs3MzD3NzMy9zcxMvs3MzD0AAAAAzczMvc3MzD0AAAAAzcxMPs3MzD3NzMy9zcxMPs3MzD3NzEy+zczMvc3MzD3NzEy+zczMvc3MzD3NzEy+zczMvc3MzD3NzMy9zcxMPs3MzD3NzMy9zczMPc3MzD3NzMw9zczMPc3MzD0AAAAAAAAAAM3MzD0AAAAAAAAAAM3MzD0AAAAAAAAAAM3MzD3NzMw9zczMPc3MzD3NzMw9mpmZPs3MzD0AAAAAmpmZPs3MzD3NzMy9zcxMPs3MzD3NzMy9zcxMPs3MzD3NzMy9zcxMPs3MzD0AAAAAmpmZPs3MzD0AAAAAAAAAAAAAAD/NzEw+AAAAAAAAAD+amZm+zcxMvgAAAD+amZm+zcxMvgAAAD+amZm+zcxMvgAAAD/NzEw+AAAAAAAAAD/NzEw+mpmZPgAAAD/NzEw+mpmZPgAAAD8AAAAAAAAAAAAAAD8AAAAAAAAAAAAAAD8AAAAAAAAAAAAAAD/NzEw+mpmZPgAAAD/NzEw+mpmZPgAAAD/NzMy9mpmZPgAAAD+amZm+AAAAAAAAAD+amZm+AAAAAAAAAD+amZm+AAAAAAAAAD/NzMy9mpmZPgAAAD/NzMy9mpmZPgAAAD8AAAAAmpmZPgAAAD/NzMy9zczMPQAAAD/NzMy9zczMPQAAAD/NzMy9zczMPQAAAD8AAAAAmpmZPgAAAD8AAAAAAAAAAJqZGT+amZk+AAAAAJqZGT/NzEw+zcxMvpqZGT/NzEw+zcxMvpqZGT/NzEw+zcxMvpqZGT+amZk+AAAAAJqZGT+amZk+mpmZPpqZGT+amZk+mpmZPpqZGT/NzEw+zczMPZqZGT/NzEw+zczMPZqZGT/NzEw+zczMPZqZGT+amZk+mpmZPpqZGT+amZk+zcxMvjMzMz/NzEw+zcxMvjMzMz8AAAAAmpmZvjMzMz8AAAAAmpmZvjMzMz8AAAAAmpmZvjMzMz/NzEw+zcxMvjMzMz/NzEw+zcxMvjMzMz8AAAAAzcxMvjMzMz+amZm+mpmZvjMzMz+amZm+mpmZvjMzMz+amZm+mpmZvjMzMz8AAAAAzcxMvjMzMz8AAAAAmpmZPjMzMz+amZm+mpmZPjMzMz/NzMy+zcxMvjMzMz/NzMy+zcxMvjMzMz/NzMy+zcxMvjMzMz+amZm+mpmZPjMzMz+amZm+zczMPTMzMz+amZk+zczMPTMzMz/NzEw+AAAAADMzMz/NzEw+AAAAADMzMz/NzEw+AAAAADMzMz+amZk+zczMPTMzMz+amZk+zczMPjMzMz/NzEw+zczMPjMzMz8AAAAAmpmZPjMzMz8AAAAAmpmZPjMzMz8AAAAAmpmZPjMzMz/NzEw+zczMPjMzMz/NzEw+zczMPjMzMz8AAAAAzczMPjMzMz+amZm+mpmZPjMzMz+amZm+mpmZPjMzMz+amZm+mpmZPjMzMz8AAAAAzczMPjMzMz8AAAAAzcxMPs3MTD/NzMw+zcxMPs3MTD+amZk+zczMvc3MTD+amZk+zczMvc3MTD+amZk+zczMvc3MTD/NzMw+zcxMPs3MTD/NzMw+mpmZvs3MTD8AAAAAmpmZvs3MTD/NzEw+mpmZvjMzMz/NzEw+mpmZvjMzMz/NzEw+mpmZvjMzMz8AAAAAmpmZvs3MTD8AAAAAmpmZvmdmZj+amZm+mpmZvmdmZj/NzMw9mpmZvs3MTD/NzMw9mpmZvs3MTD/NzMw9mpmZvs3MTD+amZm+mpmZvmdmZj+amZm+mpmZvs3MTD+amZm+mpmZvs3MTD8AAAAAmpmZvjMzMz8AAAAAmpmZvjMzMz8AAAAAmpmZvjMzMz+amZm+mpmZvs3MTD+amZm+zcxMvs3MTD/NzEw+zcxMvs3MTD+amZk+zcxMvpqZGT+amZk+zcxMvpqZGT+amZk+zcxMvpqZGT/NzEw+zcxMvs3MTD/NzEw+zcxMvmdmZj/NzMw9zcxMvmdmZj+amZk+zcxMvs3MTD+amZk+zcxMvs3MTD+amZk+zcxMvs3MTD/NzMw9zcxMvmdmZj/NzMw9zcxMvjMzMz+amZm+zcxMvjMzMz/NzEw+zcxMvgAAAD/NzEw+zcxMvgAAAD/NzEw+zcxMvgAAAD+amZm+zcxMvjMzMz+amZm+zcxMvgAAgD+amZm+zcxMvgAAgD/NzMw9zcxMvmdmZj/NzMw9zcxMvmdmZj/NzMw9zcxMvmdmZj+amZm+zcxMvgAAgD+amZm+zcxMvs3MzD7NzMy9zcxMvs3MzD4AAAAAzcxMvs3MzD0AAAAAzcxMvs3MzD0AAAAAzcxMvs3MzD3NzMy9zcxMvs3MzD7NzMy9zcxMvmdmZj/NzMy+zcxMvmdmZj+amZm+zcxMvjMzMz+amZm+zcxMvjMzMz+amZm+zcxMvjMzMz/NzMy+zcxMvmdmZj/NzMy+zczMvWdmZj+amZk+zczMvWdmZj/NzMw+zczMvc3MTD/NzMw+zczMvc3MTD/NzMw+zczMvc3MTD+amZk+zczMvWdmZj+amZk+zczMvc3MzD3NzMy9zczMvc3MzD3NzEw+zczMvQAAAADNzEw+zczMvQAAAADNzEw+zczMvQAAAADNzMy9zczMvc3MzD3NzMy9zczMvQAAgD/NzMw9zczMvQAAgD/NzEw+zczMvWdmZj/NzEw+zczMvWdmZj/NzEw+zczMvWdmZj/NzMw9zczMvQAAgD/NzMw9zczMvc3MzD4AAAAAzczMvc3MzD7NzMw9zczMvc3MzD3NzMw9zczMvc3MzD3NzMw9zczMvc3MzD0AAAAAzczMvc3MzD4AAAAAzczMvc3MjD+amZm+zczMvc3MjD/NzMw9zczMvQAAgD/NzMw9zczMvQAAgD/NzMw9zczMvQAAgD+amZm+zczMvc3MjD+amZm+zczMvc3MzD7NzEy+zczMvc3MzD7NzMy9zczMvc3MzD3NzMy9zczMvc3MzD3NzMy9zczMvc3MzD3NzEy+zczMvc3MzD7NzEy+zczMvQAAgD/NzMy+zczMvQAAgD+amZm+zczMvWdmZj+amZm+zczMvWdmZj+amZm+zczMvWdmZj/NzMy+zczMvQAAgD/NzMy+AAAAAAAAAD/NzMy9AAAAAAAAAD8AAAAAAAAAAM3MzD4AAAAAAAAAAM3MzD4AAAAAAAAAAM3MzD7NzMy9AAAAAAAAAD/NzMy9zczMPTMzMz/NzEw+zczMPTMzMz+amZk+zczMPZqZGT+amZk+zczMPZqZGT+amZk+zczMPZqZGT/NzEw+zczMPTMzMz/NzEw+zczMPc3MzD0AAAAAzczMPc3MzD3NzEw+zczMPQAAAADNzEw+zczMPQAAAADNzEw+zczMPQAAAAAAAAAAzczMPc3MzD0AAAAAAAAAADMzMz/NzEw+AAAAAJqZGT/NzEw+AAAAAJqZGT+amZk+AAAAAJqZGT+amZk+AAAAADMzMz+amZk+AAAAADMzMz/NzEw+AAAAAM3MzD0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADNzEw+AAAAAAAAAADNzEw+AAAAAM3MzD3NzEw+AAAAAM3MzD0AAAAAzczMPQAAAD/NzMy9zczMPc3MzD7NzMy9zczMPc3MzD4AAAAAzczMPc3MzD4AAAAAzczMPQAAAD8AAAAAzczMPQAAAD/NzMy9zcxMPmdmZj+amZk+zcxMPs3MTD+amZk+zcxMPs3MTD/NzMw+zcxMPs3MTD/NzMw+zcxMPmdmZj/NzMw+zcxMPmdmZj+amZk+zcxMPs3MzD3NzMy9zcxMPgAAAADNzMy9zcxMPgAAAADNzEw+zcxMPgAAAADNzEw+zcxMPs3MzD3NzEw+zcxMPs3MzD3NzMy9zcxMPgAAgD/NzMw9zcxMPmdmZj/NzMw9zcxMPmdmZj/NzEw+zcxMPmdmZj/NzEw+zcxMPgAAgD/NzEw+zcxMPgAAgD/NzMw9zcxMPs3MzD4AAAAAzcxMPs3MzD0AAAAAzcxMPs3MzD3NzMw9zcxMPs3MzD3NzMw9zcxMPs3MzD7NzMw9zcxMPs3MzD4AAAAAzcxMPs3MjD+amZm+zcxMPgAAgD+amZm+zcxMPgAAgD/NzMw9zcxMPgAAgD/NzMw9zcxMPs3MjD/NzMw9zcxMPs3MjD+amZm+zcxMPs3MzD7NzEy+zcxMPs3MzD3NzEy+zcxMPs3MzD3NzMy9zcxMPs3MzD3NzMy9zcxMPs3MzD7NzMy9zcxMPs3MzD7NzEy+zcxMPgAAgD/NzMy+zcxMPmdmZj/NzMy+zcxMPmdmZj+amZm+zcxMPmdmZj+amZm+zcxMPgAAgD+amZm+zcxMPgAAgD/NzMy+mpmZPs3MTD/NzEw+mpmZPpqZGT/NzEw+mpmZPpqZGT+amZk+mpmZPpqZGT+amZk+mpmZPs3MTD+amZk+mpmZPs3MTD/NzEw+mpmZPmdmZj/NzMw9mpmZPs3MTD/NzMw9mpmZPs3MTD+amZk+mpmZPs3MTD+amZk+mpmZPmdmZj+amZk+mpmZPmdmZj/NzMw9mpmZPjMzMz+amZm+mpmZPgAAAD+amZm+mpmZPgAAAD/NzEw+mpmZPgAAAD/NzEw+mpmZPjMzMz/NzEw+mpmZPjMzMz+amZm+mpmZPgAAgD+amZm+mpmZPmdmZj+amZm+mpmZPmdmZj/NzMw9mpmZPmdmZj/NzMw9mpmZPgAAgD/NzMw9mpmZPgAAgD+amZm+mpmZPs3MzD7NzMy9mpmZPs3MzD3NzMy9mpmZPs3MzD0AAAAAmpmZPs3MzD0AAAAAmpmZPs3MzD4AAAAAmpmZPs3MzD7NzMy9mpmZPmdmZj/NzMy+mpmZPjMzMz/NzMy+mpmZPjMzMz+amZm+mpmZPjMzMz+amZm+mpmZPmdmZj+amZm+mpmZPmdmZj/NzMy+zczMPs3MTD8AAAAAzczMPjMzMz8AAAAAzczMPjMzMz/NzEw+zczMPjMzMz/NzEw+zczMPs3MTD/NzEw+zczMPs3MTD8AAAAAzczMPmdmZj+amZm+zczMPs3MTD+amZm+zczMPs3MTD/NzMw9zczMPs3MTD/NzMw9zczMPmdmZj/NzMw9zczMPmdmZj+amZm+zczMPs3MTD+amZm+zczMPjMzMz+amZm+zczMPjMzMz8AAAAAzczMPjMzMz8AAAAAzczMPs3MTD8AAAAAzczMPs3MTD+amZm+zczMvc3MTD/NzMw+zczMvWdmZj/NzMw+zcxMPmdmZj/NzMw+zcxMPmdmZj/NzMw+zcxMPs3MTD/NzMw+zczMvc3MTD/NzMw+zcxMvpqZGT+amZk+zcxMvs3MTD+amZk+AAAAAM3MTD+amZk+AAAAAM3MTD+amZk+AAAAAJqZGT+amZk+zcxMvpqZGT+amZk+zczMPZqZGT+amZk+zczMPc3MTD+amZk+mpmZPs3MTD+amZk+mpmZPs3MTD+amZk+mpmZPpqZGT+amZk+zczMPZqZGT+amZk+AAAAADMzMz+amZk+AAAAAM3MTD+amZk+zczMPc3MTD+amZk+zczMPc3MTD+amZk+zczMPTMzMz+amZk+AAAAADMzMz+amZk+zcxMvs3MTD+amZk+zcxMvmdmZj+amZk+zczMvWdmZj+amZk+zczMvWdmZj+amZk+zczMvc3MTD+amZk+zcxMvs3MTD+amZk+zcxMPs3MTD+amZk+zcxMPmdmZj+amZk+mpmZPmdmZj+amZk+mpmZPmdmZj+amZk+mpmZPs3MTD+amZk+zcxMPs3MTD+amZk+zczMvQAAAADNzEw+zczMvc3MzD3NzEw+AAAAAM3MzD3NzEw+AAAAAM3MzD3NzEw+AAAAAAAAAADNzEw+zczMvQAAAADNzEw+zczMPQAAAADNzEw+zczMPc3MzD3NzEw+zcxMPs3MzD3NzEw+zcxMPs3MzD3NzEw+zcxMPgAAAADNzEw+zczMPQAAAADNzEw+zcxMvgAAAD/NzEw+zcxMvpqZGT/NzEw+mpmZPpqZGT/NzEw+mpmZPpqZGT/NzEw+mpmZPgAAAD/NzEw+zcxMvgAAAD/NzEw+AAAAAJqZGT/NzEw+AAAAADMzMz/NzEw+zczMPTMzMz/NzEw+zczMPTMzMz/NzEw+zczMPZqZGT/NzEw+AAAAAJqZGT/NzEw+mpmZvjMzMz/NzEw+mpmZvs3MTD/NzEw+zcxMvs3MTD/NzEw+zcxMvs3MTD/NzEw+zcxMvjMzMz/NzEw+mpmZvjMzMz/NzEw+mpmZPjMzMz/NzEw+mpmZPs3MTD/NzEw+zczMPs3MTD/NzEw+zczMPs3MTD/NzEw+zczMPjMzMz/NzEw+mpmZPjMzMz/NzEw+zczMvWdmZj/NzEw+zczMvQAAgD/NzEw+zcxMPgAAgD/NzEw+zcxMPgAAgD/NzEw+zcxMPmdmZj/NzEw+zczMvWdmZj/NzEw+zczMvc3MzD3NzMw9zczMvc3MzD7NzMw9zcxMPs3MzD7NzMw9zcxMPs3MzD7NzMw9zcxMPs3MzD3NzMw9zczMvc3MzD3NzMw9mpmZvs3MTD/NzMw9mpmZvmdmZj/NzMw9zcxMvmdmZj/NzMw9zcxMvmdmZj/NzMw9zcxMvs3MTD/NzMw9mpmZvs3MTD/NzMw9mpmZPs3MTD/NzMw9mpmZPmdmZj/NzMw9zczMPmdmZj/NzMw9zczMPmdmZj/NzMw9zczMPs3MTD/NzMw9mpmZPs3MTD/NzMw9zcxMvmdmZj/NzMw9zcxMvgAAgD/NzMw9zczMvQAAgD/NzMw9zczMvQAAgD/NzMw9zczMvWdmZj/NzMw9zcxMvmdmZj/NzMw9zcxMPmdmZj/NzMw9zcxMPgAAgD/NzMw9mpmZPgAAgD/NzMw9mpmZPgAAgD/NzMw9mpmZPmdmZj/NzMw9zcxMPmdmZj/NzMw9zczMvQAAgD/NzMw9zczMvc3MjD/NzMw9AAAAAM3MjD/NzMw9AAAAAM3MjD/NzMw9AAAAAAAAgD/NzMw9zczMvQAAgD/NzMw9AAAAAAAAgD/NzMw9AAAAAM3MjD/NzMw9zczMPc3MjD/NzMw9zczMPc3MjD/NzMw9zczMPQAAgD/NzMw9AAAAAAAAgD/NzMw9zczMPQAAgD/NzMw9zczMPc3MjD/NzMw9zcxMPs3MjD/NzMw9zcxMPs3MjD/NzMw9zcxMPgAAgD/NzMw9zczMPQAAgD/NzMw9AAAAAAAAAAAAAAAAAAAAAM3MzD0AAAAAzczMPc3MzD0AAAAAzczMPc3MzD0AAAAAzczMPQAAAAAAAAAAAAAAAAAAAAAAAAAAzcxMvs3MzD0AAAAAzcxMvs3MzD4AAAAAzczMvc3MzD4AAAAAzczMvc3MzD4AAAAAzczMvc3MzD0AAAAAzcxMvs3MzD0AAAAAzcxMPs3MzD0AAAAAzcxMPs3MzD4AAAAAmpmZPs3MzD4AAAAAmpmZPs3MzD4AAAAAmpmZPs3MzD0AAAAAzcxMPs3MzD0AAAAAAAAAAM3MzD4AAAAAAAAAAAAAAD8AAAAAzczMPQAAAD8AAAAAzczMPQAAAD8AAAAAzczMPc3MzD4AAAAAAAAAAM3MzD4AAAAAzcxMPs3MzD3NzMy9zczMvc3MzD3NzMy9zczMvQAAAADNzMy9zczMvQAAAADNzMy9zcxMPgAAAADNzMy9zcxMPs3MzD3NzMy9zczMvc3MzD7NzMy9zcxMvs3MzD7NzMy9zcxMvs3MzD3NzMy9zcxMvs3MzD3NzMy9zczMvc3MzD3NzMy9zczMvc3MzD7NzMy9mpmZPs3MzD7NzMy9zcxMPs3MzD7NzMy9zcxMPs3MzD3NzMy9zcxMPs3MzD3NzMy9mpmZPs3MzD3NzMy9mpmZPs3MzD7NzMy9zczMPQAAAD/NzMy9AAAAAAAAAD/NzMy9AAAAAM3MzD7NzMy9AAAAAM3MzD7NzMy9zczMPc3MzD7NzMy9zczMPQAAAD/NzMy9zcxMPs3MzD7NzEy+zczMvc3MzD7NzEy+zczMvc3MzD3NzEy+zczMvc3MzD3NzEy+zcxMPs3MzD3NzEy+zcxMPs3MzD7NzEy+mpmZPjMzMz+amZm+zcxMvjMzMz+amZm+zcxMvgAAAD+amZm+zcxMvgAAAD+amZm+mpmZPgAAAD+amZm+mpmZPjMzMz+amZm+zcxMvmdmZj+amZm+mpmZvmdmZj+amZm+mpmZvjMzMz+amZm+mpmZvjMzMz+amZm+zcxMvjMzMz+amZm+zcxMvmdmZj+amZm+zczMPmdmZj+amZm+mpmZPmdmZj+amZm+mpmZPjMzMz+amZm+mpmZPjMzMz+amZm+zczMPjMzMz+amZm+zczMPmdmZj+amZm+zczMvQAAgD+amZm+zcxMvgAAgD+amZm+zcxMvmdmZj+amZm+zcxMvmdmZj+amZm+zczMvWdmZj+amZm+zczMvQAAgD+amZm+mpmZPgAAgD+amZm+zcxMPgAAgD+amZm+zcxMPmdmZj+amZm+zcxMPmdmZj+amZm+mpmZPmdmZj+amZm+mpmZPgAAgD+amZm+zcxMPs3MjD+amZm+zczMvc3MjD+amZm+zczMvQAAgD+amZm+zczMvQAAgD+amZm+zcxMPgAAgD+amZm+zcxMPs3MjD+amZm+mpmZPmdmZj/NzMy+zcxMvmdmZj/NzMy+zcxMvjMzMz/NzMy+zcxMvjMzMz/NzMy+mpmZPjMzMz/NzMy+mpmZPmdmZj/NzMy+zcxMPgAAgD/NzMy+zczMvQAAgD/NzMy+zczMvWdmZj/NzMy+zczMvWdmZj/NzMy+zcxMPmdmZj/NzMy+zcxMPgAAgD/NzMy+/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA")
+}]
+
+[sub_resource type="Animation" id="Animation_xworo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wwjag"]
+resource_name = "fish"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fish:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.25, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rvwo1"]
+_data = {
+&"RESET": SubResource("Animation_xworo"),
+&"fish": SubResource("Animation_wwjag")
+}
+
+[sub_resource type="Animation" id="Animation_rvwo1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yxkvy"]
+resource_name = "seagulls"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -6.2831855, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 0), Vector3(0, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_joiyc"]
+_data = {
+&"RESET": SubResource("Animation_rvwo1"),
+&"seagulls": SubResource("Animation_yxkvy")
+}
+
+[sub_resource type="Animation" id="Animation_joiyc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tn15g"]
+resource_name = "boat"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oftal"]
+_data = {
+&"RESET": SubResource("Animation_joiyc"),
+&"boat": SubResource("Animation_tn15g")
+}
+
+[node name="Level 2" type="Node3D" unique_id=1514324687]
+script = ExtResource("1_gw1l3")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1360687198]
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=297122341]
+material = SubResource("ShaderMaterial_7d3nu")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=510991645]
+material = SubResource("ShaderMaterial_r6ket")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=312524486]
+environment = SubResource("Environment_wwjag")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=990376449]
+transform = Transform3D(0.8660254, -0.43301272, 0.25, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.4330127, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="LevelBoundary" type="CSGBox3D" parent="." unique_id=639660474]
+transform = Transform3D(20, 0, 0, 0, 5, 0, 0, 0, 20, 0, 7.5, 0)
+visible = false
+use_collision = true
+flip_faces = true
+size = Vector3(1, 2.4089355, 1)
+
+[node name="Ground" parent="." unique_id=145104145 instance=ExtResource("3_qpwj6")]
+model_type = 1
+
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=1717973181]
+transform = Transform3D(2, 0, 0, 0, 0.75, 0, 0, 0, 2, 0, 0, 20)
+mesh = SubResource("ArrayMesh_ymvii")
+surface_material_override/0 = SubResource("ShaderMaterial_wikm6")
+script = ExtResource("5_qpwj6")
+frames = ExtResource("6_ibugp")
+metadata/_custom_type_script = "uid://3ok6uhdu8yf1"
+
+[node name="LifeguardChair" parent="." unique_id=1705337108 instance=ExtResource("26_7d3nu")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.6, 0)
+
+[node name="Lifeguard" type="MeshInstance3D" parent="LifeguardChair" unique_id=548135733]
+transform = Transform3D(0.8333334, 0, 0, 0, 0.8333334, 0, 0, 0, 0.8333334, -0.04, 1.3, 0.067)
+material_override = ExtResource("27_r6ket")
+mesh = SubResource("ArrayMesh_v7rmm")
+script = ExtResource("5_qpwj6")
+frames = ExtResource("28_xworo")
+current_frame = 7
+metadata/_custom_type_script = "uid://3ok6uhdu8yf1"
+
+[node name="BeachUmbrella" type="MeshInstance3D" parent="LifeguardChair" unique_id=768677266]
+transform = Transform3D(1.3333334, 0, 0, 0, 1.3333334, 0, 0, 0, 1.3333334, -0.26666665, 1.9999999, -0.40000004)
+material_override = ExtResource("29_xworo")
+mesh = ExtResource("30_wwjag")
+
+[node name="Buckets" type="Node3D" parent="." unique_id=1550882611]
+
+[node name="Bucket" parent="Buckets" unique_id=1953907385 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, 6)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket4" parent="Buckets" unique_id=1104132567 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, 6)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket5" parent="Buckets" unique_id=551836173 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, 6)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket24" parent="Buckets" unique_id=1070635920 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.6, 3)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket28" parent="Buckets" unique_id=1174172653 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, -3)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket9" parent="Buckets" unique_id=218066889 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 6)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket2" parent="Buckets" unique_id=1940713694 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 6)
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Bucket7" parent="Buckets" unique_id=385870699 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.6, 6)
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Bucket23" parent="Buckets" unique_id=1597331570 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, 3)
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Bucket27" parent="Buckets" unique_id=963290158 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.6, -3)
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Bucket10" parent="Buckets" unique_id=1645934183 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 6)
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Bucket3" parent="Buckets" unique_id=1881556171 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket6" parent="Buckets" unique_id=1434737623 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket25" parent="Buckets" unique_id=98698099 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, 0)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket26" parent="Buckets" unique_id=1392574373 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, 0)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket8" parent="Buckets" unique_id=1635781597 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, 6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket11" parent="Buckets" unique_id=1021859746 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, 6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket12" parent="Buckets" unique_id=1080524943 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, -6)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket13" parent="Buckets" unique_id=457311876 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, -6)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket14" parent="Buckets" unique_id=1532754231 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, -6)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket15" parent="Buckets" unique_id=1084976757 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, -6)
+model_type = 2
+particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
+
+[node name="Bucket16" parent="Buckets" unique_id=415408549 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, -6)
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Bucket17" parent="Buckets" unique_id=1518329244 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.6, -6)
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Bucket18" parent="Buckets" unique_id=1411119697 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, -6)
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Bucket19" parent="Buckets" unique_id=1238252293 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, -6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket20" parent="Buckets" unique_id=2067902811 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket21" parent="Buckets" unique_id=1683737984 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, -6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Bucket22" parent="Buckets" unique_id=1897960448 instance=ExtResource("20_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, -6)
+model_type = 1
+particle_color = Color(0.4745098, 0.70980394, 0.2784314, 1)
+
+[node name="Chairs" type="Node3D" parent="." unique_id=89141216]
+
+[node name="BeachChair" parent="Chairs" unique_id=897611025 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, 7)
+
+[node name="BeachChair2" parent="Chairs" unique_id=113703074 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, 9)
+model_type = 3
+
+[node name="BeachChair3" parent="Chairs" unique_id=1910856987 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, 6)
+model_type = 1
+
+[node name="BeachChair4" parent="Chairs" unique_id=951155796 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, 6)
+model_type = 2
+
+[node name="BeachChair5" parent="Chairs" unique_id=102201 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, 6)
+model_type = 2
+
+[node name="BeachChair6" parent="Chairs" unique_id=1050820480 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 6)
+model_type = 1
+
+[node name="BeachChair7" parent="Chairs" unique_id=559037364 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, 7)
+model_type = 3
+
+[node name="BeachChair8" parent="Chairs" unique_id=773980295 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, 9)
+
+[node name="BeachChair17" parent="Chairs" unique_id=1504724837 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, -9)
+
+[node name="BeachChair18" parent="Chairs" unique_id=1120368141 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.6, -7)
+model_type = 3
+
+[node name="BeachChair19" parent="Chairs" unique_id=74288667 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, -6)
+model_type = 1
+
+[node name="BeachChair20" parent="Chairs" unique_id=957804133 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -6)
+model_type = 2
+
+[node name="BeachChair21" parent="Chairs" unique_id=874640788 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, -6)
+model_type = 2
+
+[node name="BeachChair22" parent="Chairs" unique_id=505772671 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, -6)
+model_type = 1
+
+[node name="BeachChair23" parent="Chairs" unique_id=124972652 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, -9)
+model_type = 3
+
+[node name="BeachChair24" parent="Chairs" unique_id=1552883077 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.6, -7)
+
+[node name="BeachChair9" parent="Chairs" unique_id=988362733 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 2)
+model_type = 2
+
+[node name="BeachChair10" parent="Chairs" unique_id=409325505 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, 0)
+model_type = 1
+
+[node name="BeachChair11" parent="Chairs" unique_id=561512504 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 0)
+
+[node name="BeachChair12" parent="Chairs" unique_id=627415597 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, -2)
+model_type = 3
+
+[node name="BeachChair13" parent="Chairs" unique_id=451767832 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 2)
+model_type = 3
+
+[node name="BeachChair14" parent="Chairs" unique_id=602548493 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 0)
+
+[node name="BeachChair15" parent="Chairs" unique_id=296620599 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, 0)
+model_type = 1
+
+[node name="BeachChair16" parent="Chairs" unique_id=1130424731 instance=ExtResource("21_5niy6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, -2)
+model_type = 2
+
+[node name="Coolers" type="Node3D" parent="." unique_id=290576168]
+
+[node name="Cooler" parent="Coolers" unique_id=1682341019 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.6, 6)
+particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
+
+[node name="Cooler6" parent="Coolers" unique_id=1926218136 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 0)
+particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
+
+[node name="Cooler2" parent="Coolers" unique_id=1283260757 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 6)
+model_type = 1
+particle_color = Color(0.69803923, 0.2627451, 0.3019608, 1)
+
+[node name="Cooler12" parent="Coolers" unique_id=119967604 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, 2)
+model_type = 1
+particle_color = Color(0.69803923, 0.2627451, 0.3019608, 1)
+
+[node name="Cooler16" parent="Coolers" unique_id=918420324 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, -2)
+model_type = 1
+particle_color = Color(0.69803923, 0.2627451, 0.3019608, 1)
+
+[node name="Cooler3" parent="Coolers" unique_id=1406272587 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, 6)
+model_type = 3
+particle_color = Color(0.92941177, 0.7176471, 0.38431373, 1)
+
+[node name="Cooler14" parent="Coolers" unique_id=1058283668 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -4)
+model_type = 3
+particle_color = Color(0.92941177, 0.7176471, 0.38431373, 1)
+
+[node name="Cooler17" parent="Coolers" unique_id=166491546 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
+model_type = 3
+particle_color = Color(0.92941177, 0.7176471, 0.38431373, 1)
+
+[node name="Cooler5" parent="Coolers" unique_id=187047861 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 0)
+model_type = 3
+particle_color = Color(0.92941177, 0.7176471, 0.38431373, 1)
+
+[node name="Cooler4" parent="Coolers" unique_id=931854759 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 6)
+model_type = 2
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Cooler15" parent="Coolers" unique_id=732577465 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, 2)
+model_type = 2
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Cooler7" parent="Coolers" unique_id=949604706 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.6, -6)
+particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
+
+[node name="Cooler8" parent="Coolers" unique_id=1033450049 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, -6)
+model_type = 1
+particle_color = Color(0.69803923, 0.2627451, 0.3019608, 1)
+
+[node name="Cooler9" parent="Coolers" unique_id=2003366734 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, -6)
+model_type = 3
+particle_color = Color(0.92941177, 0.7176471, 0.38431373, 1)
+
+[node name="Cooler10" parent="Coolers" unique_id=977236663 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, -6)
+model_type = 2
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="Cooler13" parent="Coolers" unique_id=310000850 groups=["destructible"] instance=ExtResource("19_lkn2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -2)
+model_type = 2
+particle_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+
+[node name="SandCastles" type="Node3D" parent="." unique_id=527890223]
+
+[node name="SandCastle" parent="SandCastles" unique_id=602839764 instance=ExtResource("22_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, 8)
+
+[node name="SandCastle2" parent="SandCastles" unique_id=619393988 instance=ExtResource("22_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, 8)
+
+[node name="SandCastle5" parent="SandCastles" unique_id=596732666 instance=ExtResource("22_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -8)
+
+[node name="SandCastle6" parent="SandCastles" unique_id=687089237 instance=ExtResource("22_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, -8)
+
+[node name="SandCastle3" parent="SandCastles" unique_id=1500291271 instance=ExtResource("22_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 3)
+
+[node name="SandCastle8" parent="SandCastles" unique_id=85311264 instance=ExtResource("22_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, -3)
+
+[node name="SandCastle4" parent="SandCastles" unique_id=94318393 instance=ExtResource("22_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 3)
+
+[node name="SandCastle7" parent="SandCastles" unique_id=633742914 instance=ExtResource("22_sbygb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, -3)
+
+[node name="Crabs" type="Node3D" parent="." unique_id=602914737]
+
+[node name="Crab" parent="Crabs" unique_id=1146930120 instance=ExtResource("24_wikm6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 9)
+
+[node name="Crab2" parent="Crabs" unique_id=488111771 instance=ExtResource("24_wikm6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 9)
+
+[node name="Crab3" parent="Crabs" unique_id=1772420906 instance=ExtResource("24_wikm6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, -9)
+
+[node name="Crab4" parent="Crabs" unique_id=1796973768 instance=ExtResource("24_wikm6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, -9)
+
+[node name="Fish" type="Node3D" parent="." unique_id=1261823841]
+
+[node name="Fish" type="Node3D" parent="Fish" unique_id=1272588365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 12)
+
+[node name="Fish" parent="Fish/Fish" unique_id=1439352223 instance=ExtResource("25_1c1qw")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fish/Fish" unique_id=643115815]
+libraries/ = SubResource("AnimationLibrary_rvwo1")
+autoplay = &"fish"
+speed_scale = 0.5
+
+[node name="Fish2" type="Node3D" parent="Fish" unique_id=551349947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 13)
+
+[node name="Fish" parent="Fish/Fish2" unique_id=1239809602 instance=ExtResource("25_1c1qw")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fish/Fish2" unique_id=628224026]
+libraries/ = SubResource("AnimationLibrary_rvwo1")
+autoplay = &"fish"
+speed_scale = 0.5
+
+[node name="Fish3" type="Node3D" parent="Fish" unique_id=224207811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 13)
+
+[node name="Fish" parent="Fish/Fish3" unique_id=649354047 instance=ExtResource("25_1c1qw")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fish/Fish3" unique_id=748692527]
+libraries/ = SubResource("AnimationLibrary_rvwo1")
+autoplay = &"fish"
+speed_scale = 0.5
+
+[node name="Fish4" type="Node3D" parent="Fish" unique_id=253176526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 12)
+
+[node name="Fish" parent="Fish/Fish4" unique_id=619236642 instance=ExtResource("25_1c1qw")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fish/Fish4" unique_id=653265770]
+libraries/ = SubResource("AnimationLibrary_rvwo1")
+autoplay = &"fish"
+speed_scale = 0.5
+
+[node name="Fish5" type="Node3D" parent="Fish" unique_id=1426576705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 13)
+
+[node name="Fish" parent="Fish/Fish5" unique_id=1865489257 instance=ExtResource("25_1c1qw")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fish/Fish5" unique_id=1938929679]
+libraries/ = SubResource("AnimationLibrary_rvwo1")
+autoplay = &"fish"
+speed_scale = 0.5
+
+[node name="Fish6" type="Node3D" parent="Fish" unique_id=1456269449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 13)
+
+[node name="Fish" parent="Fish/Fish6" unique_id=1319037541 instance=ExtResource("25_1c1qw")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Fish/Fish6" unique_id=454905745]
+libraries/ = SubResource("AnimationLibrary_rvwo1")
+autoplay = &"fish"
+speed_scale = 0.5
+
+[node name="Starfish" parent="Fish" unique_id=1881082935 instance=ExtResource("25_1c1qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 10.2)
+model_type = 1
+
+[node name="Starfish2" parent="Fish" unique_id=1220743262 instance=ExtResource("25_1c1qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.2, 10.2)
+model_type = 1
+
+[node name="Starfish3" parent="Fish" unique_id=971720422 instance=ExtResource("25_1c1qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.10000001, 10.2)
+model_type = 1
+
+[node name="Starfish4" parent="Fish" unique_id=1414227899 instance=ExtResource("25_1c1qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 10.2)
+model_type = 1
+
+[node name="Starfish5" parent="Fish" unique_id=971688537 instance=ExtResource("25_1c1qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.099999994, 10.2)
+model_type = 1
+
+[node name="Starfish6" parent="Fish" unique_id=36684930 instance=ExtResource("25_1c1qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.3, 10.2)
+model_type = 1
+
+[node name="Starfish7" parent="Fish" unique_id=165044410 instance=ExtResource("25_1c1qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.099999994, 10.2)
+model_type = 1
+
+[node name="Seagulls" type="Node3D" parent="." unique_id=791879327]
+
+[node name="Seagull" parent="Seagulls" unique_id=893500234 instance=ExtResource("31_wwjag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 6, -2)
+
+[node name="Seagull2" parent="Seagulls" unique_id=441893623 instance=ExtResource("31_wwjag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 6, 0)
+
+[node name="Seagull3" parent="Seagulls" unique_id=1982328081 instance=ExtResource("31_wwjag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 6, 2)
+
+[node name="Seagull4" parent="Seagulls" unique_id=1487085294 instance=ExtResource("31_wwjag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 6, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Seagulls" unique_id=103749912]
+libraries/ = SubResource("AnimationLibrary_joiyc")
+autoplay = &"seagulls"
+speed_scale = 0.1
+
+[node name="Boat" type="Node3D" parent="." unique_id=1704283147]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, -0.55, 20)
+
+[node name="Boat" type="MeshInstance3D" parent="Boat" unique_id=514729123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.1, 0)
+mesh = ExtResource("32_rvwo1")
+
+[node name="Lifeguard" type="MeshInstance3D" parent="Boat/Boat" unique_id=721220129]
+transform = Transform3D(0.8333334, 0, 0, 0, 0.8333334, 0, 0, 0, 0.8333334, 0, 0.20000005, -0.3000002)
+material_override = ExtResource("27_r6ket")
+mesh = SubResource("ArrayMesh_v7rmm")
+script = ExtResource("5_qpwj6")
+frames = ExtResource("28_xworo")
+current_frame = 7
+metadata/_custom_type_script = "uid://3ok6uhdu8yf1"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Boat" unique_id=190318581]
+libraries/ = SubResource("AnimationLibrary_oftal")
+autoplay = &"boat"
+speed_scale = 0.1
+
+[node name="ParachuteSpawner" parent="." unique_id=1758164797 node_paths=PackedStringArray("spawn_points") instance=ExtResource("6_v8d84")]
+spawn_points = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3"), NodePath("Marker3D4"), NodePath("Marker3D5"), NodePath("Marker3D6")]
+
+[node name="Marker3D" type="Marker3D" parent="ParachuteSpawner" unique_id=244017206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, 4)
+
+[node name="Marker3D2" type="Marker3D" parent="ParachuteSpawner" unique_id=492205266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, 4)
+
+[node name="Marker3D3" type="Marker3D" parent="ParachuteSpawner" unique_id=182087560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, -4)
+
+[node name="Marker3D4" type="Marker3D" parent="ParachuteSpawner" unique_id=288897907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, -4)
+
+[node name="Marker3D5" type="Marker3D" parent="ParachuteSpawner" unique_id=765019444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -7)
+
+[node name="Marker3D6" type="Marker3D" parent="ParachuteSpawner" unique_id=900697218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 7)
+
+[node name="PlayerSpawnPoints" type="Node3D" parent="." unique_id=148288231]
+
+[node name="Point1" type="Marker3D" parent="PlayerSpawnPoints" unique_id=1996381256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.6, 8)
+
+[node name="Point2" type="Marker3D" parent="PlayerSpawnPoints" unique_id=200368598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 8)
+
+[node name="Point3" type="Marker3D" parent="PlayerSpawnPoints" unique_id=310732918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, 8)
+
+[node name="Point4" type="Marker3D" parent="PlayerSpawnPoints" unique_id=1473389693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.6, -8)
+
+[node name="Point5" type="Marker3D" parent="PlayerSpawnPoints" unique_id=1667447855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -8)
+
+[node name="Point6" type="Marker3D" parent="PlayerSpawnPoints" unique_id=491811784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, -8)
+
+[node name="PlayerSpawner" type="FusionSpawner" parent="." unique_id=1226075861]
+spawnable_scenes = Array[PackedScene]([ExtResource("4_ibugp")])
+
+[node name="WaterballoonSpawner" type="FusionSpawner" parent="." unique_id=395409627 groups=["WaterballoonSpawner"]]
+spawnable_scenes = Array[PackedScene]([ExtResource("8_gw1l3")])
+
+[node name="PowerupSpawner" type="FusionSpawner" parent="." unique_id=1103718439 groups=["PowerupSpawner"]]
+spawnable_scenes = Array[PackedScene]([ExtResource("9_p4se4"), ExtResource("10_sibr7"), ExtResource("11_lkn2k"), ExtResource("12_sbygb"), ExtResource("13_5niy6"), ExtResource("14_wikm6"), ExtResource("15_1c1qw"), ExtResource("16_1a10c"), ExtResource("17_mx6s3")])

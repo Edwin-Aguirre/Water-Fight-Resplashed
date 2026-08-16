@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://bfj5i0xbyg4am"
+path="res://.godot/imported/Player.vox-220153731c568fb72d839091d80b7b87.meshlib"
+
+[deps]
+
+source_file="res://models/shared/player/Player.vox"
+dest_files=["res://.godot/imported/Player.vox-220153731c568fb72d839091d80b7b87.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

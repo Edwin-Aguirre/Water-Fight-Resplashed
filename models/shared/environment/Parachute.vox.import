@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://bx276i143qq1x"
+path="res://.godot/imported/Parachute.vox-6790f19cb1e1a4c99ce457bac7939db0.meshlib"
+
+[deps]
+
+source_file="res://models/shared/environment/Parachute.vox"
+dest_files=["res://.godot/imported/Parachute.vox-6790f19cb1e1a4c99ce457bac7939db0.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

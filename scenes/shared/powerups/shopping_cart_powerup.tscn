@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dscvxa0lbufh2"]
+
+[ext_resource type="PackedScene" uid="uid://3obeqgexetyi" path="res://scenes/shared/powerups/powerup_pickup.tscn" id="1_s5ige"]
+[ext_resource type="Script" uid="uid://c5me64o46a3hd" path="res://scripts/powerups/shopping_cart_powerup.gd" id="2_ck11j"]
+[ext_resource type="Script" uid="uid://c1q3ncnotj7aw" path="res://scripts/powerups/powerup.gd" id="2_q8nbr"]
+[ext_resource type="ArrayMesh" uid="uid://ogkh5sk0ujgn" path="res://models/shared/mounts/Shopping Cart.vox" id="3_ck11j"]
+
+[sub_resource type="Resource" id="Resource_n3goe"]
+script = ExtResource("2_q8nbr")
+name = "ShoppingCart"
+duration = 0.0
+effect = ExtResource("2_ck11j")
+unlimited_stacks = true
+metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5xtsj"]
+points = PackedVector3Array(0.49999997, 0.8, -0.4000196, 0.49999997, 0.7, -0.4000196, 0.49999997, 0.8, -0.50005877, -0.4, 0.8, -0.4000196, 0.39992163, 0.59999996, 0.39999998, 0.49999997, 0.7, -0.50005877, 0.39992163, 0.1, 0.39999998, 0.39992163, 0, 0.29996085, 0.39992163, 0.1, -0.6, -0.4, 0.8, -0.50005877, -0.3000098, 0.59999996, 0.39999998, -0.4, 0.7, -0.4000196, 0.39992163, 0, -0.6, -0.3000098, 0.1, 0.39999998, -0.3000098, 0, 0.29996085, -0.3000098, 0.1, -0.6, -0.4, 0.7, -0.50005877, -0.3000098, 0, -0.6)
+
+[node name="ShoppingCart_Powerup" unique_id=1595051638 instance=ExtResource("1_s5ige")]
+powerup = SubResource("Resource_n3goe")
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=31950036]
+mesh = ExtResource("3_ck11j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=752472568]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_5xtsj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

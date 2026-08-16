@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cgbfn3f1sm32k"]
+
+[ext_resource type="PackedScene" uid="uid://3obeqgexetyi" path="res://scenes/shared/powerups/powerup_pickup.tscn" id="1_gxo5q"]
+[ext_resource type="Script" uid="uid://c1q3ncnotj7aw" path="res://scripts/powerups/powerup.gd" id="2_712nw"]
+[ext_resource type="ArrayMesh" uid="uid://3jahspn7rn8n" path="res://models/shared/mounts/Snail.vox" id="2_h5wnf"]
+[ext_resource type="Script" uid="uid://cp672lgjbtl2v" path="res://scripts/powerups/snail_powerup.gd" id="2_j5okm"]
+
+[sub_resource type="Resource" id="Resource_j5okm"]
+script = ExtResource("2_712nw")
+name = "SnailPowerup"
+duration = 0.0
+effect = ExtResource("2_j5okm")
+unlimited_stacks = true
+metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_712nw"]
+points = PackedVector3Array(0.19999999, 0.59253967, -0.28341028, -0.099999994, 0.0075396537, -0.28642526, -0.09854325, 0.099999994, -0.3882526, -0.09619151, 0.5, 0.47035256, 0.19999999, 0.010634892, 0.28341028, 0.19999999, 0.10017623, -0.38791314, -0.099999994, 0.59563494, -0.28642526, 0.1977788, 0.5, 0.47035256, -0.099999994, 0.0075396537, 0.28642526, -0.099999994, 0.3995648, -0.4825397, 0.11427949, 0.2937098, 0.50793654, 0.2095238, 0.6111111, 0.015810866, 0.19999999, 0.39853343, -0.47746035, -0.1079365, 0.6111111, 0.015810866, 0.19999999, 0.010634892, -0.28341028, -0.1079365, 0.38884538, 0.50793654, -0.099999994, 0.20360978, -0.4825397, 0.2095238, 0.38884538, 0.50793654, 0.19999999, 0.20464112, -0.47746035, -0.012692194, 0.2937098, 0.50793654, 0.1977788, 0.5, -0.38213843)
+
+[node name="SnailPowerup" unique_id=1595051638 instance=ExtResource("1_gxo5q")]
+powerup = SubResource("Resource_j5okm")
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=31950036]
+mesh = ExtResource("2_h5wnf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=536876304]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_712nw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

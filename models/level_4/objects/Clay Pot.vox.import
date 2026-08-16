@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://chybquwemdesj"
+path="res://.godot/imported/Clay Pot.vox-98e70a20409008436de2af4e67749ea0.meshlib"
+
+[deps]
+
+source_file="res://models/level_4/objects/Clay Pot.vox"
+dest_files=["res://.godot/imported/Clay Pot.vox-98e70a20409008436de2af4e67749ea0.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

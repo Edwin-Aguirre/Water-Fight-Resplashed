@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dyc31630grsjp"
+path="res://.godot/imported/Pigeon.vox-4527fd54121271cbe19140f21e4765fd.meshlib"
+
+[deps]
+
+source_file="res://models/level_6/animals/Pigeon.vox"
+dest_files=["res://.godot/imported/Pigeon.vox-4527fd54121271cbe19140f21e4765fd.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://c7bwjk3b45ae2"
+path="res://.godot/imported/Raccoon.vox-c82a08fdafe8b6b0a6f7887cefc0eea7.meshlib"
+
+[deps]
+
+source_file="res://models/level_6/animals/Raccoon.vox"
+dest_files=["res://.godot/imported/Raccoon.vox-c82a08fdafe8b6b0a6f7887cefc0eea7.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

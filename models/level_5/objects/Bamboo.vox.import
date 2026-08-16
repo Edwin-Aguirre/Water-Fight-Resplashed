@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dd5jf0auxoonv"
+path="res://.godot/imported/Bamboo.vox-787396b395b44dbab3e82e97616d2103.meshlib"
+
+[deps]
+
+source_file="res://models/level_5/objects/Bamboo.vox"
+dest_files=["res://.godot/imported/Bamboo.vox-787396b395b44dbab3e82e97616d2103.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

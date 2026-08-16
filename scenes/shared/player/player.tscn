@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cy7fctg1ku030"]
+
+[ext_resource type="Script" uid="uid://cla50hgwjyhl6" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="PackedScene" uid="uid://xdukd6482tmy" path="res://scenes/shared/player/player_character.tscn" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://ch1e8ygmvp81o" path="res://scripts/player/camera.gd" id="4_lvxji"]
+[ext_resource type="Script" uid="uid://dx561qarl37yf" path="res://scripts/powerups/powerup_manager.gd" id="5_p47bc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dovo2"]
+radius = 0.25
+height = 1.0
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_p47bc"]
+property_count = 8
+properties/0/path = NodePath(".:current_anim")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+properties/1/path = NodePath(".:network_rotation")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
+properties/2/path = NodePath(".:network_lean")
+properties/2/max_array_capacity = 0
+properties/2/interface_tag = ""
+properties/3/path = NodePath("PlayerCharacter/Head/NameTag:text")
+properties/3/max_array_capacity = 0
+properties/3/interface_tag = ""
+properties/4/path = NodePath("PlayerCharacter/Head/NameTag:modulate")
+properties/4/max_array_capacity = 0
+properties/4/interface_tag = ""
+properties/5/path = NodePath("PlayerCharacter/Head/NameTag:outline_modulate")
+properties/5/max_array_capacity = 0
+properties/5/interface_tag = ""
+properties/6/path = NodePath("PlayerCharacter/Head/Hat:current_frame")
+properties/6/max_array_capacity = 0
+properties/6/interface_tag = ""
+properties/7/path = NodePath("PlayerCharacter/Body/Backpack:current_frame")
+properties/7/max_array_capacity = 0
+properties/7/interface_tag = ""
+
+[node name="Player" type="CharacterBody3D" unique_id=123254332 groups=["Player"]]
+collision_mask = 3
+floor_max_angle = 1.0471976
+script = ExtResource("1_dovo2")
+
+[node name="PlayerCharacter" parent="." unique_id=451478692 instance=ExtResource("2_dovo2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=756400229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_dovo2")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=462399077 node_paths=PackedStringArray("target")]
+script = ExtResource("4_lvxji")
+target = NodePath("..")
+follow_speed = 5.0
+look_ahead_distance = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=863181958]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 7, 12)
+projection = 1
+size = 10.0
+
+[node name="PowerUpManager" type="Node" parent="." unique_id=1255286494]
+script = ExtResource("5_p47bc")
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="." unique_id=1191609454]
+replication_config = SubResource("FusionReplicationConfig_p47bc")
+root_replication_mode = 1
+root_interpolation_mode = 1
+root_snapshot_delay = 2
+process_priority = -2147483647
+process_physics_priority = -2147483647

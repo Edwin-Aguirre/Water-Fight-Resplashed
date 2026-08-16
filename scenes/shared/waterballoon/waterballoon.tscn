@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cjobix408kyt2"]
+
+[ext_resource type="ArrayMesh" uid="uid://cxe426rmrxscd" path="res://models/shared/environment/Water Balloon.vox" id="1_8d74j"]
+[ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="1_41rej"]
+[ext_resource type="Script" uid="uid://cku5yxo6rubuu" path="res://scripts/waterballoon/waterballoon.gd" id="1_lbhtp"]
+[ext_resource type="PackedScene" uid="uid://oql8e6qevv6e" path="res://scenes/shared/waterballoon/splash.tscn" id="4_aatwr"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_aatwr"]
+bounce = 0.25
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aatwr"]
+radius = 0.45000002
+
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_aatwr"]
+property_count = 1
+properties/0/path = NodePath(".:splash_size")
+properties/0/max_array_capacity = 0
+properties/0/interface_tag = ""
+
+[node name="Waterballoon" type="RigidBody3D" unique_id=456167818]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+physics_material_override = SubResource("PhysicsMaterial_aatwr")
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_lbhtp")
+splash = ExtResource("4_aatwr")
+
+[node name="Waterballoon" type="MeshInstance3D" parent="." unique_id=1786011299]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = ExtResource("1_41rej")
+mesh = ExtResource("1_8d74j")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1057076529]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.22500001, 0)
+shape = SubResource("SphereShape3D_aatwr")
+
+[node name="FusionReplicator" type="FusionSharedReplicator" parent="." unique_id=1095670799]
+replication_config = SubResource("FusionReplicationConfig_aatwr")
+root_replication_mode = 1
+root_max_forecast_time = 0.0
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

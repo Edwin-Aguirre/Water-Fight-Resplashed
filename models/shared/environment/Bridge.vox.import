@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dxsi27twqy1du"
+path="res://.godot/imported/Bridge.vox-25a065abbcc206a2dc8dd00d755c3209.meshlib"
+
+[deps]
+
+source_file="res://models/shared/environment/Bridge.vox"
+dest_files=["res://.godot/imported/Bridge.vox-25a065abbcc206a2dc8dd00d755c3209.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://da8g24o2nt8jj"
+path="res://.godot/imported/Bucket.vox-2a736cfa7b152dcb7c0b88907420f587.meshlib"
+
+[deps]
+
+source_file="res://models/level_2/objects/Bucket.vox"
+dest_files=["res://.godot/imported/Bucket.vox-2a736cfa7b152dcb7c0b88907420f587.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

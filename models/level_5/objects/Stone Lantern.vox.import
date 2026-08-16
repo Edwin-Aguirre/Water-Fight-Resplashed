@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dqx1tdjl6vsow"
+path="res://.godot/imported/Stone Lantern.vox-5574f67712abc96f38324126c3d4d033.meshlib"
+
+[deps]
+
+source_file="res://models/level_5/objects/Stone Lantern.vox"
+dest_files=["res://.godot/imported/Stone Lantern.vox-5574f67712abc96f38324126c3d4d033.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

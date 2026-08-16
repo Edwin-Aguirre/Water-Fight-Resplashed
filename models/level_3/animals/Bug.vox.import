@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://be3qm734q5ecc"
+path="res://.godot/imported/Bug.vox-bf912275a1383ddca097da042e89a65c.meshlib"
+
+[deps]
+
+source_file="res://models/level_3/animals/Bug.vox"
+dest_files=["res://.godot/imported/Bug.vox-bf912275a1383ddca097da042e89a65c.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

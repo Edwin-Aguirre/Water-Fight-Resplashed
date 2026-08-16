@@ -1,0 +1,306 @@
+extends CharacterBody3D
+
+# =========================
+# Movement
+# =========================
+@export_group("Movement")
+@export var base_move_speed: float = 5.0
+@export var base_acceleration: float = 10.0
+@export var rotation_speed: float = 10.0
+@export var remote_rotation_smoothing: float = 8.0
+
+var move_speed: float
+var acceleration: float
+
+# =========================
+# Lean
+# =========================
+@export_group("Lean")
+@export var side_lean_angle: float = 12.0
+@export var forward_lean_angle: float = 8.0
+@export var lean_speed: float = 8.0
+
+# =========================
+# Projectile
+# =========================
+var waterballoon_spawner: FusionSpawner
+var extra_projectiles: int = 0
+var throw_force_bonus: float = 0.0
+var arc_height_bonus: float = 0.0
+var splash_size_bonus: Vector3 = Vector3.ZERO
+
+# =========================
+# Nodes
+# =========================
+@onready var player_character: Node3D = $PlayerCharacter
+@onready var animation_player: AnimationPlayer = $PlayerCharacter/AnimationPlayer
+@onready var throw_point: Marker3D = $PlayerCharacter/RightArm/ThrowPoint
+@onready var fusion_replicator: FusionSharedReplicator = $FusionReplicator
+
+# =========================
+# State
+# =========================
+var move_input: Vector2
+var move_direction: Vector3
+var last_movement_direction: Vector3 = Vector3.BACK
+
+var is_throwing := false
+var is_dead := false
+var is_on_mount := false
+var mount_started := false
+var mount_idle_ready := false
+
+# =========================
+# Networked Animation
+# =========================
+var _current_anim: String = ""
+
+var current_anim: String:
+	get:
+		return _current_anim
+	set(value):
+		if _current_anim == value:
+			return
+		_current_anim = value
+		animation_player.play(value, 0.15)
+
+# =========================
+# Networked Rotation
+# =========================
+var _network_rotation: float = 0.0
+
+var network_rotation: float:
+	get:
+		return _network_rotation
+	set(value):
+		_network_rotation = value
+
+# =========================
+# Networked Leaning
+# =========================
+var _network_lean: Vector2 = Vector2.ZERO
+
+var network_lean: Vector2:
+	get:
+		return _network_lean
+	set(value):
+		_network_lean = value
+
+# =========================
+# Ready
+# =========================
+func _ready():
+	move_speed = base_move_speed
+	acceleration = base_acceleration
+	animation_player.animation_finished.connect(_on_animation_finished)
+	waterballoon_spawner = get_tree().get_first_node_in_group("WaterballoonSpawner")
+
+# =========================
+# Remote smoothing
+# =========================
+func _process(delta: float) -> void:
+	if not fusion_replicator.has_authority():
+		player_character.rotation.y = lerp_angle(
+			player_character.rotation.y,
+			network_rotation,
+			remote_rotation_smoothing * delta
+		)
+
+		player_character.rotation.x = lerp(
+			player_character.rotation.x,
+			network_lean.x,
+			remote_rotation_smoothing * delta
+		)
+
+		player_character.rotation.z = lerp(
+			player_character.rotation.z,
+			network_lean.y,
+			remote_rotation_smoothing * delta
+		)
+
+# =========================
+# Physics
+# =========================
+func _physics_process(delta: float) -> void:
+	if not fusion_replicator.has_authority():
+		return
+
+	if is_dead:
+		return
+
+	_handle_input()
+	_handle_movement(delta)
+	move_and_slide()
+	_handle_rotation(delta)
+	_handle_lean(delta)
+	_handle_animations()
+
+# =========================
+# Input
+# =========================
+func _handle_input() -> void:
+	if not get_window().has_focus(): #Stops from moving both players for controllers
+		return
+	move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+
+	var forward = global_basis.z
+	var right = global_basis.x
+
+	move_direction = (forward * move_input.y + right * move_input.x)
+	move_direction.y = 0
+	move_direction = move_direction.normalized()
+
+	if move_direction.length() > 0.2:
+		last_movement_direction = move_direction
+
+	if Input.is_action_just_pressed("throw") and velocity.length() < 0.1:
+		throw()
+
+# =========================
+# Movement
+# =========================
+func _handle_movement(delta: float) -> void:
+	velocity = velocity.move_toward(move_direction * move_speed, acceleration * delta)
+
+# =========================
+# Rotation
+# =========================
+func _handle_rotation(delta: float) -> void:
+	var target_angle = Vector3.BACK.signed_angle_to(last_movement_direction, Vector3.UP)
+
+	var new_rot = lerp_angle(
+		player_character.rotation.y,
+		target_angle,
+		rotation_speed * delta
+	)
+
+	player_character.rotation.y = new_rot
+	network_rotation = new_rot
+
+# =========================
+# Lean
+# =========================
+func _handle_lean(delta: float) -> void:
+	var target_side = move_input.x * deg_to_rad(side_lean_angle)
+	var speed_ratio = velocity.length() / move_speed
+	var target_forward = speed_ratio * deg_to_rad(forward_lean_angle)
+
+	var new_z = lerp(player_character.rotation.z, target_side, lean_speed * delta)
+	var new_x = lerp(player_character.rotation.x, target_forward, lean_speed * delta)
+
+	player_character.rotation.z = new_z
+	player_character.rotation.x = new_x
+
+	network_lean = Vector2(new_x, new_z)
+
+# =========================
+# Animations
+# =========================
+func _handle_animations() -> void:
+	if is_throwing:
+		return
+
+	if is_on_mount and mount_started:
+		return
+
+	if is_on_mount:
+		current_anim = "mount_idle"
+		return
+
+	var target_anim := "idle"
+
+	if velocity.length() > 0.1:
+		target_anim = "run" if move_speed > 3.5 else "walk"
+
+	current_anim = target_anim
+
+# =========================
+# Throw
+# =========================
+func throw():
+	if is_throwing:
+		return
+
+	is_throwing = true
+
+	var anim_name := "throw"
+	if is_on_mount:
+		anim_name = "mount_throw"
+
+	current_anim = anim_name
+
+	await get_tree().create_timer(0.5).timeout
+	await spawn_projectiles_burst()
+
+	var anim_length = animation_player.get_animation(anim_name).length
+	var remaining_time = anim_length - 0.2
+	if remaining_time > 0.0:
+		await get_tree().create_timer(remaining_time).timeout
+
+	is_throwing = false
+
+	if is_on_mount:
+		mount_idle_ready = true
+
+func spawn_projectiles_burst():
+	var total = 1 + extra_projectiles
+	var delay = 0.1
+	var spread = 15.0
+
+	for i in range(total):
+		var t = float(i) / max(total - 1, 1)
+		var angle = lerp(-spread, spread, t)
+
+		spawn_single_projectile(angle)
+
+		if i < total - 1:
+			await get_tree().create_timer(delay).timeout
+
+func spawn_single_projectile(angle_offset := 0.0):
+	if not fusion_replicator.has_authority():
+		return
+	
+	var projectile = waterballoon_spawner.spawn()
+	
+	projectile.global_transform.origin = throw_point.global_transform.origin
+
+	var dir = player_character.basis.z
+	dir = dir.rotated(Vector3.UP, deg_to_rad(angle_offset))
+
+	projectile.throw_force += throw_force_bonus
+	projectile.arc_height += arc_height_bonus
+	projectile.splash_size += splash_size_bonus
+
+	projectile.launch(dir)
+
+# =========================
+# Mount
+# =========================
+func start_mount():
+	is_on_mount = true
+	mount_started = true
+	current_anim = "mount_start"
+
+func _on_animation_finished(anim_name: String) -> void:
+	if anim_name == "mount_start":
+		mount_started = false
+		mount_idle_ready = true
+
+# =========================
+# Death
+# =========================
+func die():
+	if is_dead:
+		return
+
+	is_dead = true
+	current_anim = "dead"
+
+	var particles = player_character.get_node("ParticleExplosion")
+
+	await get_tree().create_timer(1.5).timeout
+	particles.emitting = true
+	particles.one_shot = true
+
+	await get_tree().create_timer(0.5).timeout
+	visible = false

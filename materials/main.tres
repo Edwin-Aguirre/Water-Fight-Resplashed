@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c55aemfie53tf"]
+
+[resource]
+diffuse_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+stencil_flags = 2
+stencil_outline_thickness = 0.073
