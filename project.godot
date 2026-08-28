@@ -38,6 +38,10 @@ WaterballoonSpawner=""
 PowerupSpawner=""
 destructible=""
 
+[gui]
+
+fonts/dynamic_fonts/use_oversampling=false
+
 [input]
 
 move_up={

@@ -52,7 +52,6 @@ func _ready() -> void:
 	
 	status_label.label_settings = status_label.label_settings.duplicate()
 	default_status_font_size = status_label.label_settings.font_size
-	connect_button.text = "Create/Join Room"
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -168,7 +167,7 @@ func _fit_error_text():
 		return
 
 	var max_size := 25
-	var min_size := 10
+	var min_size := 16
 	var current_size := max_size
 
 	var font := settings.font

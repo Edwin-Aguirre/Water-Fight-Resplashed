@@ -3,14 +3,27 @@
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="1_0hw60"]
 [ext_resource type="Script" uid="uid://bnho1atsq18kb" path="res://scripts/player/player_avatar.gd" id="1_y5fdd"]
 [ext_resource type="Texture2D" uid="uid://b7mw051manol4" path="res://sprites/Blue.png" id="2_y5fdd"]
+[ext_resource type="Script" uid="uid://jbnxebduapcj" path="res://scripts/ui/button.gd" id="4_5mawj"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mawj"]
-bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ar1i7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-corner_detail = 5
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
 
 [sub_resource type="LabelSettings" id="LabelSettings_ar1i7"]
 font = ExtResource("1_0hw60")
@@ -28,23 +41,26 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-corner_detail = 5
+corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fewol"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
-border_width_bottom = 2
+border_width_bottom = 3
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-corner_detail = 5
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y5fdd"]
 content_margin_left = 4.0
@@ -61,7 +77,7 @@ corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-corner_detail = 5
+corner_detail = 20
 expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
@@ -72,16 +88,19 @@ content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
-border_width_bottom = 2
+border_width_bottom = 3
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 5
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_y5fdd"]
 property_count = 3
@@ -112,7 +131,7 @@ unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_5mawj")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ar1i7")
 text = "Nickname"
 label_settings = SubResource("LabelSettings_ar1i7")
 horizontal_alignment = 1
@@ -148,12 +167,13 @@ theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("1_0hw60")
 theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_3y2m6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ar1i7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_3y2m6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_fewol")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_3y2m6")
 theme_override_styles/focus = SubResource("StyleBoxFlat_y5fdd")
 text = "  <  "
+script = ExtResource("4_5mawj")
 
 [node name="RightButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=923272640]
 unique_name_in_owner = true
@@ -165,19 +185,20 @@ theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("1_0hw60")
 theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_3y2m6")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ar1i7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_3y2m6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4cihr")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_3y2m6")
 theme_override_styles/focus = SubResource("StyleBoxFlat_y5fdd")
 text = "  >  "
+script = ExtResource("4_5mawj")
 
 [node name="HostLabel" type="Label" parent="VBoxContainer" unique_id=1775385067]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_5mawj")
+theme_override_styles/normal = SubResource("StyleBoxFlat_ar1i7")
 text = "Host"
 label_settings = SubResource("LabelSettings_ar1i7")
 horizontal_alignment = 1
