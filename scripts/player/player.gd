@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody3D
 
 # =========================
@@ -90,6 +91,8 @@ var network_lean: Vector2:
 # Ready
 # =========================
 func _ready():
+	if fusion_replicator.has_authority():
+		SignalHub.emit_get_player(self)
 	move_speed = base_move_speed
 	acceleration = base_acceleration
 	animation_player.animation_finished.connect(_on_animation_finished)
@@ -304,3 +307,19 @@ func die():
 
 	await get_tree().create_timer(0.5).timeout
 	visible = false
+
+@rpc("any_peer", "call_local")
+func receive_health_ui_rpc(current_health: int, maximum_health: int) -> void:
+	var temp_health = PlayerHealth.new()
+	temp_health.health = current_health
+	temp_health.max_health = maximum_health
+	
+	SignalHub.emit_get_health(temp_health)
+
+@rpc("any_peer", "call_local")
+func receive_powerup_ui_rpc(powerup_name: String, duration: float) -> void:
+	var temp_powerup = PowerUp.new()
+	temp_powerup.name = powerup_name
+	temp_powerup.duration = duration
+	
+	SignalHub.emit_get_powerup(temp_powerup)

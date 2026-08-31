@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://dmkkg40vmjjld" path="res://shaders/blur.gdshader" id="2_l37oo"]
 [ext_resource type="PackedScene" uid="uid://b6r8cyx02pa0o" path="res://scenes/shared/objects/ground.tscn" id="3_qpwj6"]
 [ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="4_ibugp"]
+[ext_resource type="PackedScene" uid="uid://cbtoto0grbccb" path="res://scenes/shared/ui/powerup_panel.tscn" id="4_yxkvy"]
 [ext_resource type="Shader" uid="uid://bogw3koeq50ve" path="res://shaders/water.gdshader" id="5_5niy6"]
 [ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="5_qpwj6"]
 [ext_resource type="MeshLibrary" uid="uid://q75jx1x0tngd" path="res://models/shared/environment/Level Base.vox" id="6_ibugp"]
@@ -266,6 +267,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_yxkvy")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=312524486]
 environment = SubResource("Environment_wwjag")

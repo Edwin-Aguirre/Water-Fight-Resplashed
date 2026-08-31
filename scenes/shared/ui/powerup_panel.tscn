@@ -1,0 +1,333 @@
+[gd_scene format=3 uid="uid://cbtoto0grbccb"]
+
+[ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_d23y1"]
+[ext_resource type="Script" uid="uid://mitnr2s1d8vu" path="res://scripts/ui/powerup_panel.gd" id="2_qxi18"]
+[ext_resource type="Texture2D" uid="uid://cn5vs4rcbuccu" path="res://sprites/powerup_icons/Heart.png" id="2_xaso6"]
+[ext_resource type="Texture2D" uid="uid://bbvoeqd0vm0y3" path="res://sprites/powerup_icons/Dumbbell.png" id="3_wdn62"]
+[ext_resource type="Texture2D" uid="uid://csclsw0l5ytce" path="res://sprites/powerup_icons/Water Bottle.png" id="4_jpxp5"]
+[ext_resource type="Texture2D" uid="uid://ta4370tatqgq" path="res://sprites/powerup_icons/Shoes.png" id="5_t8mdv"]
+[ext_resource type="Texture2D" uid="uid://behgiolc71t5x" path="res://sprites/powerup_icons/Shield.png" id="6_qxi18"]
+[ext_resource type="Texture2D" uid="uid://cksefef7yn3fg" path="res://sprites/powerup_icons/Water Balloon.png" id="7_jpxp5"]
+[ext_resource type="Shader" uid="uid://2xg5ejyd3pe6" path="res://shaders/outline.gdshader" id="7_t8mdv"]
+[ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="7_wdn62"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jmtph"]
+shader = ExtResource("1_d23y1")
+shader_parameter/blur_lod = 0.750000035625
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xaso6"]
+shader = ExtResource("1_d23y1")
+shader_parameter/blur_lod = 0.750000035625
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spl71"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12941177, 0.11372549, 0.14509805, 0.60784316)
+draw_center = false
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jpxp5"]
+shader = ExtResource("7_t8mdv")
+shader_parameter/clr = Color(0.12941177, 0.11372549, 0.14509805, 1)
+shader_parameter/type = 2
+shader_parameter/thickness = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_qxi18"]
+font = ExtResource("7_wdn62")
+font_size = 25
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jpxp5"]
+font = ExtResource("7_wdn62")
+font_size = 25
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_71bvv"]
+font = ExtResource("7_wdn62")
+font_size = 23
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rt7o3"]
+font = ExtResource("7_wdn62")
+font_size = 23
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_t8mdv"]
+font = ExtResource("7_wdn62")
+font_size = 20
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[node name="PowerupPanel" type="Control" unique_id=1151924662]
+texture_filter = 1
+material = SubResource("ShaderMaterial_jmtph")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_qxi18")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=812593344]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 50.0
+
+[node name="HeartPanel" type="Panel" parent="HBoxContainer" unique_id=1020582438]
+material = SubResource("ShaderMaterial_xaso6")
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+
+[node name="PowerupIcon" type="MarginContainer" parent="HBoxContainer/HeartPanel" unique_id=358233746]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="Heart" type="TextureRect" parent="HBoxContainer/HeartPanel/PowerupIcon" unique_id=546368218]
+material = SubResource("ShaderMaterial_jpxp5")
+layout_mode = 2
+texture = ExtResource("2_xaso6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PowerupLabel" type="MarginContainer" parent="HBoxContainer/HeartPanel" unique_id=1364740785]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="HeartLabel" type="Label" parent="HBoxContainer/HeartPanel/PowerupLabel" unique_id=1168732789]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+text = "3/3"
+label_settings = SubResource("LabelSettings_qxi18")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="WaterballoonPanel" type="Panel" parent="HBoxContainer" unique_id=780748334]
+material = SubResource("ShaderMaterial_xaso6")
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+
+[node name="PowerupIcon" type="MarginContainer" parent="HBoxContainer/WaterballoonPanel" unique_id=1377256212]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="Waterballoon" type="TextureRect" parent="HBoxContainer/WaterballoonPanel/PowerupIcon" unique_id=1495523384]
+material = SubResource("ShaderMaterial_jpxp5")
+layout_mode = 2
+texture = ExtResource("7_jpxp5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PowerupLabel" type="MarginContainer" parent="HBoxContainer/WaterballoonPanel" unique_id=1706178846]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="WaterballoonLabel" type="Label" parent="HBoxContainer/WaterballoonPanel/PowerupLabel" unique_id=335479532]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+text = "+1"
+label_settings = SubResource("LabelSettings_jpxp5")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="DumbellPanel" type="Panel" parent="HBoxContainer" unique_id=1414894770]
+material = SubResource("ShaderMaterial_xaso6")
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+
+[node name="PowerupIcon" type="MarginContainer" parent="HBoxContainer/DumbellPanel" unique_id=900482791]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 50.0
+grow_vertical = 2
+
+[node name="Dumbell" type="TextureRect" parent="HBoxContainer/DumbellPanel/PowerupIcon" unique_id=1187246002]
+material = SubResource("ShaderMaterial_jpxp5")
+layout_mode = 2
+texture = ExtResource("3_wdn62")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PowerupLabel" type="MarginContainer" parent="HBoxContainer/DumbellPanel" unique_id=457929541]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="DumbellLabel" type="Label" parent="HBoxContainer/DumbellPanel/PowerupLabel" unique_id=453125784]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+text = "+1.0"
+label_settings = SubResource("LabelSettings_71bvv")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="WaterbottlePanel" type="Panel" parent="HBoxContainer" unique_id=2107214789]
+material = SubResource("ShaderMaterial_xaso6")
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+
+[node name="PowerupIcon" type="MarginContainer" parent="HBoxContainer/WaterbottlePanel" unique_id=946451600]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="Waterbottle" type="TextureRect" parent="HBoxContainer/WaterbottlePanel/PowerupIcon" unique_id=26621596]
+material = SubResource("ShaderMaterial_jpxp5")
+layout_mode = 2
+texture = ExtResource("4_jpxp5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PowerupLabel" type="MarginContainer" parent="HBoxContainer/WaterbottlePanel" unique_id=1608617107]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="WaterbottleLabel" type="Label" parent="HBoxContainer/WaterbottlePanel/PowerupLabel" unique_id=304080013]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+text = "+1.0"
+label_settings = SubResource("LabelSettings_rt7o3")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ShoesPanel" type="Panel" parent="HBoxContainer" unique_id=2102329079]
+material = SubResource("ShaderMaterial_xaso6")
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+
+[node name="PowerupIcon" type="MarginContainer" parent="HBoxContainer/ShoesPanel" unique_id=721768173]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="Shoes" type="TextureRect" parent="HBoxContainer/ShoesPanel/PowerupIcon" unique_id=2118285277]
+material = SubResource("ShaderMaterial_jpxp5")
+layout_mode = 2
+texture = ExtResource("5_t8mdv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PowerupLabel" type="MarginContainer" parent="HBoxContainer/ShoesPanel" unique_id=1774498375]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -43.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ShoesLabel" type="Label" parent="HBoxContainer/ShoesPanel/PowerupLabel" unique_id=177174851]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+text = "5.0s"
+label_settings = SubResource("LabelSettings_t8mdv")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ShieldPanel" type="Panel" parent="HBoxContainer" unique_id=1421402093]
+material = SubResource("ShaderMaterial_xaso6")
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+
+[node name="PowerupIcon" type="MarginContainer" parent="HBoxContainer/ShieldPanel" unique_id=441068254]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+
+[node name="Shield" type="TextureRect" parent="HBoxContainer/ShieldPanel/PowerupIcon" unique_id=1103914344]
+material = SubResource("ShaderMaterial_jpxp5")
+layout_mode = 2
+texture = ExtResource("6_qxi18")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PowerupLabel" type="MarginContainer" parent="HBoxContainer/ShieldPanel" unique_id=2018321864]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="ShieldLabel" type="Label" parent="HBoxContainer/ShieldPanel/PowerupLabel" unique_id=522859113]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+text = "5.0s"
+label_settings = SubResource("LabelSettings_t8mdv")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SpeedTimer" type="Timer" parent="." unique_id=781742284]
+one_shot = true
+
+[node name="ShieldTimer" type="Timer" parent="." unique_id=1624766426]
+one_shot = true

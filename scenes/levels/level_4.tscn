@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://dkcxlfypkwi85" path="res://shaders/vignette.gdshader" id="1_ov8fk"]
 [ext_resource type="Shader" uid="uid://dmkkg40vmjjld" path="res://shaders/blur.gdshader" id="2_pmra4"]
 [ext_resource type="PackedScene" uid="uid://b6r8cyx02pa0o" path="res://scenes/shared/objects/ground.tscn" id="3_1bx01"]
+[ext_resource type="PackedScene" uid="uid://cbtoto0grbccb" path="res://scenes/shared/ui/powerup_panel.tscn" id="4_0n65g"]
 [ext_resource type="PackedScene" uid="uid://dp4tucosk0dyq" path="res://scenes/shared/parachute/parachute_spawner.tscn" id="4_vq5n0"]
 [ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="5_xt2o7"]
 [ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="6_beuva"]
@@ -116,6 +117,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_0n65g")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1041504993]
 environment = SubResource("Environment_y0jd0")

@@ -28,7 +28,7 @@ const LEVEL_6 = preload("uid://cp3jqnc23niwx")
 
 var user_id: String
 var my_avatar: MarginContainer
-var level_to_load: PackedScene = LEVEL_6
+var level_to_load: PackedScene = LEVEL_1
 var default_status_font_size: int = 25
 static var _error: String
 

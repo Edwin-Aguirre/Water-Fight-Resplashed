@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://dkcxlfypkwi85" path="res://shaders/vignette.gdshader" id="1_iav0o"]
 [ext_resource type="Script" uid="uid://dcpny6rl5m4ab" path="res://scripts/player/player_spawner.gd" id="1_wtwp4"]
 [ext_resource type="Shader" uid="uid://dmkkg40vmjjld" path="res://shaders/blur.gdshader" id="2_dnkej"]
+[ext_resource type="PackedScene" uid="uid://cbtoto0grbccb" path="res://scenes/shared/ui/powerup_panel.tscn" id="4_o7j4k"]
 [ext_resource type="PackedScene" uid="uid://dyr2p36uebkyl" path="res://scenes/level_1/animals/frog.tscn" id="6_iav0o"]
 [ext_resource type="PackedScene" uid="uid://burri045mbtsi" path="res://scenes/level_1/animals/squirrel.tscn" id="11_excbq"]
 [ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="12_7h2jl"]
@@ -77,6 +78,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_o7j4k")]
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=965163645]
 environment = SubResource("Environment_5xbjy")
 
@@ -144,11 +147,11 @@ model_type = 1
 
 [node name="Tree12" parent="Trees" unique_id=2071993399 instance=ExtResource("17_bahl2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, 2)
-model_type = 1
+model_type = 2
 
 [node name="Tree13" parent="Trees" unique_id=1054876287 instance=ExtResource("17_bahl2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.6, -2)
-model_type = 2
+model_type = 1
 
 [node name="Tree14" parent="Trees" unique_id=1138061581 instance=ExtResource("17_bahl2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.6, -2)

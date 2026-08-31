@@ -1,3 +1,4 @@
+class_name PlayerHealth
 extends Node3D
 
 @export var heart_scene: PackedScene
@@ -70,20 +71,34 @@ func add_heart() -> void:
 func update_heart_positions() -> void:
 	if hearts.is_empty():
 		return
-	
+		
 	var count = hearts.size()
-	
 	for i in range(count):
 		var heart = hearts[i]
-		
-		if not is_instance_valid(heart):
+		if not is_instance_valid(heart): 
 			continue
-		
+			
 		# Centered layout (stable, no drift)
 		var target_x = (i - (count - 1) / 2.0) * spacing
-		
 		var tween = create_tween()
 		tween.tween_property(heart, "position:x", target_x, 0.2)
+	
+	var current_node: Node = self
+	var true_player: Player = null
+	
+	while current_node != null:
+		if current_node is Player:
+			true_player = current_node
+			break
+		current_node = current_node.get_parent()
+	
+	if true_player and true_player.is_node_ready() and true_player.has_node("FusionReplicator"):
+		Fusion.rpc_to(
+			Fusion.TARGET_OWNER,
+			true_player.receive_health_ui_rpc,
+			health,
+			max_health
+		)
 
 func show_hearts() -> void:
 	var tween = create_tween()
