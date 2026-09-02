@@ -87,12 +87,30 @@ var network_lean: Vector2:
 	set(value):
 		_network_lean = value
 
+var _network_name: String = ""
+
+var network_name: String:
+	get:
+		return _network_name
+	set(value):
+		_network_name = value
+
+var _network_icon: int = 0
+
+var network_icon: int:
+	get:
+		return _network_icon
+	set(value):
+		_network_icon = value
+
 # =========================
 # Ready
 # =========================
 func _ready():
 	if fusion_replicator.has_authority():
 		SignalHub.emit_get_player(self)
+		network_name = PlayerData.nickname
+		network_icon = PlayerData.selected_index
 	move_speed = base_move_speed
 	acceleration = base_acceleration
 	animation_player.animation_finished.connect(_on_animation_finished)

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dcpny6rl5m4ab" path="res://scripts/player/player_spawner.gd" id="1_wtwp4"]
 [ext_resource type="Shader" uid="uid://dmkkg40vmjjld" path="res://shaders/blur.gdshader" id="2_dnkej"]
 [ext_resource type="PackedScene" uid="uid://cbtoto0grbccb" path="res://scenes/shared/ui/powerup_panel.tscn" id="4_o7j4k"]
+[ext_resource type="PackedScene" uid="uid://j2cyxcg687tl" path="res://scenes/shared/ui/match_results_ui.tscn" id="5_x7jkp"]
 [ext_resource type="PackedScene" uid="uid://dyr2p36uebkyl" path="res://scenes/level_1/animals/frog.tscn" id="6_iav0o"]
 [ext_resource type="PackedScene" uid="uid://burri045mbtsi" path="res://scenes/level_1/animals/squirrel.tscn" id="11_excbq"]
 [ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="12_7h2jl"]
@@ -26,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://c8c3irtybml6n" path="res://scenes/shared/powerups/strength_powerup.tscn" id="23_4yk0h"]
 [ext_resource type="PackedScene" uid="uid://ca2qnjyb1p344" path="res://scenes/shared/powerups/waterballoon_powerup.tscn" id="24_vmrhw"]
 [ext_resource type="PackedScene" uid="uid://c8gktsny40urc" path="res://scenes/shared/powerups/water_boost_powerup.tscn" id="25_cfnpk"]
+[ext_resource type="Script" uid="uid://hegd635ys8ej" path="res://globals/game_manager.gd" id="27_31oqk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fcfvj"]
 shader = ExtResource("1_iav0o")
@@ -79,6 +81,9 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_o7j4k")]
+
+[node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") instance=ExtResource("5_x7jkp")]
+game_manager = NodePath("../../GameManager")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=965163645]
 environment = SubResource("Environment_5xbjy")
@@ -790,3 +795,7 @@ spawnable_scenes = Array[PackedScene]([ExtResource("16_iwr0g")])
 
 [node name="PowerupSpawner" type="FusionSpawner" parent="." unique_id=1551573776 groups=["PowerupSpawner"]]
 spawnable_scenes = Array[PackedScene]([ExtResource("17_7o3do"), ExtResource("18_o7j4k"), ExtResource("19_31oqk"), ExtResource("20_x7jkp"), ExtResource("21_0qwwm"), ExtResource("22_t4umt"), ExtResource("23_4yk0h"), ExtResource("24_vmrhw"), ExtResource("25_cfnpk")])
+
+[node name="GameManager" type="Node" parent="." unique_id=261793689 node_paths=PackedStringArray("match_results_ui")]
+script = ExtResource("27_31oqk")
+match_results_ui = NodePath("../CanvasLayer/MatchResultsUI")

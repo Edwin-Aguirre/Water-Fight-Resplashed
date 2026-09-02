@@ -102,10 +102,13 @@ func update_heart_positions() -> void:
 
 func show_hearts() -> void:
 	var tween = create_tween()
+	
+	# Scale up to 0.75
 	tween.tween_property(self, "scale", Vector3(0.75, 0.75, 0.75), 0.2)\
 	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 	tween.tween_interval(3.0)
 	
-	tween.tween_property(self, "scale", Vector3(0.0, 0.0, 0.0), 0.2)\
+	# Scale down to a tiny number instead of absolute zero
+	tween.tween_property(self, "scale", Vector3(0.001, 0.001, 0.001), 0.2)\
 	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)

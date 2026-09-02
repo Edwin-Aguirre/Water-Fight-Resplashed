@@ -10,7 +10,7 @@ radius = 0.25
 height = 1.0
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_p47bc"]
-property_count = 8
+property_count = 10
 properties/0/path = NodePath(".:current_anim")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
@@ -35,6 +35,12 @@ properties/6/interface_tag = ""
 properties/7/path = NodePath("PlayerCharacter/Body/Backpack:current_frame")
 properties/7/max_array_capacity = 0
 properties/7/interface_tag = ""
+properties/8/path = NodePath(".:network_name")
+properties/8/max_array_capacity = 0
+properties/8/interface_tag = ""
+properties/9/path = NodePath(".:network_icon")
+properties/9/max_array_capacity = 0
+properties/9/interface_tag = ""
 
 [node name="Player" type="CharacterBody3D" unique_id=123254332 groups=["Player"]]
 collision_mask = 3
