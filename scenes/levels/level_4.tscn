@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://b6r8cyx02pa0o" path="res://scenes/shared/objects/ground.tscn" id="3_1bx01"]
 [ext_resource type="PackedScene" uid="uid://cbtoto0grbccb" path="res://scenes/shared/ui/powerup_panel.tscn" id="4_0n65g"]
 [ext_resource type="PackedScene" uid="uid://dp4tucosk0dyq" path="res://scenes/shared/parachute/parachute_spawner.tscn" id="4_vq5n0"]
+[ext_resource type="PackedScene" uid="uid://j2cyxcg687tl" path="res://scenes/shared/ui/match_results_ui.tscn" id="5_io455"]
 [ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="5_xt2o7"]
 [ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="6_beuva"]
+[ext_resource type="PackedScene" uid="uid://bsjkgavvsi1co" path="res://scenes/shared/ui/spectator_ui.tscn" id="6_suy3i"]
 [ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="7_05se8"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="8_12cdj"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="9_r3huh"]
@@ -25,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://o7xdju05w8wq" path="res://scenes/level_4/animals/camel.tscn" id="23_lc5pf"]
 [ext_resource type="PackedScene" uid="uid://dwu7t6ts6ckt" path="res://scenes/level_4/objects/sand_stone.tscn" id="23_r3huh"]
 [ext_resource type="PackedScene" uid="uid://d3sm1ic3bwlxv" path="res://scenes/level_4/animals/scorpion.tscn" id="24_lc5pf"]
+[ext_resource type="Script" uid="uid://hegd635ys8ej" path="res://globals/game_manager.gd" id="28_suy3i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1s8bw"]
 shader = ExtResource("1_ov8fk")
@@ -119,6 +122,11 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_0n65g")]
+
+[node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") instance=ExtResource("5_io455")]
+game_manager = NodePath("../../GameManager")
+
+[node name="SpectatorUI" parent="CanvasLayer" unique_id=1479238137 instance=ExtResource("6_suy3i")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1041504993]
 environment = SubResource("Environment_y0jd0")
@@ -586,6 +594,10 @@ spawnable_scenes = Array[PackedScene]([ExtResource("6_beuva")])
 
 [node name="PowerupSpawner" type="FusionSpawner" parent="." unique_id=2103688418 groups=["PowerupSpawner"]]
 spawnable_scenes = Array[PackedScene]([ExtResource("7_05se8"), ExtResource("8_12cdj"), ExtResource("9_r3huh"), ExtResource("10_lc5pf"), ExtResource("11_0n65g"), ExtResource("12_uyomx"), ExtResource("13_io455"), ExtResource("14_suy3i"), ExtResource("15_8hw10")])
+
+[node name="GameManager" type="Node" parent="." unique_id=985237701 node_paths=PackedStringArray("match_results_ui")]
+script = ExtResource("28_suy3i")
+match_results_ui = NodePath("../CanvasLayer/MatchResultsUI")
 
 [editable path="Ground"]
 [editable path="Water"]

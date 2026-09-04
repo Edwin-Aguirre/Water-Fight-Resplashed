@@ -6,8 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://b6r8cyx02pa0o" path="res://scenes/shared/objects/ground.tscn" id="3_h717f"]
 [ext_resource type="PackedScene" uid="uid://cbtoto0grbccb" path="res://scenes/shared/ui/powerup_panel.tscn" id="4_e0v1o"]
 [ext_resource type="PackedScene" uid="uid://dp4tucosk0dyq" path="res://scenes/shared/parachute/parachute_spawner.tscn" id="4_l8eod"]
+[ext_resource type="PackedScene" uid="uid://j2cyxcg687tl" path="res://scenes/shared/ui/match_results_ui.tscn" id="5_gg75w"]
 [ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="5_sfnul"]
 [ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="6_fea5r"]
+[ext_resource type="PackedScene" uid="uid://bsjkgavvsi1co" path="res://scenes/shared/ui/spectator_ui.tscn" id="6_n1pyt"]
 [ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="7_vm1kt"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="8_wnnhf"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="9_ahsud"]
@@ -29,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://cdkmw7ucmd3ni" path="res://scenes/level_5/objects/zen_garden.tscn" id="27_lolfx"]
 [ext_resource type="PackedScene" uid="uid://clxi1balpqg0b" path="res://scenes/level_5/objects/bonsai_tree.tscn" id="28_004to"]
 [ext_resource type="PackedScene" uid="uid://b7bpy8sqglega" path="res://scenes/level_5/animals/crane.tscn" id="29_e0v1o"]
+[ext_resource type="Script" uid="uid://hegd635ys8ej" path="res://globals/game_manager.gd" id="32_n1pyt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_idth2"]
 shader = ExtResource("1_0y7y4")
@@ -130,6 +133,11 @@ grow_vertical = 2
 
 [node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_e0v1o")]
 
+[node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") instance=ExtResource("5_gg75w")]
+game_manager = NodePath("../../GameManager")
+
+[node name="SpectatorUI" parent="CanvasLayer" unique_id=1479238137 instance=ExtResource("6_n1pyt")]
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1072182672]
 environment = SubResource("Environment_t4lb3")
 
@@ -191,143 +199,143 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1.6, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 8)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue17" parent="Statues" unique_id=43580669 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue17" parent="Statues" unique_id=43580669 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, 5)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue9" parent="Statues" unique_id=148338433 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue9" parent="Statues" unique_id=148338433 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 4)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue34" parent="Statues" unique_id=787789544 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue34" parent="Statues" unique_id=787789544 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 3)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue25" parent="Statues" unique_id=1280033218 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue25" parent="Statues" unique_id=1280033218 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 1)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue26" parent="Statues" unique_id=1698685218 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue26" parent="Statues" unique_id=1698685218 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, -1)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue14" parent="Statues" unique_id=1509057842 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue14" parent="Statues" unique_id=1509057842 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, 8)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue15" parent="Statues" unique_id=560884745 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue15" parent="Statues" unique_id=560884745 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -8)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue8" parent="Statues" unique_id=860075056 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue8" parent="Statues" unique_id=860075056 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, -4)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue36" parent="Statues" unique_id=956891643 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue36" parent="Statues" unique_id=956891643 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, -3)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue22" parent="Statues" unique_id=1154709926 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue22" parent="Statues" unique_id=1154709926 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, -1)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue23" parent="Statues" unique_id=1273464551 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue23" parent="Statues" unique_id=1273464551 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 1)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue19" parent="Statues" unique_id=439554178 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue19" parent="Statues" unique_id=439554178 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.6, -5)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue12" parent="Statues" unique_id=1423517649 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue12" parent="Statues" unique_id=1423517649 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, -6)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue31" parent="Statues" unique_id=1000168234 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue31" parent="Statues" unique_id=1000168234 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, -8)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
-[node name="StoneStatue5" parent="Statues" unique_id=536716444 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue5" parent="Statues" unique_id=536716444 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 4)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue33" parent="Statues" unique_id=1013802032 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue33" parent="Statues" unique_id=1013802032 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, 3)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue21" parent="Statues" unique_id=1046774025 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue21" parent="Statues" unique_id=1046774025 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, 1)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue24" parent="Statues" unique_id=583824566 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue24" parent="Statues" unique_id=583824566 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, -1)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue13" parent="Statues" unique_id=88611434 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue13" parent="Statues" unique_id=88611434 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, 8)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue10" parent="Statues" unique_id=962241540 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue10" parent="Statues" unique_id=962241540 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 6)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue30" parent="Statues" unique_id=1601831688 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue30" parent="Statues" unique_id=1601831688 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, 8)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue18" parent="Statues" unique_id=1232156101 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue18" parent="Statues" unique_id=1232156101 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.6, 5)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue7" parent="Statues" unique_id=760784681 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue7" parent="Statues" unique_id=760784681 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.6, -6)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue32" parent="Statues" unique_id=1657563439 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue32" parent="Statues" unique_id=1657563439 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.6, -8)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue11" parent="Statues" unique_id=1789386743 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue11" parent="Statues" unique_id=1789386743 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, -4)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue35" parent="Statues" unique_id=222702945 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue35" parent="Statues" unique_id=222702945 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, -3)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue27" parent="Statues" unique_id=1445961628 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue27" parent="Statues" unique_id=1445961628 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.6, -1)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue28" parent="Statues" unique_id=1520847357 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue28" parent="Statues" unique_id=1520847357 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.6, 1)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue20" parent="Statues" unique_id=2005709504 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue20" parent="Statues" unique_id=2005709504 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.6, -5)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue16" parent="Statues" unique_id=1081482551 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue16" parent="Statues" unique_id=1081482551 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, -8)
 model_type = 1
 particle_color = Color(0.34509805, 0.37254903, 0.34117648, 1)
 
-[node name="StoneStatue6" parent="Statues" unique_id=1104132567 instance=ExtResource("26_lolfx")]
+[node name="StoneStatue6" parent="Statues" unique_id=1104132567 groups=["destructible"] instance=ExtResource("26_lolfx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0000005, 1.6, 6)
 particle_color = Color(0.48235294, 0.5137255, 0.45882353, 1)
 
@@ -652,7 +660,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=504830221]
-transform = Transform3D(-0.0002929372, 0, -0.9999872, 0, 1, 0, 0.9999872, 0, -0.0002929372, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293707, 0, -0.99998677, 0, 1, 0, 0.99998677, 0, -0.00029293707, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -670,7 +678,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=958990629]
-transform = Transform3D(-0.0002929376, 0, -0.99998856, 0, 1, 0, 0.99998856, 0, -0.0002929376, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293748, 0, -0.99998814, 0, 1, 0, 0.99998814, 0, -0.00029293748, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -735,6 +743,10 @@ spawnable_scenes = Array[PackedScene]([ExtResource("6_fea5r")])
 
 [node name="PowerupSpawner" type="FusionSpawner" parent="." unique_id=1114971844 groups=["PowerupSpawner"]]
 spawnable_scenes = Array[PackedScene]([ExtResource("7_vm1kt"), ExtResource("8_wnnhf"), ExtResource("9_ahsud"), ExtResource("10_iu1q5"), ExtResource("11_orjhg"), ExtResource("12_3j2bn"), ExtResource("13_lolfx"), ExtResource("14_004to"), ExtResource("15_e0v1o")])
+
+[node name="GameManager" type="Node" parent="." unique_id=1279364403 node_paths=PackedStringArray("match_results_ui")]
+script = ExtResource("32_n1pyt")
+match_results_ui = NodePath("../CanvasLayer/MatchResultsUI")
 
 [editable path="Ground"]
 [editable path="Water"]

@@ -8,7 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://cbtoto0grbccb" path="res://scenes/shared/ui/powerup_panel.tscn" id="4_yxkvy"]
 [ext_resource type="Shader" uid="uid://bogw3koeq50ve" path="res://shaders/water.gdshader" id="5_5niy6"]
 [ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="5_qpwj6"]
+[ext_resource type="PackedScene" uid="uid://j2cyxcg687tl" path="res://scenes/shared/ui/match_results_ui.tscn" id="5_tn15g"]
 [ext_resource type="MeshLibrary" uid="uid://q75jx1x0tngd" path="res://models/shared/environment/Level Base.vox" id="6_ibugp"]
+[ext_resource type="PackedScene" uid="uid://bsjkgavvsi1co" path="res://scenes/shared/ui/spectator_ui.tscn" id="6_oftal"]
 [ext_resource type="PackedScene" uid="uid://dp4tucosk0dyq" path="res://scenes/shared/parachute/parachute_spawner.tscn" id="6_v8d84"]
 [ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="8_gw1l3"]
 [ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="9_p4se4"]
@@ -33,6 +35,7 @@
 [ext_resource type="ArrayMesh" uid="uid://ixnxoedeodo3" path="res://models/level_2/objects/Beach Umbrella.vox" id="30_wwjag"]
 [ext_resource type="PackedScene" uid="uid://drhfkhm7dtare" path="res://scenes/level_2/animals/seagull.tscn" id="31_wwjag"]
 [ext_resource type="ArrayMesh" uid="uid://bucf77omoyy04" path="res://models/level_2/objects/Boat.vox" id="32_rvwo1"]
+[ext_resource type="Script" uid="uid://hegd635ys8ej" path="res://globals/game_manager.gd" id="36_oftal"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7d3nu"]
 shader = ExtResource("1_fiq81")
@@ -269,6 +272,11 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_yxkvy")]
+
+[node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") instance=ExtResource("5_tn15g")]
+game_manager = NodePath("../../GameManager")
+
+[node name="SpectatorUI" parent="CanvasLayer" unique_id=1479238137 instance=ExtResource("6_oftal")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=312524486]
 environment = SubResource("Environment_wwjag")
@@ -839,3 +847,7 @@ spawnable_scenes = Array[PackedScene]([ExtResource("8_gw1l3")])
 
 [node name="PowerupSpawner" type="FusionSpawner" parent="." unique_id=1103718439 groups=["PowerupSpawner"]]
 spawnable_scenes = Array[PackedScene]([ExtResource("9_p4se4"), ExtResource("10_sibr7"), ExtResource("11_lkn2k"), ExtResource("12_sbygb"), ExtResource("13_5niy6"), ExtResource("14_wikm6"), ExtResource("15_1c1qw"), ExtResource("16_1a10c"), ExtResource("17_mx6s3")])
+
+[node name="GameManager" type="Node" parent="." unique_id=336481451 node_paths=PackedStringArray("match_results_ui")]
+script = ExtResource("36_oftal")
+match_results_ui = NodePath("../CanvasLayer/MatchResultsUI")
