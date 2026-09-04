@@ -38,6 +38,7 @@ connection/app_id="51648ff8-b790-4134-ac06-45c1742c8bf5"
 WaterballoonSpawner=""
 PowerupSpawner=""
 destructible=""
+SpectatorUI=""
 
 [gui]
 

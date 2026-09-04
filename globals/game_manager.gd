@@ -136,6 +136,11 @@ func declare_winner(winner: Player) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func show_match_result_rpc(winner_name: String, winner_icon_index: int) -> void:
+	var spectator_ui := get_tree().get_first_node_in_group("SpectatorUI")
+
+	if spectator_ui != null:
+		spectator_ui.hide_spectator_ui()
+
 	if match_results_ui == null:
 		push_error("GameManager: Match Results UI is not assigned!")
 		return
