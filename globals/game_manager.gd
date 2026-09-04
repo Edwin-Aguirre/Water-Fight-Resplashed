@@ -14,6 +14,8 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	Fusion.register_broadcast_receiver(self)
 
+	Fusion.player_left.connect(_on_player_left)
+
 	print("=== FFA GameManager Started ===")
 
 	# Only the Master Client should determine the winner.
@@ -30,6 +32,25 @@ func _ready() -> void:
 
 	match_started = true
 
+	check_for_winner()
+
+func _on_player_left(player_id: int, is_inactive: bool) -> void:
+	# Only the Master Client determines the winner.
+	if not Fusion.is_master_client():
+		return
+
+	# If the player is temporarily inactive, don't eliminate them yet.
+	if is_inactive:
+		return
+
+	print("================================")
+	print("PLAYER DISCONNECTED: ", player_id)
+	print("================================")
+
+	# Give Fusion a moment to remove/despawn the player's object.
+	await get_tree().process_frame
+
+	register_players()
 	check_for_winner()
 
 func _wait_for_all_players() -> void:
