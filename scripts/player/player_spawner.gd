@@ -14,7 +14,7 @@ func _ready() -> void:
 
 	player_spawner.add_spawnable_scene(PLAYER)
 	spawn_player()
-	spawn_bot()
+	spawn_bots()
 
 #TEMP FOR TESTING
 func _input(event: InputEvent) -> void:
@@ -79,7 +79,7 @@ func spawn_player() -> void:
 		var has_bot = room.custom_properties.get("has_bot", false)
 		print("HAS BOT: ", has_bot)
 
-func spawn_bot() -> void:
+func spawn_bots() -> void:
 	if not Fusion.is_master_client():
 		return
 
@@ -88,9 +88,9 @@ func spawn_bot() -> void:
 	if room == null:
 		return
 
-	var has_bot = room.custom_properties.get("has_bot", false)
+	var bot_count: int = room.custom_properties.get("bot_count", 0)
 
-	if not has_bot:
+	if bot_count <= 0:
 		return
 
 	var spawns = player_spawn_points.get_children()
@@ -99,19 +99,20 @@ func spawn_bot() -> void:
 		push_error("No spawn points found!")
 		return
 
-	var bot_spawn_index = room.players.size() % spawns.size()
-	var bot_spawn_point = spawns[bot_spawn_index]
+	for i in range(bot_count):
+		var bot_spawn_index = (room.players.size() + i) % spawns.size()
+		var bot_spawn_point = spawns[bot_spawn_index]
 
-	var bot = player_spawner.spawn(PLAYER)
+		var bot = player_spawner.spawn(PLAYER)
 
-	if bot == null:
-		push_error("Failed to spawn bot")
-		return
+		if bot == null:
+			push_error("Failed to spawn bot")
+			continue
 
-	bot.global_position = bot_spawn_point.global_position
-	bot.is_bot = true
+		bot.global_position = bot_spawn_point.global_position
+		bot.is_bot = true
 
-	print("BOT PLAYER SPAWNED")
+		print("BOT PLAYER SPAWNED: Bot ", i + 1)
 
 func despawn_player() -> void:
 	var player = get_tree().get_first_node_in_group("Player")
