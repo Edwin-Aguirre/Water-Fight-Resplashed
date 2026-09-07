@@ -10,11 +10,11 @@ func _ready() -> void:
 	for lobby in lobbies:
 		lobby.queue_free()
 	
-	#Stop the game from instantly dying when the window is closed
 	get_tree().set_auto_accept_quit(false) 
 
 	player_spawner.add_spawnable_scene(PLAYER)
 	spawn_player()
+	spawn_bot()
 
 #TEMP FOR TESTING
 func _input(event: InputEvent) -> void:
@@ -75,6 +75,43 @@ func spawn_player() -> void:
 	# 7. Spawn and position
 	var player = player_spawner.spawn(PLAYER)
 	player.global_position = spawn_point.global_position
+	if room:
+		var has_bot = room.custom_properties.get("has_bot", false)
+		print("HAS BOT: ", has_bot)
+
+func spawn_bot() -> void:
+	if not Fusion.is_master_client():
+		return
+
+	var room = Fusion.get_room()
+
+	if room == null:
+		return
+
+	var has_bot = room.custom_properties.get("has_bot", false)
+
+	if not has_bot:
+		return
+
+	var spawns = player_spawn_points.get_children()
+
+	if spawns.is_empty():
+		push_error("No spawn points found!")
+		return
+
+	var bot_spawn_index = room.players.size() % spawns.size()
+	var bot_spawn_point = spawns[bot_spawn_index]
+
+	var bot = player_spawner.spawn(PLAYER)
+
+	if bot == null:
+		push_error("Failed to spawn bot")
+		return
+
+	bot.global_position = bot_spawn_point.global_position
+	bot.is_bot = true
+
+	print("BOT PLAYER SPAWNED")
 
 func despawn_player() -> void:
 	var player = get_tree().get_first_node_in_group("Player")

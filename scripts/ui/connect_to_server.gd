@@ -25,6 +25,7 @@ const LEVEL_6 = preload("uid://cp3jqnc23niwx")
 @onready var level_5_button: Button = %Level5Button
 @onready var level_6_button: Button = %Level6Button
 @onready var connect_button: Button = %ConnectButton
+@onready var add_bot_button: Button = %AddBotButton
 
 var user_id: String
 var my_avatar: MarginContainer
@@ -50,8 +51,29 @@ func _ready() -> void:
 	level_5_button.pressed.connect(_select_level.bind(LEVEL_5))
 	level_6_button.pressed.connect(_select_level.bind(LEVEL_6))
 	
+	add_bot_button.pressed.connect(_on_add_bot_pressed)
+	
 	status_label.label_settings = status_label.label_settings.duplicate()
 	default_status_font_size = status_label.label_settings.font_size
+
+func _on_add_bot_pressed() -> void:
+	if not Fusion.is_master_client():
+		return
+
+	var bot_avatar = player_avatar_spawner.spawn()
+
+	if bot_avatar == null:
+		push_error("Failed to spawn bot avatar")
+		return
+
+	bot_avatar.network_name = "Bot 1"
+	bot_avatar.is_host = false
+
+	Fusion.get_room().set_properties({
+		"has_bot": true
+	})
+
+	print("Bot avatar spawned!")
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:

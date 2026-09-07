@@ -677,7 +677,7 @@ offset_right = 188.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 100
+theme_override_constants/separation = 30
 alignment = 1
 
 [node name="StartGameButton" type="Button" parent="Background/LobbyPanel/HostButtons" unique_id=1230887674]
@@ -694,6 +694,21 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bl2oa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
 text = " Start Game "
+script = ExtResource("5_by8lx")
+
+[node name="AddBotButton" type="Button" parent="Background/LobbyPanel/HostButtons" unique_id=1649216363]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("3_cusp7")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_t6u66")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t6u66")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
+text = " Add Bot "
 script = ExtResource("5_by8lx")
 
 [node name="ChangeLevelButton" type="Button" parent="Background/LobbyPanel/HostButtons" unique_id=1042127270]

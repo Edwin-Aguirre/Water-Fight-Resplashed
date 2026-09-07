@@ -51,6 +51,16 @@ var is_on_mount := false
 var mount_started := false
 var mount_idle_ready := false
 
+var is_bot: bool = false
+var bot_direction := Vector2(0, 1)
+var bot_direction_timer := 0.0
+var bot_stuck_timer := 0.0
+var bot_target: Player = null
+var bot_target_update_timer := 0.00
+var bot_throw_cooldown := 0.0
+
+@export var bot_attack_range: float = 3.0
+
 # =========================
 # Networked Animation
 # =========================
@@ -149,12 +159,118 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 
-	_handle_input()
+	if is_bot:
+		_handle_bot_movement()
+	else:
+		_handle_input()
+
 	_handle_movement(delta)
 	move_and_slide()
 	_handle_rotation(delta)
 	_handle_lean(delta)
 	_handle_animations()
+
+func _handle_bot_movement() -> void:
+	bot_target_update_timer -= get_physics_process_delta_time()
+
+	if bot_target_update_timer <= 0.0:
+		_find_bot_target()
+		bot_target_update_timer = 1.0
+
+	if bot_target:
+		var direction_to_target := global_position.direction_to(
+			bot_target.global_position
+		)
+
+		direction_to_target.y = 0.0
+
+		var distance_to_target := global_position.distance_to(
+			bot_target.global_position
+		)
+
+		if distance_to_target <= bot_attack_range:
+			move_input = Vector2.ZERO
+			move_direction = Vector3.ZERO
+
+			bot_throw_cooldown -= get_physics_process_delta_time()
+
+			if bot_throw_cooldown <= 0.0 and not is_throwing:
+				throw()
+				bot_throw_cooldown = 2.0
+
+			return
+
+		direction_to_target = direction_to_target.normalized()
+
+		var forward = global_basis.z
+		var right = global_basis.x
+
+		var forward_amount = direction_to_target.dot(forward)
+		var right_amount = direction_to_target.dot(right)
+
+		move_input = Vector2(right_amount, forward_amount).normalized()
+
+		move_direction = direction_to_target
+
+		if move_direction.length() > 0.2:
+			last_movement_direction = move_direction
+
+	else:
+		# No target found, so continue wandering.
+		bot_direction_timer -= get_physics_process_delta_time()
+
+		if bot_direction_timer <= 0.0:
+			bot_direction = Vector2(
+				randf_range(-1.0, 1.0),
+				randf_range(-1.0, 1.0)
+			).normalized()
+
+			bot_direction_timer = 2.0
+
+		move_input = bot_direction
+
+		var forward = global_basis.z
+		var right = global_basis.x
+
+		move_direction = (forward * move_input.y + right * move_input.x)
+		move_direction.y = 0
+		move_direction = move_direction.normalized()
+
+		if move_direction.length() > 0.2:
+			last_movement_direction = move_direction
+
+	if velocity.length() < 0.1:
+		bot_stuck_timer += get_physics_process_delta_time()
+	else:
+		bot_stuck_timer = 0.0
+
+	if bot_stuck_timer > 0.5:
+		bot_direction_timer = 0.0
+		bot_stuck_timer = 0.0
+
+func _find_bot_target() -> void:
+	var players = get_tree().get_nodes_in_group("Player")
+
+	var closest_player: Player = null
+	var closest_distance := INF
+
+	for player in players:
+		if player == self:
+			continue
+
+		if player.is_dead:
+			continue
+
+		var distance = global_position.distance_to(player.global_position)
+
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_player = player
+
+	bot_target = closest_player
+
+	if bot_target:
+		print("BOT TARGET: ", bot_target.network_name)
 
 # =========================
 # Input
