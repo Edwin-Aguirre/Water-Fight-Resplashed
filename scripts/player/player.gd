@@ -56,8 +56,10 @@ var bot_direction := Vector2(0, 1)
 var bot_direction_timer := 0.0
 var bot_stuck_timer := 0.0
 var bot_target: Player = null
-var bot_target_update_timer := 0.00
+var bot_target_update_timer := 0.0
 var bot_throw_cooldown := 0.0
+var bot_danger_radius: float = 4.0
+var bot_danger_detected := false
 
 @export var bot_attack_range: float = 3.0
 
@@ -171,6 +173,12 @@ func _physics_process(delta: float) -> void:
 	_handle_animations()
 
 func _handle_bot_movement() -> void:
+	_check_bot_danger()
+
+	if bot_danger_detected:
+		if _avoid_bot_danger():
+			return
+
 	bot_target_update_timer -= get_physics_process_delta_time()
 
 	if bot_target_update_timer <= 0.0:
@@ -271,6 +279,55 @@ func _find_bot_target() -> void:
 
 	if bot_target:
 		print("BOT TARGET: ", bot_target.network_name)
+
+func _check_bot_danger() -> void:
+	bot_danger_detected = false
+
+	var balloons = get_tree().get_nodes_in_group("Waterballoon")
+
+	for balloon in balloons:
+		if not is_instance_valid(balloon):
+			continue
+
+		var distance = global_position.distance_to(balloon.global_position)
+
+		if distance <= bot_danger_radius:
+			bot_danger_detected = true
+			break
+
+	if bot_danger_detected:
+		print("BOT DANGER DETECTED")
+
+func _avoid_bot_danger() -> bool:
+	var balloons = get_tree().get_nodes_in_group("Waterballoon")
+
+	var danger_direction := Vector3.ZERO
+
+	for balloon in balloons:
+		if not is_instance_valid(balloon):
+			continue
+
+		var distance = global_position.distance_to(balloon.global_position)
+
+		if distance > bot_danger_radius:
+			continue
+
+		var away_direction = global_position - balloon.global_position
+		away_direction.y = 0.0
+
+		if away_direction.length() > 0.0:
+			danger_direction += away_direction.normalized()
+
+	if danger_direction.length() == 0.0:
+		return false
+
+	danger_direction = danger_direction.normalized()
+
+	move_direction = danger_direction
+	last_movement_direction = danger_direction
+	move_input = Vector2.ZERO
+
+	return true
 
 # =========================
 # Input

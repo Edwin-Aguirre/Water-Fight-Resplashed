@@ -17,7 +17,7 @@ properties/0/path = NodePath(".:splash_size")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
 
-[node name="Waterballoon" type="RigidBody3D" unique_id=456167818]
+[node name="Waterballoon" type="RigidBody3D" unique_id=456167818 groups=["Waterballoon"]]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true

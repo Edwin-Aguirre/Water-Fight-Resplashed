@@ -39,6 +39,7 @@ WaterballoonSpawner=""
 PowerupSpawner=""
 destructible=""
 SpectatorUI=""
+Waterballoon=""
 
 [gui]
 
