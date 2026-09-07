@@ -60,6 +60,7 @@ var bot_target_update_timer := 0.0
 var bot_throw_cooldown := 0.0
 var bot_danger_radius: float = 4.0
 var bot_danger_detected := false
+var bot_detection_range: float = 5.0
 
 @export var bot_attack_range: float = 3.0
 
@@ -271,6 +272,10 @@ func _find_bot_target() -> void:
 
 		var distance = global_position.distance_to(player.global_position)
 
+		# Ignore players outside the bot's detection range.
+		if distance > bot_detection_range:
+			continue
+
 		if distance < closest_distance:
 			closest_distance = distance
 			closest_player = player
@@ -279,6 +284,8 @@ func _find_bot_target() -> void:
 
 	if bot_target:
 		print("BOT TARGET: ", bot_target.network_name)
+	else:
+		print("BOT: No player in detection range")
 
 func _check_bot_danger() -> void:
 	bot_danger_detected = false
