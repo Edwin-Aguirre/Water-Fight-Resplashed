@@ -60,7 +60,8 @@ var bot_target_update_timer := 0.0
 var bot_throw_cooldown := 0.0
 var bot_danger_radius: float = 4.0
 var bot_danger_detected := false
-var bot_detection_range: float = 5.0
+var bot_detection_range: float = 3.0
+var bot_stopping_to_throw := false
 
 @export var bot_attack_range: float = 3.0
 
@@ -180,6 +181,12 @@ func _handle_bot_movement() -> void:
 		if _avoid_bot_danger():
 			return
 
+	# Stay completely stopped while throwing.
+	if is_throwing:
+		move_direction = Vector3.ZERO
+		move_input = Vector2.ZERO
+		return
+
 	bot_target_update_timer -= get_physics_process_delta_time()
 
 	if bot_target_update_timer <= 0.0:
@@ -204,8 +211,9 @@ func _handle_bot_movement() -> void:
 			bot_throw_cooldown -= get_physics_process_delta_time()
 
 			if bot_throw_cooldown <= 0.0 and not is_throwing:
-				throw()
-				bot_throw_cooldown = 2.0
+				if velocity.length() < 0.1:
+					bot_throw_cooldown = 2.0
+					throw()
 
 			return
 
@@ -226,27 +234,45 @@ func _handle_bot_movement() -> void:
 
 	else:
 		# No target found, so continue wandering.
-		bot_direction_timer -= get_physics_process_delta_time()
+		if bot_stopping_to_throw:
+			move_direction = Vector3.ZERO
+			move_input = Vector2.ZERO
 
-		if bot_direction_timer <= 0.0:
-			bot_direction = Vector2(
-				randf_range(-1.0, 1.0),
-				randf_range(-1.0, 1.0)
-			).normalized()
+			# Wait until the bot has actually stopped.
+			if velocity.length() < 0.1:
+				bot_stopping_to_throw = false
+				bot_throw_cooldown = 2.5
+				throw()
 
-			bot_direction_timer = 2.0
+		else:
+			bot_direction_timer -= get_physics_process_delta_time()
 
-		move_input = bot_direction
+			if bot_direction_timer <= 0.0:
+				bot_direction = Vector2(
+					randf_range(-1.0, 1.0),
+					randf_range(-1.0, 1.0)
+				).normalized()
 
-		var forward = global_basis.z
-		var right = global_basis.x
+				bot_direction_timer = 2.0
 
-		move_direction = (forward * move_input.y + right * move_input.x)
-		move_direction.y = 0
-		move_direction = move_direction.normalized()
+			move_input = bot_direction
 
-		if move_direction.length() > 0.2:
-			last_movement_direction = move_direction
+			var forward = global_basis.z
+			var right = global_basis.x
+
+			move_direction = (forward * move_input.y + right * move_input.x)
+			move_direction.y = 0
+			move_direction = move_direction.normalized()
+
+			if move_direction.length() > 0.2:
+				last_movement_direction = move_direction
+
+			bot_throw_cooldown -= get_physics_process_delta_time()
+
+			if bot_throw_cooldown <= 0.0:
+				bot_stopping_to_throw = true
+				move_direction = Vector3.ZERO
+				move_input = Vector2.ZERO
 
 	if velocity.length() < 0.1:
 		bot_stuck_timer += get_physics_process_delta_time()
