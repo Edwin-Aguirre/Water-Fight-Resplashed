@@ -26,6 +26,7 @@ const LEVEL_6 = preload("uid://cp3jqnc23niwx")
 @onready var level_6_button: Button = %Level6Button
 @onready var connect_button: Button = %ConnectButton
 @onready var add_bot_button: Button = %AddBotButton
+@onready var remove_bot_button: Button = %RemoveBotButton
 
 var user_id: String
 var my_avatar: MarginContainer
@@ -52,6 +53,7 @@ func _ready() -> void:
 	level_6_button.pressed.connect(_select_level.bind(LEVEL_6))
 	
 	add_bot_button.pressed.connect(_on_add_bot_pressed)
+	remove_bot_button.pressed.connect(_on_remove_bot_pressed)
 	
 	status_label.label_settings = status_label.label_settings.duplicate()
 	default_status_font_size = status_label.label_settings.font_size
@@ -60,20 +62,79 @@ func _on_add_bot_pressed() -> void:
 	if not Fusion.is_master_client():
 		return
 
+	var room = Fusion.get_room()
+
+	if room == null:
+		return
+
+	var bot_count: int = room.custom_properties.get("bot_count", 0)
+	var human_count: int = room.players.size()
+
+	# Do not allow more than 6 total players.
+	if human_count + bot_count >= 6:
+		print("Lobby is full. Cannot add another bot.")
+		return
+
 	var bot_avatar = player_avatar_spawner.spawn()
 
 	if bot_avatar == null:
 		push_error("Failed to spawn bot avatar")
 		return
 
-	bot_avatar.network_name = "Bot 1"
-	bot_avatar.is_host = false
+	bot_count += 1
 
-	Fusion.get_room().set_properties({
-		"has_bot": true
+	bot_avatar.network_name = "Bot " + str(bot_count)
+	bot_avatar.is_host = false
+	bot_avatar.is_bot = true
+
+	room.set_properties({
+		"bot_count": bot_count
 	})
 
-	print("Bot avatar spawned!")
+	# If there are no remaining human slots, close the room.
+	if human_count + bot_count >= 6:
+		room.open = false
+	else:
+		room.open = true
+
+	print("Bot avatar spawned! Total bots: ", bot_count)
+	print("Total participants: ", human_count + bot_count)
+
+func _on_remove_bot_pressed() -> void:
+	if not Fusion.is_master_client():
+		return
+
+	var room = Fusion.get_room()
+
+	if room == null:
+		return
+
+	var bot_avatars = []
+
+	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
+		if avatar.is_bot:
+			bot_avatars.append(avatar)
+
+	if bot_avatars.is_empty():
+		print("No bots to remove.")
+		return
+
+	# Remove the most recently added bot.
+	var bot_avatar = bot_avatars[bot_avatars.size() - 1]
+
+	player_avatar_spawner.despawn(bot_avatar)
+
+	var bot_count: int = room.custom_properties.get("bot_count", 0)
+	bot_count = max(bot_count - 1, 0)
+
+	room.set_properties({
+		"bot_count": bot_count
+	})
+
+	# Re-open the room because there is now another available slot.
+	room.open = true
+
+	print("Bot removed! Total bots: ", bot_count)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -99,6 +160,13 @@ func _on_room_joined():
 	room_label.text = "Room: " + room_input.text
 	
 	if Fusion.is_master_client():
+		var room = Fusion.get_room()
+
+		if room != null and not room.custom_properties.has("bot_count"):
+			room.set_properties({
+				"bot_count": 0
+			})
+
 		host_buttons.show()
 	else:
 		host_buttons.hide()

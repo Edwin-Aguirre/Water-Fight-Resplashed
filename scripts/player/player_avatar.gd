@@ -31,7 +31,15 @@ var is_host: bool:
 		_is_host = value
 		update_host_label()
 
+var _is_bot: bool = false
+var is_bot: bool:
+	get:
+		return _is_bot
+	set(value):
+		_is_bot = value
+
 func _ready() -> void:
+	add_to_group("PlayerAvatar")
 	host_label.hide() # Hide it by default
 	
 	Fusion.player_left.connect(_on_player_left)

@@ -696,9 +696,14 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
 text = " Start Game "
 script = ExtResource("5_by8lx")
 
-[node name="AddBotButton" type="Button" parent="Background/LobbyPanel/HostButtons" unique_id=1649216363]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/LobbyPanel/HostButtons" unique_id=1824129486]
 custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="AddBotButton" type="Button" parent="Background/LobbyPanel/HostButtons/VBoxContainer" unique_id=1649216363]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
@@ -709,6 +714,21 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
 text = " Add Bot "
+script = ExtResource("5_by8lx")
+
+[node name="RemoveBotButton" type="Button" parent="Background/LobbyPanel/HostButtons/VBoxContainer" unique_id=1900517455]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("3_cusp7")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_t6u66")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t6u66")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
+text = " Remove Bot "
 script = ExtResource("5_by8lx")
 
 [node name="ChangeLevelButton" type="Button" parent="Background/LobbyPanel/HostButtons" unique_id=1042127270]
