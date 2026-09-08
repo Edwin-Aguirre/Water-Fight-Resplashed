@@ -83,9 +83,18 @@ func _on_add_bot_pressed() -> void:
 
 	bot_count += 1
 
-	bot_avatar.network_name = "Bot " + str(bot_count)
-	bot_avatar.is_host = false
+	var bot_data_index := BotData.bots.size()
+
+	BotData.bots.append({
+		"nickname": "Bot " + str(bot_count),
+		"selected_index": 0
+	})
+
+	bot_avatar.bot_data_index = bot_data_index
 	bot_avatar.is_bot = true
+	bot_avatar.is_host = false
+	bot_avatar.network_name = BotData.bots[bot_data_index]["nickname"]
+	bot_avatar.network_icon = BotData.bots[bot_data_index]["selected_index"]
 
 	room.set_properties({
 		"bot_count": bot_count
@@ -123,6 +132,7 @@ func _on_remove_bot_pressed() -> void:
 	var bot_avatar = bot_avatars[bot_avatars.size() - 1]
 
 	player_avatar_spawner.despawn(bot_avatar)
+	BotData.bots.pop_back()
 
 	var bot_count: int = room.custom_properties.get("bot_count", 0)
 	bot_count = max(bot_count - 1, 0)
@@ -154,9 +164,14 @@ func _on_connected_to_server():
 	Fusion.join_or_create_room(room_input.text, {"max_players": 6})
 
 func _on_room_joined():
+	BotData.bots.clear()
 	create_player_panel.hide()
 	lobby_panel.show()
 	my_avatar = player_avatar_spawner.spawn()
+
+	my_avatar.network_name = PlayerData.nickname
+	my_avatar.network_icon = PlayerData.selected_index
+
 	room_label.text = "Room: " + room_input.text
 	
 	if Fusion.is_master_client():

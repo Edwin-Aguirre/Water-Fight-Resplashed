@@ -75,6 +75,9 @@ func spawn_player() -> void:
 	# 7. Spawn and position
 	var player = player_spawner.spawn(PLAYER)
 	player.global_position = spawn_point.global_position
+	player.network_name = PlayerData.nickname
+	player.network_icon = PlayerData.selected_index
+	player.player_character.update_appearance()
 	if room:
 		var has_bot = room.custom_properties.get("has_bot", false)
 		print("HAS BOT: ", has_bot)
@@ -109,10 +112,16 @@ func spawn_bots() -> void:
 			push_error("Failed to spawn bot")
 			continue
 
-		bot.global_position = bot_spawn_point.global_position
 		bot.is_bot = true
 
-		print("BOT PLAYER SPAWNED: Bot ", i + 1)
+		var bot_data = BotData.bots[i]
+
+		bot.network_name = bot_data["nickname"]
+		bot.network_icon = bot_data["selected_index"]
+		
+		bot.player_character.update_appearance()
+
+		bot.global_position = bot_spawn_point.global_position
 
 func despawn_player() -> void:
 	var player = get_tree().get_first_node_in_group("Player")

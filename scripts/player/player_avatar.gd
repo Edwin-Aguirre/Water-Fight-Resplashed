@@ -38,24 +38,24 @@ var is_bot: bool:
 	set(value):
 		_is_bot = value
 
+var bot_data_index: int = -1
+
 func _ready() -> void:
 	add_to_group("PlayerAvatar")
-	host_label.hide() # Hide it by default
-	
+	host_label.hide()
+
 	Fusion.player_left.connect(_on_player_left)
-	
+
 	if fusion_replicator.has_authority():
-		network_icon = PlayerData.selected_index
-		is_host = Fusion.is_master_client() # Announce our host status
-	
-	update_icon() 
+		is_host = Fusion.is_master_client()
+
+	update_icon()
 	update_buttons()
 	update_host_label()
-	
+
 	if Fusion.is_in_room():
 		nickname_label.show()
-	
-	network_name = PlayerData.nickname
+
 	left_button.pressed.connect(_on_left_button_pressed)
 	right_button.pressed.connect(_on_right_button_pressed)
 
@@ -86,16 +86,26 @@ func _on_player_left(_peer_id: int, _is_inactive: bool = false) -> void:
 
 func _on_left_button_pressed():
 	var new_icon = network_icon - 1
+
 	if new_icon < 0:
 		new_icon = PlayerData.player_options.size() - 1
-		
+
 	network_icon = new_icon
-	PlayerData.selected_index = network_icon
+
+	if is_bot:
+		BotData.bots[bot_data_index]["selected_index"] = new_icon
+	else:
+		PlayerData.selected_index = new_icon
 
 func _on_right_button_pressed():
 	var new_icon = network_icon + 1
+
 	if new_icon >= PlayerData.player_options.size():
 		new_icon = 0
-	
+
 	network_icon = new_icon
-	PlayerData.selected_index = network_icon
+
+	if is_bot:
+		BotData.bots[bot_data_index]["selected_index"] = new_icon
+	else:
+		PlayerData.selected_index = new_icon
