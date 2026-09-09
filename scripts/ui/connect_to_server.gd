@@ -57,6 +57,7 @@ func _ready() -> void:
 	
 	status_label.label_settings = status_label.label_settings.duplicate()
 	default_status_font_size = status_label.label_settings.font_size
+	nickname_input.text = PlayerData.nickname
 
 func _on_add_bot_pressed() -> void:
 	if not Fusion.is_master_client():

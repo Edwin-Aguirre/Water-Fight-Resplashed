@@ -12,6 +12,8 @@ func _exit_tree() -> void:
 		Fusion.unregister_broadcast_receiver(self)
 
 func _ready() -> void:
+	add_to_group("GameManager")
+	
 	Fusion.register_broadcast_receiver(self)
 
 	Fusion.player_left.connect(_on_player_left)
@@ -115,16 +117,6 @@ func register_players() -> void:
 		print(" - ", player.name)
 
 	print("================================")
-
-
-func _process(_delta: float) -> void:
-	if not match_started:
-		return
-
-	if match_over:
-		return
-
-	check_for_winner()
 
 func check_for_winner() -> void:
 	var alive_players: Array[Player] = []

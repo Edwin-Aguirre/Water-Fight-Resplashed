@@ -48,6 +48,7 @@ func _ready() -> void:
 
 	if fusion_replicator.has_authority():
 		is_host = Fusion.is_master_client()
+		network_icon = PlayerData.selected_index
 
 	update_icon()
 	update_buttons()

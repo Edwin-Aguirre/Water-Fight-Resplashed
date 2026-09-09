@@ -544,6 +544,12 @@ func die():
 func death_rpc() -> void:
 	is_dead = true
 
+	if Fusion.is_master_client():
+		var game_manager := get_tree().get_first_node_in_group("GameManager")
+
+		if game_manager != null and game_manager.match_started and not game_manager.match_over:
+			game_manager.check_for_winner()
+
 @rpc("any_peer", "call_local", "reliable")
 func hide_after_death_rpc() -> void:
 	visible = false
