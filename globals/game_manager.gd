@@ -81,7 +81,10 @@ func get_expected_player_count() -> int:
 	if room.players == null:
 		return 0
 
-	return room.players.size()
+	var human_count: int = room.players.size()
+	var bot_count: int = room.custom_properties.get("bot_count", 0)
+
+	return human_count + bot_count
 
 
 func get_spawned_player_count() -> int:

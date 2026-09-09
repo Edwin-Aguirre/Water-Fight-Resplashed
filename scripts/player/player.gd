@@ -521,7 +521,15 @@ func die():
 		return
 
 	is_dead = true
+	Fusion.rpc(death_rpc)
+
 	current_anim = "dead"
+
+	if not is_bot:
+		var camera_pivot = get_node_or_null("CameraPivot")
+
+		if camera_pivot != null:
+			camera_pivot.start_spectating()
 
 	var particles = player_character.get_node("ParticleExplosion")
 
@@ -530,6 +538,14 @@ func die():
 	particles.one_shot = true
 
 	await get_tree().create_timer(0.5).timeout
+	Fusion.rpc(hide_after_death_rpc)
+
+@rpc("any_peer", "call_local", "reliable")
+func death_rpc() -> void:
+	is_dead = true
+
+@rpc("any_peer", "call_local", "reliable")
+func hide_after_death_rpc() -> void:
 	visible = false
 
 @rpc("any_peer", "call_local")
