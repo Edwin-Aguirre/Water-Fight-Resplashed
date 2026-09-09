@@ -4,19 +4,28 @@ extends Area3D
 
 func _on_body_entered(body):
 	if body is Player and body.has_node("PowerUpManager"):
+
+		if not body.fusion_replicator.has_authority():
+			return
+
 		var manager = body.get_node("PowerUpManager")
 		manager.apply_powerup(powerup, body)
-		
-		Fusion.rpc_to(
-			Fusion.TARGET_OWNER, 
-			body.receive_powerup_ui_rpc, 
-			powerup.name, 
-			powerup.duration
-		)
-		
+
+		if not body.is_bot:
+			Fusion.rpc_to(
+				Fusion.TARGET_OWNER,
+				body.receive_powerup_ui_rpc,
+				powerup.name,
+				powerup.duration
+			)
+
 		var tween = create_tween()
-		tween.tween_property(self, "scale", Vector3(0.01, 0.01, 0.01), 0.2)\
-			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-			
+		tween.tween_property(
+			self,
+			"scale",
+			Vector3(0.01, 0.01, 0.01),
+			0.2
+		).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+
 		await get_tree().create_timer(0.5).timeout
 		call_deferred("queue_free")

@@ -8,15 +8,23 @@ func destroy_splash() -> void:
 	queue_free()
 
 func _on_body_entered(body: Node3D) -> void:
-	if body.is_in_group("Player"):
-		var player_health = body.get_node("PlayerCharacter/Head/Health")
-		if not body.is_on_mount:
-			player_health.take_damage()
-		if player_health.health == 0:
-			body.die()
-			print("Player Died")
-		remove_mount(body)
-		print("Take Damage")
+	if not body.is_in_group("Player"):
+		return
+
+	if not body.fusion_replicator.has_authority():
+		return
+
+	var player_health = body.get_node("PlayerCharacter/Head/Health")
+
+	if not body.is_on_mount:
+		player_health.take_damage()
+
+	if player_health.health == 0:
+		body.die()
+		print("Player Died")
+
+	remove_mount(body)
+	print("Take Damage")
 
 func remove_mount(player: Node3D) -> void:
 	if player.is_on_mount:

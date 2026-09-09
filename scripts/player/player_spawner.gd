@@ -13,8 +13,11 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false) 
 
 	player_spawner.add_spawnable_scene(PLAYER)
-	spawn_player()
+	var local_player = spawn_player()
 	spawn_bots()
+
+	if local_player != null:
+		SignalHub.emit_get_player(local_player)
 
 #TEMP FOR TESTING
 func _input(event: InputEvent) -> void:
@@ -33,7 +36,7 @@ func _notification(what: int) -> void:
 		await despawn_player()
 		get_tree().quit()
 
-func spawn_player() -> void:
+func spawn_player() -> Player:
 	var spawns = player_spawn_points.get_children()
 	if spawns.is_empty():
 		push_error("No spawn points found!")
@@ -78,9 +81,11 @@ func spawn_player() -> void:
 	player.network_name = PlayerData.nickname
 	player.network_icon = PlayerData.selected_index
 	player.player_character.update_appearance()
+	
 	if room:
 		var has_bot = room.custom_properties.get("has_bot", false)
 		print("HAS BOT: ", has_bot)
+	return player
 
 func spawn_bots() -> void:
 	if not Fusion.is_master_client():

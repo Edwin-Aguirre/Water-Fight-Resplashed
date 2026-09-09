@@ -92,7 +92,10 @@ func update_heart_positions() -> void:
 			break
 		current_node = current_node.get_parent()
 	
-	if true_player and true_player.is_node_ready() and true_player.has_node("FusionReplicator"):
+	if true_player \
+	and not true_player.is_bot \
+	and true_player.is_node_ready() \
+	and true_player.has_node("FusionReplicator"):
 		Fusion.rpc_to(
 			Fusion.TARGET_OWNER,
 			true_player.receive_health_ui_rpc,
