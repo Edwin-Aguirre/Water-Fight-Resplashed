@@ -11,17 +11,15 @@ func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group("Player"):
 		return
 
-	if not body.fusion_replicator.has_authority():
-		return
-
 	var player_health = body.get_node("PlayerCharacter/Head/Health")
 
-	if not body.is_on_mount:
-		player_health.take_damage()
+	if body.fusion_replicator.has_authority():
+		if not body.is_on_mount:
+			player_health.take_damage()
 
-	if player_health.health == 0:
-		body.die()
-		print("Player Died")
+		if player_health.health == 0:
+			body.die()
+			print("Player Died")
 
 	remove_mount(body)
 	print("Take Damage")

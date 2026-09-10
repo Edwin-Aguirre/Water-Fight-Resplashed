@@ -5,9 +5,6 @@ extends Area3D
 func _on_body_entered(body):
 	if body is Player and body.has_node("PowerUpManager"):
 
-		if not body.fusion_replicator.has_authority():
-			return
-
 		var manager = body.get_node("PowerUpManager")
 		manager.apply_powerup(powerup, body)
 
