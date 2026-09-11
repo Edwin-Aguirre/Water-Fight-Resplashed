@@ -58,10 +58,12 @@ var bot_stuck_timer := 0.0
 var bot_target: Player = null
 var bot_target_update_timer := 0.0
 var bot_throw_cooldown := 0.0
-var bot_danger_radius: float = 4.0
+var bot_danger_radius: float = 2.0
 var bot_danger_detected := false
 var bot_detection_range: float = 3.0
 var bot_stopping_to_throw := false
+var bot_powerup_target: Node3D = null
+var bot_powerup_detection_range: float = 3.0
 
 @export var bot_attack_range: float = 3.0
 
@@ -191,8 +193,50 @@ func _handle_bot_movement() -> void:
 
 	if bot_target_update_timer <= 0.0:
 		_find_bot_target()
+		_find_bot_powerup()
+
 		bot_target_update_timer = 1.0
 
+	# =========================
+	# Powerup Target
+	# =========================
+	if bot_powerup_target and is_instance_valid(bot_powerup_target):
+		var direction_to_powerup := global_position.direction_to(
+			bot_powerup_target.global_position
+		)
+
+		direction_to_powerup.y = 0.0
+
+		if direction_to_powerup.length() > 0.0:
+			move_direction = direction_to_powerup.normalized()
+			last_movement_direction = move_direction
+
+			var forward = global_basis.z
+			var right = global_basis.x
+
+			move_input = Vector2(
+				move_direction.dot(right),
+				move_direction.dot(forward)
+			).normalized()
+
+		# Check if the bot is stuck while trying to reach a powerup.
+		if velocity.length() < 0.1:
+			bot_stuck_timer += get_physics_process_delta_time()
+		else:
+			bot_stuck_timer = 0.0
+
+		# Throw a balloon if stuck for half a second.
+		if bot_stuck_timer > 0.5:
+			if not is_throwing:
+				throw()
+
+			bot_stuck_timer = 0.0
+
+		return
+
+	# =========================
+	# Player Target
+	# =========================
 	if bot_target:
 		var direction_to_target := global_position.direction_to(
 			bot_target.global_position
@@ -225,7 +269,10 @@ func _handle_bot_movement() -> void:
 		var forward_amount = direction_to_target.dot(forward)
 		var right_amount = direction_to_target.dot(right)
 
-		move_input = Vector2(right_amount, forward_amount).normalized()
+		move_input = Vector2(
+			right_amount,
+			forward_amount
+		).normalized()
 
 		move_direction = direction_to_target
 
@@ -260,7 +307,11 @@ func _handle_bot_movement() -> void:
 			var forward = global_basis.z
 			var right = global_basis.x
 
-			move_direction = (forward * move_input.y + right * move_input.x)
+			move_direction = (
+				forward * move_input.y
+				+ right * move_input.x
+			)
+
 			move_direction.y = 0
 			move_direction = move_direction.normalized()
 
@@ -274,6 +325,9 @@ func _handle_bot_movement() -> void:
 				move_direction = Vector3.ZERO
 				move_input = Vector2.ZERO
 
+	# =========================
+	# Normal Stuck Detection
+	# =========================
 	if velocity.length() < 0.1:
 		bot_stuck_timer += get_physics_process_delta_time()
 	else:
@@ -308,36 +362,79 @@ func _find_bot_target() -> void:
 
 	bot_target = closest_player
 
+func _find_bot_powerup() -> void:
+	var powerups = get_tree().get_nodes_in_group("Powerup")
+
+	var closest_powerup: Node3D = null
+	var closest_distance := INF
+
+	for powerup in powerups:
+		if not is_instance_valid(powerup):
+			continue
+
+		var distance = global_position.distance_to(
+			powerup.global_position
+		)
+
+		if distance > bot_powerup_detection_range:
+			continue
+
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_powerup = powerup
+
+	bot_powerup_target = closest_powerup
+
 func _check_bot_danger() -> void:
 	bot_danger_detected = false
 
-	var balloons = get_tree().get_nodes_in_group("Waterballoon")
+	var dangers = []
 
-	for balloon in balloons:
-		if not is_instance_valid(balloon):
+	dangers.append_array(
+		get_tree().get_nodes_in_group("Waterballoon")
+	)
+
+	dangers.append_array(
+		get_tree().get_nodes_in_group("Splash")
+	)
+
+	for danger in dangers:
+		if not is_instance_valid(danger):
 			continue
 
-		var distance = global_position.distance_to(balloon.global_position)
+		var distance = global_position.distance_to(
+			danger.global_position
+		)
 
 		if distance <= bot_danger_radius:
 			bot_danger_detected = true
 			break
 
 func _avoid_bot_danger() -> bool:
-	var balloons = get_tree().get_nodes_in_group("Waterballoon")
+	var dangers = []
+
+	dangers.append_array(
+		get_tree().get_nodes_in_group("Waterballoon")
+	)
+
+	dangers.append_array(
+		get_tree().get_nodes_in_group("Splash")
+	)
 
 	var danger_direction := Vector3.ZERO
 
-	for balloon in balloons:
-		if not is_instance_valid(balloon):
+	for danger in dangers:
+		if not is_instance_valid(danger):
 			continue
 
-		var distance = global_position.distance_to(balloon.global_position)
+		var distance = global_position.distance_to(
+			danger.global_position
+		)
 
 		if distance > bot_danger_radius:
 			continue
 
-		var away_direction = global_position - balloon.global_position
+		var away_direction = global_position - danger.global_position
 		away_direction.y = 0.0
 
 		if away_direction.length() > 0.0:
@@ -556,6 +653,9 @@ func receive_health_ui_rpc(current_health: int, maximum_health: int) -> void:
 
 @rpc("any_peer", "call_local")
 func receive_powerup_ui_rpc(powerup_name: String, duration: float) -> void:
+	if is_bot:
+		return
+
 	var temp_powerup = PowerUp.new()
 	temp_powerup.name = powerup_name
 	temp_powerup.duration = duration

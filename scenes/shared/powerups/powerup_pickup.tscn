@@ -66,7 +66,7 @@ _data = {
 &"pickup": SubResource("Animation_y3sj5")
 }
 
-[node name="PowerupPickup" type="Area3D" unique_id=1595051638]
+[node name="PowerupPickup" type="Area3D" unique_id=1595051638 groups=["Powerup"]]
 script = ExtResource("1_n14ry")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=31950036]
