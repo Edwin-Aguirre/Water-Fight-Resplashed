@@ -308,11 +308,6 @@ func _find_bot_target() -> void:
 
 	bot_target = closest_player
 
-	if bot_target:
-		print("BOT TARGET: ", bot_target.network_name)
-	else:
-		print("BOT: No player in detection range")
-
 func _check_bot_danger() -> void:
 	bot_danger_detected = false
 
@@ -327,9 +322,6 @@ func _check_bot_danger() -> void:
 		if distance <= bot_danger_radius:
 			bot_danger_detected = true
 			break
-
-	if bot_danger_detected:
-		print("BOT DANGER DETECTED")
 
 func _avoid_bot_danger() -> bool:
 	var balloons = get_tree().get_nodes_in_group("Waterballoon")

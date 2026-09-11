@@ -59,6 +59,26 @@ func _ready() -> void:
 	default_status_font_size = status_label.label_settings.font_size
 	nickname_input.text = PlayerData.nickname
 
+func _get_next_available_bot_index() -> int:
+	var used_indices: Array[int] = []
+
+	# Add all human player avatar indices.
+	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
+		if not avatar.is_bot:
+			used_indices.append(avatar.network_icon)
+
+	# Add existing bot indices.
+	for bot in BotData.bots:
+		if bot.has("selected_index"):
+			used_indices.append(bot["selected_index"])
+
+	# Find the first unused player option.
+	for i in range(PlayerData.player_options.size()):
+		if not used_indices.has(i):
+			return i
+
+	return -1
+
 func _on_add_bot_pressed() -> void:
 	if not Fusion.is_master_client():
 		return
@@ -71,9 +91,14 @@ func _on_add_bot_pressed() -> void:
 	var bot_count: int = room.custom_properties.get("bot_count", 0)
 	var human_count: int = room.players.size()
 
-	# Do not allow more than 6 total players.
 	if human_count + bot_count >= 6:
 		print("Lobby is full. Cannot add another bot.")
+		return
+
+	var selected_index := _get_next_available_bot_index()
+
+	if selected_index == -1:
+		print("No available bot index.")
 		return
 
 	var bot_avatar = player_avatar_spawner.spawn()
@@ -88,27 +113,27 @@ func _on_add_bot_pressed() -> void:
 
 	BotData.bots.append({
 		"nickname": "Bot " + str(bot_count),
-		"selected_index": 0
+		"selected_index": selected_index
 	})
 
 	bot_avatar.bot_data_index = bot_data_index
 	bot_avatar.is_bot = true
 	bot_avatar.is_host = false
 	bot_avatar.network_name = BotData.bots[bot_data_index]["nickname"]
-	bot_avatar.network_icon = BotData.bots[bot_data_index]["selected_index"]
+	bot_avatar.network_icon = selected_index
 
 	room.set_properties({
 		"bot_count": bot_count
 	})
 
-	# If there are no remaining human slots, close the room.
-	if human_count + bot_count >= 6:
-		room.open = false
-	else:
-		room.open = true
+	room.open = human_count + bot_count < 6
 
-	print("Bot avatar spawned! Total bots: ", bot_count)
-	print("Total participants: ", human_count + bot_count)
+	print(
+		"Bot spawned! Name: ",
+		bot_avatar.network_name,
+		" | Selected index: ",
+		selected_index
+	)
 
 func _on_remove_bot_pressed() -> void:
 	if not Fusion.is_master_client():

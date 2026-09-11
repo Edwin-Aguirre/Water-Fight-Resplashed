@@ -19,10 +19,8 @@ func _on_body_entered(body: Node3D) -> void:
 
 		if player_health.health == 0:
 			body.die()
-			print("Player Died")
 
 	remove_mount(body)
-	print("Take Damage")
 
 func remove_mount(player: Node3D) -> void:
 	if player.is_on_mount:
