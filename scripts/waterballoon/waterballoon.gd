@@ -29,3 +29,7 @@ func _on_body_entered(_body: Node) -> void:
 	splash_scene.global_position = global_position
 	splash_scene.get_child(3).emitting = true
 	splash_scene.scale = splash_size
+
+
+func _on_visible_on_screen_notifier_3d_screen_exited() -> void:
+	queue_free()

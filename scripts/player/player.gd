@@ -123,13 +123,25 @@ var network_icon: int:
 # Ready
 # =========================
 func _ready():
+	# Give this Player their own copy of the animation library.
+	var animation_library = animation_player.get_animation_library("")
+	
+	if animation_library:
+		var unique_library = animation_library.duplicate(true)
+		
+		animation_player.remove_animation_library("")
+		animation_player.add_animation_library("", unique_library)
+
 	if fusion_replicator.has_authority():
 		SignalHub.emit_get_player(self)
 		network_name = PlayerData.nickname
 		network_icon = PlayerData.selected_index
+
 	move_speed = base_move_speed
 	acceleration = base_acceleration
+
 	animation_player.animation_finished.connect(_on_animation_finished)
+
 	waterballoon_spawner = get_tree().get_first_node_in_group("WaterballoonSpawner")
 
 # =========================
@@ -642,6 +654,7 @@ func death_rpc() -> void:
 @rpc("any_peer", "call_local", "reliable")
 func hide_after_death_rpc() -> void:
 	visible = false
+	set_collision_layer_value(1, false)
 
 @rpc("any_peer", "call_local")
 func receive_health_ui_rpc(current_health: int, maximum_health: int) -> void:
