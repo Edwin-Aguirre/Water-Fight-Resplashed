@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://c8gktsny40urc" path="res://scenes/shared/powerups/water_boost_powerup.tscn" id="15_e0v1o"]
 [ext_resource type="PackedScene" uid="uid://dvo6vywc74326" path="res://scenes/level_5/objects/lily_pad.tscn" id="20_fea5r"]
 [ext_resource type="PackedScene" uid="uid://b6y40u2w74jdn" path="res://scenes/level_5/objects/wooden_gate.tscn" id="20_wnnhf"]
+[ext_resource type="PackedScene" uid="uid://bx0xpt8vmom2v" path="res://scenes/shared/parachute/landing_zone.tscn" id="21_t4lb3"]
 [ext_resource type="Script" uid="uid://3wflslew0pc8" path="res://scripts/objects/lily_pad_path.gd" id="21_vm1kt"]
 [ext_resource type="PackedScene" uid="uid://0in54dhq6lcb" path="res://scenes/level_5/objects/bamboo.tscn" id="22_ahsud"]
 [ext_resource type="PackedScene" uid="uid://cghuj4wevbgt5" path="res://scenes/level_5/animals/red_koi.tscn" id="22_orjhg"]
@@ -660,7 +661,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=504830221]
-transform = Transform3D(-0.00029293707, 0, -0.99998677, 0, 1, 0, 0.99998677, 0, -0.00029293707, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293704, 0, -0.99998665, 0, 1, 0, 0.99998665, 0, -0.00029293704, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -678,7 +679,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=958990629]
-transform = Transform3D(-0.00029293748, 0, -0.99998814, 0, 1, 0, 0.99998814, 0, -0.00029293748, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293745, 0, -0.999988, 0, 1, 0, 0.999988, 0, -0.00029293745, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -698,22 +699,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
 spawn_points = [NodePath("Marker3D"), NodePath("Marker3D2"), NodePath("Marker3D3"), NodePath("Marker3D4"), NodePath("Marker3D5"), NodePath("Marker3D6")]
 
 [node name="Marker3D" type="Marker3D" parent="ParachuteSpawner" unique_id=1125099110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 10, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 10, 3.5)
+
+[node name="LandingZone" parent="ParachuteSpawner/Marker3D" unique_id=2102711101 instance=ExtResource("21_t4lb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.385, 0)
 
 [node name="Marker3D2" type="Marker3D" parent="ParachuteSpawner" unique_id=2133963250]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 10, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 10, 3.5)
+
+[node name="LandingZone" parent="ParachuteSpawner/Marker3D2" unique_id=1090267038 instance=ExtResource("21_t4lb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.385, 0)
 
 [node name="Marker3D3" type="Marker3D" parent="ParachuteSpawner" unique_id=1490826175]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 10, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 10, -3.5)
+
+[node name="LandingZone" parent="ParachuteSpawner/Marker3D3" unique_id=13123841 instance=ExtResource("21_t4lb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.385, 0)
 
 [node name="Marker3D4" type="Marker3D" parent="ParachuteSpawner" unique_id=922160425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 10, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 10, -3.5)
+
+[node name="LandingZone" parent="ParachuteSpawner/Marker3D4" unique_id=1848191486 instance=ExtResource("21_t4lb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.385, 0)
 
 [node name="Marker3D5" type="Marker3D" parent="ParachuteSpawner" unique_id=426103925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 10, 0)
 
+[node name="LandingZone" parent="ParachuteSpawner/Marker3D5" unique_id=1282232976 instance=ExtResource("21_t4lb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.385, 0)
+
 [node name="Marker3D6" type="Marker3D" parent="ParachuteSpawner" unique_id=1755647946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 10, 0)
+
+[node name="LandingZone" parent="ParachuteSpawner/Marker3D6" unique_id=5560005 instance=ExtResource("21_t4lb3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.385, 0)
 
 [node name="PlayerSpawnPoints" type="Node3D" parent="." unique_id=1890270486]
 

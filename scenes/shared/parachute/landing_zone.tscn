@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bx0xpt8vmom2v"]
+
+[ext_resource type="Shader" uid="uid://2pw2ajm7hm06" path="res://shaders/landing_indicator.gdshader" id="1_p2luc"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4yk0h"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vmrhw"]
+render_priority = 0
+shader = ExtResource("1_p2luc")
+shader_parameter/target_color = Color(1, 0.25, 0.1, 1)
+shader_parameter/ripple_speed = 0.70000001043084
+shader_parameter/pixel_size = 24.0
+shader_parameter/ring_width = 0.15999999642368
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cfnpk"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[node name="LandingZone" type="StaticBody3D" unique_id=2102711101]
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=631078607]
+mesh = SubResource("PlaneMesh_4yk0h")
+surface_material_override/0 = SubResource("ShaderMaterial_vmrhw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2118164956]
+shape = SubResource("BoxShape3D_cfnpk")

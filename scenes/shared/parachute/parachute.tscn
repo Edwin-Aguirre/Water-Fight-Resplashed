@@ -35,10 +35,13 @@ albedo_color = Color(0.7137255, 0.41568628, 0.3019608, 1)
 stencil_flags = 2
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_poppq"]
-property_count = 1
+property_count = 2
 properties/0/path = NodePath(".:random_parachute")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
+properties/1/path = NodePath(".:landing_zone_index")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
 
 [node name="Parachute" type="RigidBody3D" unique_id=41833330]
 gravity_scale = 0.5

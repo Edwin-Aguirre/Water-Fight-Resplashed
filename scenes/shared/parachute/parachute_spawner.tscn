@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://b6toalgthjke1" path="res://scripts/parachute/parachute_spawner.gd" id="1_ab2bl"]
 [ext_resource type="PackedScene" uid="uid://ci28vk2laclpf" path="res://scenes/shared/parachute/parachute.tscn" id="2_tpjwq"]
 
-[node name="ParachuteSpawner" type="Node3D" unique_id=1758164797]
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_nuskd"]
+
+[node name="ParachuteSpawner" type="Node3D" unique_id=1758164797 groups=["ParachuteSpawner"]]
 script = ExtResource("1_ab2bl")
 
 [node name="ParachuteTimer" type="Timer" parent="." unique_id=376367427]
@@ -13,5 +15,6 @@ wait_time = 15.0
 spawnable_scenes = Array[PackedScene]([ExtResource("2_tpjwq")])
 
 [node name="FusionReplicator" type="FusionSharedReplicator" parent="." unique_id=1460723940]
+replication_config = SubResource("FusionReplicationConfig_nuskd")
 process_priority = -2147483647
 process_physics_priority = -2147483647
