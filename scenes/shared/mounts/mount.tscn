@@ -1,21 +1,21 @@
 [gd_scene format=4 uid="uid://cwsvclba5ca25"]
 
 [ext_resource type="Script" uid="uid://cyqgork1ce86i" path="res://scripts/mount/mount.gd" id="1_j1xom"]
-[ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="2_uvaia"]
+[ext_resource type="Material" uid="uid://d370n55wbpqei" path="res://materials/player.tres" id="2_pieff"]
 [ext_resource type="PackedScene" uid="uid://dpbsm5gy0quff" path="res://scenes/shared/objects/particle_explosion.tscn" id="4_iktik"]
 [ext_resource type="MeshLibrary" uid="uid://jk8fllguatn0" path="res://models/shared/mounts/Mount.vox" id="4_unnog"]
 [ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="4_uvaia"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ggks2"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ucmxd"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_ybsad"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_c2ebg"]
 _surfaces = [{
 "aabb": AABB(-0.1, 0, -0.5, 0.3, 0.6, 1),
 "attribute_data": PackedByteArray("/7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f//7mZ//+5mf//uZn//7mZ//+5mf//uZn/3pRj/96UY//elGP/3pRj/96UY//elGP/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/3pRj/96UY//elGP/3pRj/96UY//elGP/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f//7mZ//+5mf//uZn//7mZ//+5mf//uZn/lElA/5RJQP+USUD/lElA/5RJQP+USUD//7mZ//+5mf//uZn//7mZ//+5mf//uZn/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f//7mZ//+5mf//uZn//7mZ//+5mf//uZn/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f//7mZ//+5mf//uZn//7mZ//+5mf//uZn/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP//7mZ//+5mf//uZn//7mZ//+5mf//uZn/3pRj/96UY//elGP/3pRj/96UY//elGP//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f//7mZ//+5mf//uZn//7mZ//+5mf//uZn/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP/3pRj/96UY//elGP//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn//7mZ//+5mf//uZn/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/lElA/5RJQP+USUD/lElA/5RJQP+USUD/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/ZDdH/2Q3R/9kN0f/"),
 "format": 34359738383,
-"material": SubResource("StandardMaterial3D_ggks2"),
+"material": SubResource("StandardMaterial3D_ucmxd"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 552,
@@ -33,8 +33,8 @@ script = ExtResource("1_j1xom")
 
 [node name="Mount" type="MeshInstance3D" parent="." unique_id=1020981263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0)
-material_override = ExtResource("2_uvaia")
-mesh = SubResource("ArrayMesh_ybsad")
+material_override = ExtResource("2_pieff")
+mesh = SubResource("ArrayMesh_c2ebg")
 script = ExtResource("4_uvaia")
 frames = ExtResource("4_unnog")
 current_frame = 1
