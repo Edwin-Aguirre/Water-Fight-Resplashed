@@ -27,12 +27,17 @@ const LEVEL_6 = preload("uid://cp3jqnc23niwx")
 @onready var connect_button: Button = %ConnectButton
 @onready var add_bot_button: Button = %AddBotButton
 @onready var remove_bot_button: Button = %RemoveBotButton
+@onready var game_mode_option_button: OptionButton = %GameModeOptionButton
+@onready var start_game_button: Button = %StartGameButton
 
 var user_id: String
 var my_avatar: MarginContainer
 var level_to_load: PackedScene = LEVEL_1
 var default_status_font_size: int = 25
 static var _error: String
+
+var selected_game_mode: int = 0
+
 
 func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
@@ -54,30 +59,76 @@ func _ready() -> void:
 	
 	add_bot_button.pressed.connect(_on_add_bot_pressed)
 	remove_bot_button.pressed.connect(_on_remove_bot_pressed)
+	start_game_button.pressed.connect(_on_load_level)
+	
+	_setup_game_mode_option_button()
 	
 	status_label.label_settings = status_label.label_settings.duplicate()
 	default_status_font_size = status_label.label_settings.font_size
 	nickname_input.text = PlayerData.nickname
+	
+	start_game_button.disabled = true
+
+
+func _setup_game_mode_option_button() -> void:
+	game_mode_option_button.clear()
+	
+	game_mode_option_button.add_item("Gamemode: FFA", 0)
+	game_mode_option_button.add_item("Gamemode: TDM", 1)
+	
+	game_mode_option_button.select(0)
+	selected_game_mode = 0
+	
+	game_mode_option_button.item_selected.connect(_on_game_mode_selected)
+
+
+func _on_game_mode_selected(index: int) -> void:
+	if not Fusion.is_master_client():
+		return
+	
+	selected_game_mode = index
+	
+	print("Selected Game Mode: ", _get_game_mode_name())
+	
+	var room = Fusion.get_room()
+	
+	if room == null:
+		return
+	
+	room.set_properties({
+		"game_mode": selected_game_mode
+	})
+	
+	update_start_game_button()
+
+
+func _get_game_mode_name() -> String:
+	match selected_game_mode:
+		0:
+			return "FFA"
+		1:
+			return "Team Deathmatch"
+	
+	return "Unknown"
+
 
 func _get_next_available_bot_index() -> int:
 	var used_indices: Array[int] = []
 
-	# Add all human player avatar indices.
 	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
 		if not avatar.is_bot:
 			used_indices.append(avatar.network_icon)
 
-	# Add existing bot indices.
 	for bot in BotData.bots:
 		if bot.has("selected_index"):
 			used_indices.append(bot["selected_index"])
 
-	# Find the first unused player option.
 	for i in range(PlayerData.player_options.size()):
 		if not used_indices.has(i):
 			return i
 
 	return -1
+
 
 func _on_add_bot_pressed() -> void:
 	if not Fusion.is_master_client():
@@ -134,6 +185,9 @@ func _on_add_bot_pressed() -> void:
 		" | Selected index: ",
 		selected_index
 	)
+	
+	update_start_game_button()
+
 
 func _on_remove_bot_pressed() -> void:
 	if not Fusion.is_master_client():
@@ -154,7 +208,6 @@ func _on_remove_bot_pressed() -> void:
 		print("No bots to remove.")
 		return
 
-	# Remove the most recently added bot.
 	var bot_avatar = bot_avatars[bot_avatars.size() - 1]
 
 	player_avatar_spawner.despawn(bot_avatar)
@@ -167,15 +220,19 @@ func _on_remove_bot_pressed() -> void:
 		"bot_count": bot_count
 	})
 
-	# Re-open the room because there is now another available slot.
 	room.open = true
 
 	print("Bot removed! Total bots: ", bot_count)
+	
+	await get_tree().process_frame
+	update_start_game_button()
+
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		await _on_disconnect_from_server()
 		get_tree().quit()
+
 
 func _connect_and_join_room():
 	if Fusion.is_connected_to_photon():
@@ -185,14 +242,18 @@ func _connect_and_join_room():
 	user_id = nickname_input.text
 	Fusion.connect_to_photon(user_id)
 
+
 func _on_connected_to_server():
 	await get_tree().process_frame
 	Fusion.join_or_create_room(room_input.text, {"max_players": 6})
 
+
 func _on_room_joined():
 	BotData.bots.clear()
+	
 	create_player_panel.hide()
 	lobby_panel.show()
+	
 	my_avatar = player_avatar_spawner.spawn()
 
 	my_avatar.network_name = PlayerData.nickname
@@ -203,53 +264,172 @@ func _on_room_joined():
 	if Fusion.is_master_client():
 		var room = Fusion.get_room()
 
-		if room != null and not room.custom_properties.has("bot_count"):
-			room.set_properties({
-				"bot_count": 0
-			})
+		if room != null:
+			if not room.custom_properties.has("bot_count"):
+				room.set_properties({
+					"bot_count": 0
+				})
+
+			if not room.custom_properties.has("game_mode"):
+				room.set_properties({
+					"game_mode": 0
+				})
+
+			selected_game_mode = room.custom_properties.get("game_mode", 0)
+			game_mode_option_button.select(selected_game_mode)
 
 		host_buttons.show()
+		game_mode_option_button.disabled = false
 	else:
 		host_buttons.hide()
+		game_mode_option_button.disabled = true
+	
+	update_start_game_button()
+
 
 func _on_player_left(_peer_id: int, _is_inactive: bool = false) -> void:
 	if Fusion.is_master_client():
 		host_buttons.show()
+		game_mode_option_button.disabled = false
+	
+	update_start_game_button()
+
+
+func update_start_game_button() -> void:
+	if not Fusion.is_master_client():
+		start_game_button.disabled = true
+		return
+	
+	# Wait until the current frame finishes.
+	# This gives Fusion time to finish spawning/despawning avatars.
+	call_deferred("_update_start_game_button_deferred")
+
+
+func _update_start_game_button_deferred() -> void:
+	if not is_instance_valid(start_game_button):
+		return
+	
+	if not Fusion.is_master_client():
+		start_game_button.disabled = true
+		return
+	
+	# FFA can always start.
+	if selected_game_mode == 0:
+		start_game_button.disabled = false
+		return
+	
+	# TDM requires valid teams.
+	start_game_button.disabled = not are_teams_valid()
+	start_game_button.tooltip_text = "Players must pick the same color to form a team.\nTeam size must be at least 2v2."
+
+
+func are_teams_valid() -> bool:
+	var team_counts := {}
+	
+	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
+		if not is_instance_valid(avatar):
+			continue
+		
+		# Do not count the starter/template avatar.
+		if avatar == starter_player_avatar:
+			continue
+		
+		# Ignore avatars that are in the process of being removed.
+		if avatar.is_queued_for_deletion():
+			continue
+		
+		var team_id: int = avatar.network_icon
+		
+		if not team_counts.has(team_id):
+			team_counts[team_id] = 0
+		
+		team_counts[team_id] += 1
+	
+	var team_count := team_counts.size()
+	
+	print("================================")
+	print("TDM TEAM CHECK")
+	print("Number of Teams: ", team_count)
+	
+	for team_id in team_counts:
+		print(
+			"Team Color Index: ",
+			team_id,
+			" | Players: ",
+			team_counts[team_id]
+		)
+	
+	print("================================")
+	
+	# Need at least 2 teams.
+	if team_count < 2:
+		return false
+	
+	# Maximum of 3 teams.
+	if team_count > 3:
+		return false
+	
+	# Every team must have at least 2 players.
+	for team_id in team_counts:
+		if team_counts[team_id] < 2:
+			return false
+	
+	return true
+
 
 func _on_disconnect_from_server():
 	if is_instance_valid(starter_player_avatar) and is_instance_valid(my_avatar):
 		starter_player_avatar.network_icon = my_avatar.network_icon
+	
 	if is_instance_valid(my_avatar):
 		player_avatar_spawner.despawn(my_avatar)
+	
 	if is_instance_valid(create_player_panel):
 		create_player_panel.show()
+	
 	if is_instance_valid(lobby_panel):
 		lobby_panel.hide()
+	
 	await get_tree().create_timer(0.15).timeout
+	
 	Fusion.disconnect_from_photon()
+
 
 func _select_level(level: PackedScene):
 	level_to_load = level
 	print("Selected level:", level.resource_path)
 
+
 func _on_change_level():
 	lobby_panel.hide()
 	levels_panel.show()
 
+
 func _on_load_level():
-	if Fusion.is_master_client():
-		Fusion.load_scene(level_to_load)
-		Fusion.get_room().open = false
+	if not Fusion.is_master_client():
+		return
+	
+	if selected_game_mode == 1 and not are_teams_valid():
+		print("Cannot start Team Deathmatch. Teams are not valid.")
+		return
+	
+	print("Starting Game Mode: ", _get_game_mode_name())
+	
+	Fusion.load_scene(level_to_load)
+	Fusion.get_room().open = false
+
 
 func _on_back_to_lobby():
 	lobby_panel.show()
 	levels_panel.hide()
+
 
 func _on_connection_failed(error: String) -> void:
 	_error = error
 	_update_status()
 	_fit_error_text()
 	connect_button.text = "Disconnect"
+
 
 func _on_connection_status_changed(status: int) -> void:
 	if status == Fusion.STATUS_DISCONNECTED:
@@ -259,6 +439,7 @@ func _on_connection_status_changed(status: int) -> void:
 		_reset_status_font()
 
 	_update_status()
+
 
 func _update_status() -> void:
 	var status := Fusion.get_connection_status()
@@ -270,6 +451,7 @@ func _update_status() -> void:
 	else:
 		status_label.text = status_text
 		status_label.visible = status != Fusion.STATUS_IN_ROOM and status != Fusion.STATUS_DISCONNECTED
+
 
 func _get_connection_status_text(status: int) -> String:
 	match status:
@@ -288,8 +470,10 @@ func _get_connection_status_text(status: int) -> String:
 
 	return "Unknown"
 
+
 func _reset_status_font():
 	status_label.label_settings.font_size = default_status_font_size
+
 
 func _fit_error_text():
 	var settings := status_label.label_settings

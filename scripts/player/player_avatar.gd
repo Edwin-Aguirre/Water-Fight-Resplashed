@@ -87,26 +87,38 @@ func _on_player_left(_peer_id: int, _is_inactive: bool = false) -> void:
 
 func _on_left_button_pressed():
 	var new_icon = network_icon - 1
-
+	
 	if new_icon < 0:
 		new_icon = PlayerData.player_options.size() - 1
-
+	
 	network_icon = new_icon
-
+	
 	if is_bot:
 		BotData.bots[bot_data_index]["selected_index"] = new_icon
 	else:
 		PlayerData.selected_index = new_icon
+	
+	_update_lobby_start_button()
+
 
 func _on_right_button_pressed():
 	var new_icon = network_icon + 1
-
+	
 	if new_icon >= PlayerData.player_options.size():
 		new_icon = 0
-
+	
 	network_icon = new_icon
-
+	
 	if is_bot:
 		BotData.bots[bot_data_index]["selected_index"] = new_icon
 	else:
 		PlayerData.selected_index = new_icon
+	
+	_update_lobby_start_button()
+
+
+func _update_lobby_start_button():
+	var lobby = get_tree().get_first_node_in_group("Lobby")
+	
+	if lobby != null and lobby.has_method("update_start_game_button"):
+		lobby.update_start_game_button()
