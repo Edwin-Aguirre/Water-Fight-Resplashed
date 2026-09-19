@@ -12,10 +12,13 @@ bounce = 0.25
 radius = 0.45000002
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_aatwr"]
-property_count = 1
+property_count = 2
 properties/0/path = NodePath(".:splash_size")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
+properties/1/path = NodePath(".:thrower_team")
+properties/1/max_array_capacity = 0
+properties/1/interface_tag = ""
 
 [node name="Waterballoon" type="RigidBody3D" unique_id=456167818 groups=["Waterballoon"]]
 axis_lock_angular_x = true

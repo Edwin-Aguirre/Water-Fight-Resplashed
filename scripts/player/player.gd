@@ -587,9 +587,12 @@ func spawn_projectiles_burst():
 func spawn_single_projectile(angle_offset := 0.0):
 	if not fusion_replicator.has_authority():
 		return
-	
+
 	var projectile = waterballoon_spawner.spawn()
-	
+
+	projectile.thrower = self
+	projectile.thrower_team = network_icon
+
 	projectile.global_transform.origin = throw_point.global_transform.origin
 
 	var dir = player_character.basis.z
@@ -598,7 +601,6 @@ func spawn_single_projectile(angle_offset := 0.0):
 	projectile.throw_force += throw_force_bonus
 	projectile.arc_height += arc_height_bonus
 	projectile.splash_size += splash_size_bonus
-
 	projectile.launch(dir)
 
 # =========================
