@@ -11,7 +11,7 @@ func destroy_splash() -> void:
 		Vector3(0.01, 0.01, 0.01),
 		1
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	
+
 	await get_tree().create_timer(1.0).timeout
 	queue_free()
 
@@ -21,41 +21,41 @@ func _on_body_entered(body: Node3D) -> void:
 
 	var player_health = body.get_node("PlayerCharacter/Head/Health")
 
-	if body.fusion_replicator.has_authority():
+	var room = Fusion.get_room()
+	var game_mode: int = 0
 
-		var room = Fusion.get_room()
-		var game_mode: int = 0
+	if room != null:
+		game_mode = room.custom_properties.get("game_mode", 0)
 
-		if room != null:
-			game_mode = room.custom_properties.get("game_mode", 0)
+	# =========================
+	# Team Deathmatch
+	# =========================
+	if game_mode == 1:
 
-		# Team Deathmatch
-		if game_mode == 1:
+		# Block damage to teammates.
+		if thrower_team == body.network_icon:
+			print(
+				"Friendly fire blocked: Team ",
+				thrower_team,
+				" -> Team ",
+				body.network_icon
+			)
+			remove_mount(body)
+			return
 
-			# If we know the actual thrower, allow them
-			# to damage themselves.
-			if thrower != null and thrower == body:
-				pass
+	# =========================
+	# Damage
+	# =========================
+	if not body.is_on_mount:
+		player_health.take_damage()
 
-			# Otherwise, if the target is on the same team,
-			# block the damage.
-			elif thrower_team == body.network_icon:
-				print(
-					"Friendly fire blocked: Team ",
-					thrower_team,
-					" -> Team ",
-					body.network_icon
-				)
-				remove_mount(body)
-				return
-
-		if not body.is_on_mount:
-			player_health.take_damage()
-
-		if player_health.health == 0:
-			body.die()
+	if player_health.health == 0:
+		body.die()
+		print("Player Died")
 
 	remove_mount(body)
+
+	print("Take Damage")
 
 func remove_mount(player: Node3D) -> void:
 	if player.is_on_mount:
