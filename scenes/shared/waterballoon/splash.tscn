@@ -3,6 +3,7 @@
 [ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="1_80ptv"]
 [ext_resource type="Script" uid="uid://dhur8gpv58eq6" path="res://scripts/waterballoon/splash.gd" id="1_cegh7"]
 [ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="2_cegh7"]
+[ext_resource type="Material" uid="uid://d0kvx51q0jjmi" path="res://materials/water.tres" id="2_vbycp"]
 [ext_resource type="MeshLibrary" uid="uid://h65vvtwcv2cd" path="res://models/shared/environment/Splash.vox" id="3_qo5ig"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyqe3"]
@@ -132,6 +133,7 @@ size = Vector3(0.1, 0.1, 0.1)
 
 [node name="Splash" type="Area3D" unique_id=225223165 groups=["Splash"]]
 script = ExtResource("1_cegh7")
+tdm_water_material = ExtResource("2_vbycp")
 
 [node name="Splash" type="MeshInstance3D" parent="." unique_id=796835841]
 transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0, 0)

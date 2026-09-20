@@ -3,6 +3,89 @@ extends Area3D
 var thrower: Player = null
 var thrower_team: int = 0
 
+# =========================
+# Water Material
+# =========================
+@export var tdm_water_material: StandardMaterial3D
+
+@onready var water_mesh: MeshInstance3D = $Splash
+
+func _ready() -> void:
+	_set_water_color()
+	_pop_in()
+
+
+func _pop_in() -> void:
+	var final_scale := scale
+
+	scale = final_scale * 0.2
+
+	var tween := create_tween()
+
+	tween.tween_property(
+		self,
+		"scale",
+		final_scale * 1.15,
+		0.12
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(
+		self,
+		"scale",
+		final_scale,
+		0.08
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+# =========================
+# Set Water Color
+# =========================
+func _set_water_color() -> void:
+	var room = Fusion.get_room()
+	var game_mode: int = 0
+
+	if room != null:
+		game_mode = room.custom_properties.get("game_mode", 0)
+
+	# =========================
+	# FFA
+	# =========================
+	# Do nothing.
+	# The FramedMeshInstance keeps its
+	# default Main material.
+	if game_mode == 0:
+		return
+
+	# =========================
+	# Team Deathmatch
+	# =========================
+	if game_mode == 1:
+
+		if tdm_water_material == null:
+			print("Splash: TDM water material is not assigned.")
+			return
+
+		if thrower_team < 0 or thrower_team >= PlayerData.player_options.size():
+			print("Splash: Invalid thrower team: ", thrower_team)
+			return
+
+		# Make a unique copy of the material
+		# so each splash can have its own color.
+		var material := tdm_water_material.duplicate() as StandardMaterial3D
+
+		# Get the team's color from PlayerData.
+		var team_color: Color = PlayerData.player_options[thrower_team]["color"]
+
+		# Apply the team color.
+		material.albedo_color = team_color
+
+		# Apply the unique material to this splash.
+		water_mesh.material_override = material
+
+
+# =========================
+# Destroy Splash
+# =========================
 func destroy_splash() -> void:
 	var tween = create_tween()
 	tween.tween_property(
@@ -15,6 +98,10 @@ func destroy_splash() -> void:
 	await get_tree().create_timer(1.0).timeout
 	queue_free()
 
+
+# =========================
+# Body Entered
+# =========================
 func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group("Player"):
 		return
@@ -57,6 +144,10 @@ func _on_body_entered(body: Node3D) -> void:
 
 	print("Take Damage")
 
+
+# =========================
+# Remove Mount
+# =========================
 func remove_mount(player: Node3D) -> void:
 	if player.is_on_mount:
 		player.player_character.get_node("Mount").hide_mount()

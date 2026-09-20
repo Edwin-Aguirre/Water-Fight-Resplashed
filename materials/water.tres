@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d0kvx51q0jjmi"]
+
+[resource]
+diffuse_mode = 2
+stencil_flags = 2
