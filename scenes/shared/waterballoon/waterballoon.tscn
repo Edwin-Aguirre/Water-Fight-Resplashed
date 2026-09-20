@@ -6,7 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://oql8e6qevv6e" path="res://scenes/shared/waterballoon/splash.tscn" id="4_aatwr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_aatwr"]
-bounce = 0.25
+friction = 0.5
+bounce = 0.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_aatwr"]
 radius = 0.45000002
