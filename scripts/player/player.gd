@@ -60,7 +60,7 @@ var bot_target_update_timer := 0.0
 var bot_throw_cooldown := 0.0
 var bot_danger_radius: float = 2.0
 var bot_danger_detected := false
-var bot_detection_range: float = 3.0
+var bot_detection_range: float = 5.0
 var bot_stopping_to_throw := false
 var bot_powerup_target: Node3D = null
 var bot_powerup_detection_range: float = 3.0
@@ -351,9 +351,15 @@ func _handle_bot_movement() -> void:
 
 func _find_bot_target() -> void:
 	var players = get_tree().get_nodes_in_group("Player")
-
 	var closest_player: Player = null
 	var closest_distance := INF
+
+	# Check the current game mode.
+	var room = Fusion.get_room()
+	var game_mode: int = 0
+
+	if room != null:
+		game_mode = room.custom_properties.get("game_mode", 0)
 
 	for player in players:
 		if player == self:
@@ -362,9 +368,12 @@ func _find_bot_target() -> void:
 		if player.is_dead:
 			continue
 
+		# In Team Deathmatch, ignore teammates.
+		if game_mode == 1 and player.network_icon == network_icon:
+			continue
+
 		var distance = global_position.distance_to(player.global_position)
 
-		# Ignore players outside the bot's detection range.
 		if distance > bot_detection_range:
 			continue
 
