@@ -51,21 +51,57 @@ var is_on_mount := false
 var mount_started := false
 var mount_idle_ready := false
 
+# =========================
+# Bot AI
+# =========================
 var is_bot: bool = false
+
 var bot_direction := Vector2(0, 1)
 var bot_direction_timer := 0.0
 var bot_stuck_timer := 0.0
+
 var bot_target: Player = null
 var bot_target_update_timer := 0.0
 var bot_throw_cooldown := 0.0
+
 var bot_danger_radius: float = 2.0
 var bot_danger_detected := false
 var bot_detection_range: float = 5.0
+
 var bot_stopping_to_throw := false
+
 var bot_powerup_target: Node3D = null
 var bot_powerup_detection_range: float = 3.0
 
-@export var bot_attack_range: float = 3.0
+var bot_danger_reaction_timer := 0.0
+var bot_danger_reaction_delay: float = 0.25
+
+# =========================
+# Bot Repositioning
+# =========================
+var bot_repositioning := false
+var bot_reposition_timer := 0.0
+var bot_reposition_direction := Vector3.ZERO
+
+var bot_progress_timer := 0.0
+var bot_last_position := Vector3.ZERO
+
+var bot_attack_throw_count := 0
+var bot_attack_reposition_after := 3
+
+# =========================
+# Bot Object Throwing
+# =========================
+var bot_object_throw_timer := 0.0
+var bot_object_throw_interval: float = 2.5
+var bot_powerup_throw_timer := 0.0
+var bot_powerup_throw_interval: float = 2.0
+
+@export var bot_reposition_duration: float = 0.8
+@export var bot_reposition_distance: float = 1.5
+@export var bot_stuck_time: float = 1.5
+@export var bot_min_attack_distance: float = 3.0
+@export var bot_attack_range: float = 4.0
 
 # =========================
 # Networked Animation
@@ -125,10 +161,10 @@ var network_icon: int:
 func _ready():
 	# Give this Player their own copy of the animation library.
 	var animation_library = animation_player.get_animation_library("")
-	
+
 	if animation_library:
 		var unique_library = animation_library.duplicate(true)
-		
+
 		animation_player.remove_animation_library("")
 		animation_player.add_animation_library("", unique_library)
 
@@ -136,6 +172,9 @@ func _ready():
 		SignalHub.emit_get_player(self)
 		network_name = PlayerData.nickname
 		network_icon = PlayerData.selected_index
+
+	if is_bot:
+		bot_last_position = global_position
 
 	move_speed = base_move_speed
 	acceleration = base_acceleration
@@ -188,63 +227,115 @@ func _physics_process(delta: float) -> void:
 	_handle_lean(delta)
 	_handle_animations()
 
+# =========================
+# Bot Movement
+# =========================
 func _handle_bot_movement() -> void:
+	var delta := get_physics_process_delta_time()
+
+	# =========================
+	# Repositioning
+	# =========================
+	if _handle_bot_reposition(delta):
+		return
+
+	# =========================
+	# Danger Detection
+	# =========================
 	_check_bot_danger()
 
 	if bot_danger_detected:
-		if _avoid_bot_danger():
-			return
+		bot_danger_reaction_timer += delta
 
+		if bot_danger_reaction_timer >= bot_danger_reaction_delay:
+			if _avoid_bot_danger():
+				return
+	else:
+		bot_danger_reaction_timer = 0.0
+
+	# =========================
 	# Stay completely stopped while throwing.
+	# =========================
 	if is_throwing:
 		move_direction = Vector3.ZERO
 		move_input = Vector2.ZERO
 		return
 
-	bot_target_update_timer -= get_physics_process_delta_time()
+	# =========================
+	# Update Targets
+	# =========================
+	bot_target_update_timer -= delta
 
 	if bot_target_update_timer <= 0.0:
 		_find_bot_target()
 		_find_bot_powerup()
-
 		bot_target_update_timer = 1.0
+
+	# =========================
+	# Check Movement Progress
+	# =========================
+	var movement_distance := global_position.distance_to(bot_last_position)
+
+	if movement_distance < 0.1:
+		bot_progress_timer += delta
+	else:
+		bot_progress_timer = 0.0
+		bot_last_position = global_position
+
+	# If the bot has barely moved for too long,
+	# reposition instead of continuing toward the same goal.
+	if bot_progress_timer >= bot_stuck_time:
+		_start_bot_reposition()
+		return
 
 	# =========================
 	# Powerup Target
 	# =========================
 	if bot_powerup_target and is_instance_valid(bot_powerup_target):
-		var direction_to_powerup := global_position.direction_to(
+		var powerup_distance := global_position.distance_to(
 			bot_powerup_target.global_position
 		)
 
-		direction_to_powerup.y = 0.0
-
-		if direction_to_powerup.length() > 0.0:
-			move_direction = direction_to_powerup.normalized()
-			last_movement_direction = move_direction
-
-			var forward = global_basis.z
-			var right = global_basis.x
-
-			move_input = Vector2(
-				move_direction.dot(right),
-				move_direction.dot(forward)
-			).normalized()
-
-		# Check if the bot is stuck while trying to reach a powerup.
-		if velocity.length() < 0.1:
-			bot_stuck_timer += get_physics_process_delta_time()
+		if powerup_distance <= 1.0:
+			bot_powerup_target = null
+			bot_powerup_throw_timer = 0.0
+			bot_progress_timer = 0.0
+			bot_last_position = global_position
 		else:
-			bot_stuck_timer = 0.0
+			var powerup_direction := global_position.direction_to(
+				bot_powerup_target.global_position
+			)
 
-		# Throw a balloon if stuck for half a second.
-		if bot_stuck_timer > 0.5:
-			if not is_throwing:
-				throw()
+			powerup_direction.y = 0.0
 
-			bot_stuck_timer = 0.0
+			if powerup_direction.length() > 0.1:
+				powerup_direction = powerup_direction.normalized()
 
-		return
+				move_direction = powerup_direction
+				last_movement_direction = powerup_direction
+
+				var powerup_forward := global_basis.z
+				var powerup_right := global_basis.x
+
+				move_input = Vector2(
+					powerup_direction.dot(powerup_right),
+					powerup_direction.dot(powerup_forward)
+				).normalized()
+
+				# =========================
+				# Throw Toward Powerup
+				# =========================
+				bot_powerup_throw_timer -= delta
+
+				if bot_powerup_throw_timer <= 0.0 and not is_throwing:
+					bot_powerup_throw_timer = bot_powerup_throw_interval
+
+					# Face the direction of the powerup.
+					last_movement_direction = powerup_direction
+
+					throw()
+
+			return
 
 	# =========================
 	# Player Target
@@ -260,26 +351,72 @@ func _handle_bot_movement() -> void:
 			bot_target.global_position
 		)
 
+		# =========================
+		# Enemy is too close
+		# =========================
+		if distance_to_target < bot_min_attack_distance:
+			var away_from_target := bot_target.global_position.direction_to(
+				global_position
+			)
+
+			away_from_target.y = 0.0
+
+			if away_from_target.length() > 0.1:
+				away_from_target = away_from_target.normalized()
+
+				move_direction = away_from_target
+				last_movement_direction = away_from_target
+
+				var retreat_forward := global_basis.z
+				var retreat_right := global_basis.x
+
+				move_input = Vector2(
+					move_direction.dot(retreat_right),
+					move_direction.dot(retreat_forward)
+				).normalized()
+
+			return
+
+		# =========================
+		# Enemy is within attack range
+		# =========================
 		if distance_to_target <= bot_attack_range:
 			move_input = Vector2.ZERO
 			move_direction = Vector3.ZERO
 
-			bot_throw_cooldown -= get_physics_process_delta_time()
+			# Immediately stop existing movement.
+			velocity = Vector3.ZERO
+
+			# Face the enemy.
+			if direction_to_target.length() > 0.1:
+				last_movement_direction = direction_to_target.normalized()
+
+			bot_throw_cooldown -= delta
 
 			if bot_throw_cooldown <= 0.0 and not is_throwing:
-				if velocity.length() < 0.1:
-					bot_throw_cooldown = 2.0
-					throw()
+				bot_throw_cooldown = 2.0
+
+				bot_attack_throw_count += 1
+
+				throw()
+
+				# After several attacks from the same position,
+				# move to a new angle instead of repeatedly throwing.
+				if bot_attack_throw_count >= bot_attack_reposition_after:
+					_start_bot_reposition()
 
 			return
 
+		# =========================
+		# Enemy is too far away
+		# =========================
 		direction_to_target = direction_to_target.normalized()
 
-		var forward = global_basis.z
-		var right = global_basis.x
+		var chase_forward := global_basis.z
+		var chase_right := global_basis.x
 
-		var forward_amount = direction_to_target.dot(forward)
-		var right_amount = direction_to_target.dot(right)
+		var forward_amount := direction_to_target.dot(chase_forward)
+		var right_amount := direction_to_target.dot(chase_right)
 
 		move_input = Vector2(
 			right_amount,
@@ -291,64 +428,47 @@ func _handle_bot_movement() -> void:
 		if move_direction.length() > 0.2:
 			last_movement_direction = move_direction
 
-	else:
-		# No target found, so continue wandering.
-		if bot_stopping_to_throw:
-			move_direction = Vector3.ZERO
-			move_input = Vector2.ZERO
-
-			# Wait until the bot has actually stopped.
-			if velocity.length() < 0.1:
-				bot_stopping_to_throw = false
-				bot_throw_cooldown = 2.5
-				throw()
-
-		else:
-			bot_direction_timer -= get_physics_process_delta_time()
-
-			if bot_direction_timer <= 0.0:
-				bot_direction = Vector2(
-					randf_range(-1.0, 1.0),
-					randf_range(-1.0, 1.0)
-				).normalized()
-
-				bot_direction_timer = 2.0
-
-			move_input = bot_direction
-
-			var forward = global_basis.z
-			var right = global_basis.x
-
-			move_direction = (
-				forward * move_input.y
-				+ right * move_input.x
-			)
-
-			move_direction.y = 0
-			move_direction = move_direction.normalized()
-
-			if move_direction.length() > 0.2:
-				last_movement_direction = move_direction
-
-			bot_throw_cooldown -= get_physics_process_delta_time()
-
-			if bot_throw_cooldown <= 0.0:
-				bot_stopping_to_throw = true
-				move_direction = Vector3.ZERO
-				move_input = Vector2.ZERO
+		return
 
 	# =========================
-	# Normal Stuck Detection
+	# No Target - Wander
 	# =========================
-	if velocity.length() < 0.1:
-		bot_stuck_timer += get_physics_process_delta_time()
-	else:
-		bot_stuck_timer = 0.0
+	bot_direction_timer -= delta
 
-	if bot_stuck_timer > 0.5:
-		bot_direction_timer = 0.0
-		bot_stuck_timer = 0.0
+	if bot_direction_timer <= 0.0:
+		bot_direction = Vector2(
+			randf_range(-1.0, 1.0),
+			randf_range(-1.0, 1.0)
+		).normalized()
 
+		bot_direction_timer = randf_range(1.0, 3.0)
+
+	move_input = bot_direction
+
+	var wander_forward := global_basis.z
+	var wander_right := global_basis.x
+
+	move_direction = (
+		wander_right * move_input.x +
+		wander_forward * move_input.y
+	).normalized()
+
+	if move_direction.length() > 0.2:
+		last_movement_direction = move_direction
+
+	# =========================
+	# Throw At Objects While Wandering
+	# =========================
+	bot_object_throw_timer -= delta
+
+	if bot_object_throw_timer <= 0.0 and not is_throwing:
+		bot_object_throw_timer = bot_object_throw_interval
+
+		throw()
+
+# =========================
+# Find Bot Target
+# =========================
 func _find_bot_target() -> void:
 	var players = get_tree().get_nodes_in_group("Player")
 	var closest_player: Player = null
@@ -383,6 +503,9 @@ func _find_bot_target() -> void:
 
 	bot_target = closest_player
 
+# =========================
+# Find Bot Powerup
+# =========================
 func _find_bot_powerup() -> void:
 	var powerups = get_tree().get_nodes_in_group("Powerup")
 
@@ -406,6 +529,9 @@ func _find_bot_powerup() -> void:
 
 	bot_powerup_target = closest_powerup
 
+# =========================
+# Bot Danger Detection
+# =========================
 func _check_bot_danger() -> void:
 	bot_danger_detected = false
 
@@ -431,6 +557,9 @@ func _check_bot_danger() -> void:
 			bot_danger_detected = true
 			break
 
+# =========================
+# Avoid Bot Danger
+# =========================
 func _avoid_bot_danger() -> bool:
 	var dangers = []
 
@@ -473,17 +602,78 @@ func _avoid_bot_danger() -> bool:
 	return true
 
 # =========================
+# Bot Repositioning
+# =========================
+func _start_bot_reposition() -> void:
+	if bot_repositioning:
+		return
+
+	bot_repositioning = true
+	bot_reposition_timer = bot_reposition_duration
+
+	# Pick a sideways direction relative to the current movement.
+	var forward := last_movement_direction
+
+	if forward.length() < 0.1:
+		forward = Vector3.FORWARD
+
+	forward.y = 0.0
+	forward = forward.normalized()
+
+	# Pick either left or right.
+	var side_direction := Vector3(-forward.z, 0.0, forward.x)
+
+	if randf() < 0.5:
+		side_direction *= -1.0
+
+	bot_reposition_direction = side_direction.normalized()
+
+	move_direction = bot_reposition_direction
+	last_movement_direction = bot_reposition_direction
+	move_input = Vector2.ZERO
+
+	# Clear old attack attempts.
+	bot_attack_throw_count = 0
+
+func _handle_bot_reposition(delta: float) -> bool:
+	if not bot_repositioning:
+		return false
+
+	bot_reposition_timer -= delta
+
+	move_direction = bot_reposition_direction
+	last_movement_direction = bot_reposition_direction
+	move_input = Vector2.ZERO
+
+	if bot_reposition_timer <= 0.0:
+		bot_repositioning = false
+		bot_progress_timer = 0.0
+		bot_last_position = global_position
+
+	return true
+
+# =========================
 # Input
 # =========================
 func _handle_input() -> void:
 	if not get_window().has_focus(): #Stops from moving both players for controllers
 		return
-	move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+
+	move_input = Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_up",
+		"move_down"
+	)
 
 	var forward = global_basis.z
 	var right = global_basis.x
 
-	move_direction = (forward * move_input.y + right * move_input.x)
+	move_direction = (
+		forward * move_input.y +
+		right * move_input.x
+	)
+
 	move_direction.y = 0
 	move_direction = move_direction.normalized()
 
@@ -497,13 +687,19 @@ func _handle_input() -> void:
 # Movement
 # =========================
 func _handle_movement(delta: float) -> void:
-	velocity = velocity.move_toward(move_direction * move_speed, acceleration * delta)
+	velocity = velocity.move_toward(
+		move_direction * move_speed,
+		acceleration * delta
+	)
 
 # =========================
 # Rotation
 # =========================
 func _handle_rotation(delta: float) -> void:
-	var target_angle = Vector3.BACK.signed_angle_to(last_movement_direction, Vector3.UP)
+	var target_angle = Vector3.BACK.signed_angle_to(
+		last_movement_direction,
+		Vector3.UP
+	)
 
 	var new_rot = lerp_angle(
 		player_character.rotation.y,
@@ -522,8 +718,17 @@ func _handle_lean(delta: float) -> void:
 	var speed_ratio = velocity.length() / move_speed
 	var target_forward = speed_ratio * deg_to_rad(forward_lean_angle)
 
-	var new_z = lerp(player_character.rotation.z, target_side, lean_speed * delta)
-	var new_x = lerp(player_character.rotation.x, target_forward, lean_speed * delta)
+	var new_z = lerp(
+		player_character.rotation.z,
+		target_side,
+		lean_speed * delta
+	)
+
+	var new_x = lerp(
+		player_character.rotation.x,
+		target_forward,
+		lean_speed * delta
+	)
 
 	player_character.rotation.z = new_z
 	player_character.rotation.x = new_x
@@ -561,6 +766,7 @@ func throw():
 	is_throwing = true
 
 	var anim_name := "throw"
+
 	if is_on_mount:
 		anim_name = "mount_throw"
 
@@ -571,6 +777,7 @@ func throw():
 
 	var anim_length = animation_player.get_animation(anim_name).length
 	var remaining_time = anim_length - 0.2
+
 	if remaining_time > 0.0:
 		await get_tree().create_timer(remaining_time).timeout
 
@@ -579,6 +786,9 @@ func throw():
 	if is_on_mount:
 		mount_idle_ready = true
 
+# =========================
+# Spawn Projectiles
+# =========================
 func spawn_projectiles_burst():
 	var total = 1 + extra_projectiles
 	var delay = 0.1
@@ -605,7 +815,10 @@ func spawn_single_projectile(angle_offset := 0.0):
 	projectile.global_transform.origin = throw_point.global_transform.origin
 
 	var dir = player_character.basis.z
-	dir = dir.rotated(Vector3.UP, deg_to_rad(angle_offset))
+	dir = dir.rotated(
+		Vector3.UP,
+		deg_to_rad(angle_offset)
+	)
 
 	projectile.throw_force += throw_force_bonus
 	projectile.arc_height += arc_height_bonus
@@ -646,12 +859,17 @@ func die():
 	var particles = player_character.get_node("ParticleExplosion")
 
 	await get_tree().create_timer(1.5).timeout
+
 	particles.emitting = true
 	particles.one_shot = true
 
 	await get_tree().create_timer(0.5).timeout
+
 	Fusion.rpc(hide_after_death_rpc)
 
+# =========================
+# Death RPC
+# =========================
 @rpc("any_peer", "call_local", "reliable")
 func death_rpc() -> void:
 	is_dead = true
@@ -662,26 +880,43 @@ func death_rpc() -> void:
 		if game_manager != null and game_manager.match_started and not game_manager.match_over:
 			game_manager.check_for_winner()
 
+# =========================
+# Hide After Death
+# =========================
 @rpc("any_peer", "call_local", "reliable")
 func hide_after_death_rpc() -> void:
 	visible = false
 	set_collision_layer_value(1, false)
 
+# =========================
+# Health UI RPC
+# =========================
 @rpc("any_peer", "call_local")
-func receive_health_ui_rpc(current_health: int, maximum_health: int) -> void:
+func receive_health_ui_rpc(
+	current_health: int,
+	maximum_health: int
+) -> void:
 	var temp_health = PlayerHealth.new()
+
 	temp_health.health = current_health
 	temp_health.max_health = maximum_health
-	
+
 	SignalHub.emit_get_health(temp_health)
 
+# =========================
+# Powerup UI RPC
+# =========================
 @rpc("any_peer", "call_local")
-func receive_powerup_ui_rpc(powerup_name: String, duration: float) -> void:
+func receive_powerup_ui_rpc(
+	powerup_name: String,
+	duration: float
+) -> void:
 	if is_bot:
 		return
 
 	var temp_powerup = PowerUp.new()
+
 	temp_powerup.name = powerup_name
 	temp_powerup.duration = duration
-	
+
 	SignalHub.emit_get_powerup(temp_powerup)
