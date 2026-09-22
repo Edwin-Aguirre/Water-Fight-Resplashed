@@ -351,6 +351,14 @@ PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxLine_foggg")
 PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_foggg")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_t6u66")
 PopupMenu/styles/separator = SubResource("StyleBoxLine_foggg")
+TooltipLabel/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+TooltipLabel/colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+TooltipLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
+TooltipLabel/constants/outline_size = 13
+TooltipLabel/constants/shadow_offset_x = 1
+TooltipLabel/constants/shadow_offset_y = 1
+TooltipLabel/font_sizes/font_size = 25
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_by8lx")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hg73"]
 content_margin_left = 4.0
@@ -867,11 +875,13 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_bl2oa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
 alignment = 1
 selected = 0
-item_count = 2
+item_count = 3
 popup/item_0/text = "Gamemode: FFA"
-popup/item_0/id = 1
+popup/item_0/id = 0
 popup/item_1/text = "Gamemode: TDM"
-popup/item_1/id = 2
+popup/item_1/id = 1
+popup/item_2/text = "Gamemode: CTF"
+popup/item_2/id = 2
 script = ExtResource("5_by8lx")
 
 [node name="BackButton" type="HBoxContainer" parent="Background/LobbyPanel" unique_id=1106237244]

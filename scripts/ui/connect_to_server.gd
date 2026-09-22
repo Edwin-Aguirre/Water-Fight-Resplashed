@@ -75,6 +75,13 @@ func _setup_game_mode_option_button() -> void:
 	
 	game_mode_option_button.add_item("Gamemode: FFA", 0)
 	game_mode_option_button.add_item("Gamemode: TDM", 1)
+	game_mode_option_button.add_item("Gamemode: CTF", 2)
+	
+	var popup: PopupMenu = game_mode_option_button.get_popup()
+
+	popup.set_item_tooltip(0, "Free For All\nEvery player fights for themselves.")
+	popup.set_item_tooltip(1, "Team Death Match\nTwo teams fight against each other.")
+	popup.set_item_tooltip(2, "Capture The Flag\nCapture the enemy team's flag and return it to your base.")
 	
 	game_mode_option_button.select(0)
 	selected_game_mode = 0
@@ -108,6 +115,8 @@ func _get_game_mode_name() -> String:
 			return "FFA"
 		1:
 			return "Team Deathmatch"
+		2:
+			return "Capture the Flag"
 	
 	return "Unknown"
 
@@ -316,11 +325,14 @@ func _update_start_game_button_deferred() -> void:
 	# FFA can always start.
 	if selected_game_mode == 0:
 		start_game_button.disabled = false
+		start_game_button.tooltip_text = ""
 		return
-	
-	# TDM requires valid teams.
-	start_game_button.disabled = not are_teams_valid()
-	start_game_button.tooltip_text = "Players must pick the same color to form a team.\nTeam size must be at least 2v2."
+
+	# TDM and CTF require valid teams.
+	if selected_game_mode == 1 or selected_game_mode == 2:
+		start_game_button.disabled = not are_teams_valid()
+		start_game_button.tooltip_text = "Players must pick the same color to form a team.\nTeam size must be at least 2v2."
+		return
 
 
 func are_teams_valid() -> bool:
@@ -348,7 +360,7 @@ func are_teams_valid() -> bool:
 	var team_count := team_counts.size()
 	
 	print("================================")
-	print("TDM TEAM CHECK")
+	print("TEAM CHECK")
 	print("Number of Teams: ", team_count)
 	
 	for team_id in team_counts:
@@ -409,8 +421,8 @@ func _on_load_level():
 	if not Fusion.is_master_client():
 		return
 	
-	if selected_game_mode == 1 and not are_teams_valid():
-		print("Cannot start Team Deathmatch. Teams are not valid.")
+	if (selected_game_mode == 1 or selected_game_mode == 2) and not are_teams_valid():
+		print("Cannot start this team-based game mode. Teams are not valid.")
 		return
 	
 	print("Starting Game Mode: ", _get_game_mode_name())

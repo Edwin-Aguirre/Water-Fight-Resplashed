@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://dnmr3lmr50evf"
+path="res://.godot/imported/Flag.vox-700fd8c16ae8c70fa406c7a5439dfe48.meshlib"
+
+[deps]
+
+source_file="res://models/shared/player/Flag.vox"
+dest_files=["res://.godot/imported/Flag.vox-700fd8c16ae8c70fa406c7a5439dfe48.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

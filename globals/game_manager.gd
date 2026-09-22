@@ -36,8 +36,12 @@ func _ready() -> void:
 	
 	if game_mode == 0:
 		print("FFA Match Started!")
-	else:
+	elif game_mode == 1:
 		print("Team Deathmatch Match Started!")
+	elif game_mode == 2:
+		print("Capture the Flag Match Started!")
+	else:
+		print("Unknown Game Mode: ", game_mode)
 	
 	match_started = true
 	
@@ -150,8 +154,10 @@ func check_for_winner() -> void:
 	
 	if game_mode == 0:
 		check_ffa_winner()
-	else:
+	elif game_mode == 1:
 		check_team_deathmatch_winner()
+	elif game_mode == 2:
+		check_capture_the_flag_winner()
 
 
 func check_ffa_winner() -> void:
@@ -245,6 +251,67 @@ func declare_team_winner(winner: Player, winning_team: int) -> void:
 	)
 
 
+# ============================================================
+# CAPTURE THE FLAG
+# ============================================================
+
+func check_capture_the_flag_winner() -> void:
+	# CTF does not use player elimination to determine the winner.
+	#
+	# The flag system will eventually call:
+	#
+	# declare_ctf_score(team_id)
+	#
+	# when a team successfully captures the enemy flag.
+	#
+	# For now, there is nothing to check here.
+	pass
+
+
+func declare_ctf_score(scoring_team: int, scoring_player_name: String) -> void:
+	if match_over:
+		return
+	
+	print("================================")
+	print("CTF SCORE!")
+	print("SCORING TEAM: ", scoring_team)
+	print("SCORING PLAYER: ", scoring_player_name)
+	print("================================")
+	
+	# We are NOT ending the match yet.
+	#
+	# Later this will increase the team's score.
+	#
+	# Example:
+	# Red: 1
+	# Blue: 0
+	#
+	# When the required score is reached,
+	# we will call declare_ctf_winner().
+	
+	# Nothing else happens yet.
+
+
+func declare_ctf_winner(winning_team: int, winning_player_name: String) -> void:
+	if match_over:
+		return
+	
+	match_over = true
+	
+	print("================================")
+	print("CTF WINNER!")
+	print("WINNING TEAM: ", winning_team)
+	print("SCORING PLAYER: ", winning_player_name)
+	print("================================")
+	
+	Fusion.rpc(
+		show_match_result_rpc,
+		winning_player_name,
+		winning_team,
+		true
+	)
+
+
 @rpc("authority", "call_local", "reliable")
 func show_match_result_rpc(
 	winner_name: String,
@@ -269,8 +336,9 @@ func show_match_result_rpc(
 	var did_win := false
 	
 	if is_team_match:
-		# In Team Deathmatch, everyone with the same
-		# network_icon is on the same team.
+		# In Team Deathmatch and Capture the Flag,
+		# everyone with the same network_icon is
+		# on the same team.
 		did_win = local_player.network_icon == winner_icon_index
 	else:
 		# In FFA, only the actual winning player wins.
