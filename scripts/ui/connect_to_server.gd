@@ -80,7 +80,7 @@ func _setup_game_mode_option_button() -> void:
 	var popup: PopupMenu = game_mode_option_button.get_popup()
 
 	popup.set_item_tooltip(0, "Free For All\nEvery player fights for themselves.")
-	popup.set_item_tooltip(1, "Team Death Match\nTwo teams fight against each other.")
+	popup.set_item_tooltip(1, "Team Death Match\nTeams fight against each other.")
 	popup.set_item_tooltip(2, "Capture The Flag\nCapture the enemy team's flag and return it to your base.")
 	
 	game_mode_option_button.select(0)
@@ -331,7 +331,10 @@ func _update_start_game_button_deferred() -> void:
 	# TDM and CTF require valid teams.
 	if selected_game_mode == 1 or selected_game_mode == 2:
 		start_game_button.disabled = not are_teams_valid()
-		start_game_button.tooltip_text = "Players must pick the same color to form a team.\nTeam size must be at least 2v2."
+		if selected_game_mode == 1:
+			start_game_button.tooltip_text = "Players must pick the same color to form a team.\nTeam size must be at least 2v2."
+		if selected_game_mode == 2:
+			start_game_button.tooltip_text = "Players must pick the same color to form a team.\nCTF team size must be 2v2 or 3v3."
 		return
 
 
@@ -346,7 +349,7 @@ func are_teams_valid() -> bool:
 		if avatar == starter_player_avatar:
 			continue
 		
-		# Ignore avatars that are in the process of being removed.
+		# Ignore avatars that are being removed.
 		if avatar.is_queued_for_deletion():
 			continue
 		
@@ -361,6 +364,7 @@ func are_teams_valid() -> bool:
 	
 	print("================================")
 	print("TEAM CHECK")
+	print("Game Mode: ", _get_game_mode_name())
 	print("Number of Teams: ", team_count)
 	
 	for team_id in team_counts:
@@ -373,20 +377,322 @@ func are_teams_valid() -> bool:
 	
 	print("================================")
 	
-	# Need at least 2 teams.
-	if team_count < 2:
-		return false
+	# ========================================================
+	# CTF
+	# ========================================================
 	
-	# Maximum of 3 teams.
-	if team_count > 3:
-		return false
+	if selected_game_mode == 2:
+		# CTF requires exactly TWO teams.
+		if team_count != 2:
+			return false
+		
+		# CTF only allows 2v2 or 3v3.
+		var team_sizes: Array[int] = []
+		
+		for team_id in team_counts:
+			team_sizes.append(team_counts[team_id])
+		
+		team_sizes.sort()
+		
+		if team_sizes != [2, 2] and team_sizes != [3, 3]:
+			return false
 	
-	# Every team must have at least 2 players.
+	# ========================================================
+	# TDM
+	# ========================================================
+	
+	elif selected_game_mode == 1:
+		# TDM allows either 2 or 3 teams.
+		if team_count < 2:
+			return false
+		
+		if team_count > 3:
+			return false
+	
+	# ========================================================
+	# CHECK TEAM SIZES
+	# ========================================================
+	
 	for team_id in team_counts:
 		if team_counts[team_id] < 2:
 			return false
 	
 	return true
+
+
+func create_team_spawn_assignments() -> void:
+	var room = Fusion.get_room()
+
+	if room == null:
+		return
+
+	var team_ids: Array[int] = []
+
+	# ========================================================
+	# FIND ALL TEAMS
+	# ========================================================
+
+	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
+		if not is_instance_valid(avatar):
+			continue
+
+		if avatar == starter_player_avatar:
+			continue
+
+		if avatar.is_queued_for_deletion():
+			continue
+
+		var team_id: int = avatar.network_icon
+
+		if not team_ids.has(team_id):
+			team_ids.append(team_id)
+
+	team_ids.sort()
+
+	print("================================")
+	print("CREATING TEAM SPAWN ASSIGNMENTS")
+	print("Teams: ", team_ids)
+
+	# ========================================================
+	# HUMAN SPAWN ASSIGNMENTS
+	#
+	# Dictionary:
+	# Fusion Player ID -> Spawn Index
+	# ========================================================
+
+	var human_spawn_assignments: Dictionary = {}
+
+	# ========================================================
+	# BOT SPAWN ASSIGNMENTS
+	#
+	# Bot index -> Spawn Index
+	# ========================================================
+
+	var bot_spawn_assignments: Dictionary = {}
+
+	# ========================================================
+	# FIND EACH TEAM
+	# ========================================================
+
+	for team_index in range(team_ids.size()):
+
+		var team_id: int = team_ids[team_index]
+
+		var team_humans: Array = []
+		var team_bots: Array = []
+
+		# ----------------------------------------------------
+		# Find avatars belonging to this team
+		# ----------------------------------------------------
+
+		for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
+			if not is_instance_valid(avatar):
+				continue
+
+			if avatar == starter_player_avatar:
+				continue
+
+			if avatar.is_queued_for_deletion():
+				continue
+
+			if avatar.network_icon != team_id:
+				continue
+
+			if avatar.is_bot:
+				team_bots.append(avatar)
+			else:
+				team_humans.append(avatar)
+
+		# ----------------------------------------------------
+		# Sort humans by their Fusion player ID.
+		#
+		# The room player order is deterministic.
+		# ----------------------------------------------------
+
+		team_humans.sort_custom(
+			func(a, b):
+				var a_id := get_avatar_player_id(a)
+				var b_id := get_avatar_player_id(b)
+
+				return a_id < b_id
+		)
+
+		# ----------------------------------------------------
+		# Sort bots by their bot_data_index.
+		# ----------------------------------------------------
+
+		team_bots.sort_custom(
+			func(a, b):
+				return a.bot_data_index < b.bot_data_index
+		)
+
+		# ----------------------------------------------------
+		# Get spawn order for this team.
+		# ----------------------------------------------------
+
+		var team_spawn_order: Array[int] = []
+
+		var total_team_players := (
+			team_humans.size()
+			+ team_bots.size()
+		)
+
+		if team_ids.size() == 2:
+
+			if total_team_players == 2:
+
+				if team_index == 0:
+					team_spawn_order = [0, 2]
+				else:
+					team_spawn_order = [3, 5]
+
+			elif total_team_players == 3:
+
+				if team_index == 0:
+					team_spawn_order = [0, 1, 2]
+				else:
+					team_spawn_order = [3, 4, 5]
+
+		elif team_ids.size() == 3:
+
+			if total_team_players == 2:
+
+				if team_index == 0:
+					team_spawn_order = [0, 3]
+				elif team_index == 1:
+					team_spawn_order = [1, 4]
+				elif team_index == 2:
+					team_spawn_order = [2, 5]
+
+		if team_spawn_order.is_empty():
+			push_error(
+				"Could not create team spawn order! ",
+				"Team: ",
+				team_index,
+				" | Players: ",
+				total_team_players
+			)
+			continue
+
+		# ====================================================
+		# ASSIGN HUMAN PLAYERS
+		# ====================================================
+
+		for i in range(team_humans.size()):
+
+			if i >= team_spawn_order.size():
+				break
+
+			var avatar = team_humans[i]
+			var player_id := get_avatar_player_id(avatar)
+			var spawn_index := team_spawn_order[i]
+
+			if player_id == -1:
+				continue
+
+			human_spawn_assignments[str(player_id)] = spawn_index
+
+			print(
+				"Human Player ID: ",
+				player_id,
+				" | Team: ",
+				team_id,
+				" | Spawn: ",
+				spawn_index
+			)
+
+		# ====================================================
+		# ASSIGN BOTS
+		# ====================================================
+
+		for i in range(team_bots.size()):
+
+			var spawn_position := team_humans.size() + i
+
+			if spawn_position >= team_spawn_order.size():
+				break
+
+			var avatar = team_bots[i]
+			var bot_index: int = avatar.bot_data_index
+			var spawn_index := team_spawn_order[spawn_position]
+
+			bot_spawn_assignments[str(bot_index)] = spawn_index
+
+			print(
+				"Bot Index: ",
+				bot_index,
+				" | Team: ",
+				team_id,
+				" | Spawn: ",
+				spawn_index
+			)
+
+	# ========================================================
+	# SAVE TO ROOM
+	# ========================================================
+
+	room.set_properties({
+		"human_spawn_assignments": JSON.stringify(
+			human_spawn_assignments
+		),
+		"bot_spawn_assignments": JSON.stringify(
+			bot_spawn_assignments
+		)
+	})
+
+	print("================================")
+	print("HUMAN SPAWN ASSIGNMENTS:")
+	print(human_spawn_assignments)
+
+	print("BOT SPAWN ASSIGNMENTS:")
+	print(bot_spawn_assignments)
+
+	print("================================")
+
+
+func get_avatar_player_id(avatar) -> int:
+	var room = Fusion.get_room()
+
+	if room == null:
+		return -1
+
+	for player in room.players:
+
+		var player_number: int = player.get("number", -1)
+
+		if player_number == -1:
+			continue
+
+		# The lobby avatars are created in the same order as
+		# the room players, so use the avatar's position.
+		var avatars := []
+
+		for other_avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
+			if not is_instance_valid(other_avatar):
+				continue
+
+			if other_avatar == starter_player_avatar:
+				continue
+
+			if other_avatar.is_queued_for_deletion():
+				continue
+
+			if other_avatar.is_bot:
+				continue
+
+			avatars.append(other_avatar)
+
+		var avatar_index := avatars.find(avatar)
+
+		if avatar_index == -1:
+			return -1
+
+		if avatar_index < room.players.size():
+			return room.players[avatar_index].get("number", -1)
+
+		return -1
+
+	return -1
 
 
 func _on_disconnect_from_server():
@@ -426,6 +732,10 @@ func _on_load_level():
 		return
 	
 	print("Starting Game Mode: ", _get_game_mode_name())
+	
+	# Create the team spawn assignments before leaving the lobby.
+	if selected_game_mode == 1 or selected_game_mode == 2:
+		create_team_spawn_assignments()
 	
 	Fusion.load_scene(level_to_load)
 	Fusion.get_room().open = false
