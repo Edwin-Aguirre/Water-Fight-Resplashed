@@ -57,6 +57,7 @@ script = ExtResource("1_px8ms")
 
 [node name="Flag" type="MeshInstance3D" parent="." unique_id=1739432761]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0.05)
 material_override = SubResource("ShaderMaterial_gsrur")
 mesh = SubResource("ArrayMesh_iiah7")
 script = ExtResource("2_63okl")
@@ -65,6 +66,7 @@ current_frame = 10
 metadata/_custom_type_script = "uid://3ok6uhdu8yf1"
 
 [node name="Flagpole" type="MeshInstance3D" parent="." unique_id=602914564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0.05)
 material_override = ExtResource("1_27yek")
 mesh = SubResource("ArrayMesh_6s8bu")
 script = ExtResource("2_63okl")

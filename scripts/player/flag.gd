@@ -6,6 +6,7 @@ extends Node3D
 @onready var flag_mesh: MeshInstance3D = %Flag
 
 func _ready() -> void:
+	add_to_group("CTFFlag")
 	update_appearance()
 
 func update_appearance() -> void:

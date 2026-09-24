@@ -19,6 +19,8 @@ func _ready() -> void:
 	var local_player = spawn_player()
 
 	spawn_bots()
+	
+	setup_ctf_flags()
 
 	if local_player != null:
 		SignalHub.emit_get_player(local_player)
@@ -413,3 +415,104 @@ func despawn_player() -> void:
 	await get_tree().create_timer(0.15).timeout
 
 	Fusion.disconnect_from_photon()
+
+
+# ============================================================
+# CTF FLAGS
+# ============================================================
+
+func setup_ctf_flags() -> void:
+	var room = Fusion.get_room()
+
+	if room == null:
+		return
+
+	var game_mode: int = room.custom_properties.get(
+		"game_mode",
+		0
+	)
+
+	var flags := get_tree().get_nodes_in_group("CTFFlag")
+
+	# ========================================================
+	# FFA / TDM
+	# ========================================================
+
+	if game_mode != 2:
+		for flag in flags:
+			if flag is Flag:
+				flag.visible = false
+
+		print("CTF flags hidden because game mode is not CTF.")
+		return
+
+	# ========================================================
+	# CTF
+	# ========================================================
+
+	var team_ids_text: String = room.custom_properties.get(
+		"ctf_team_ids",
+		""
+	)
+
+	if team_ids_text.is_empty():
+		push_error("No CTF team IDs were found!")
+		return
+
+	var parsed = JSON.parse_string(team_ids_text)
+
+	if parsed == null:
+		push_error("Failed to parse CTF team IDs!")
+		return
+
+	var team_ids: Array = parsed
+
+	print("================================")
+	print("SETTING UP CTF FLAGS")
+	print("CTF Teams: ", team_ids)
+	print("CTF Flags: ", flags.size())
+
+	# ========================================================
+	# Assign team colors to flags
+	# ========================================================
+
+	for i in range(flags.size()):
+		var flag = flags[i]
+
+		if not flag is Flag:
+			continue
+
+		if i >= team_ids.size():
+			flag.visible = false
+			continue
+
+		flag.team_id = team_ids[i]
+		flag.update_appearance()
+		flag.visible = true
+
+		print(
+			"CTF Flag ",
+			i,
+			" assigned to team color index ",
+			flag.team_id
+		)
+
+	print("================================")
+
+
+func get_expected_player_count() -> int:
+	var room = Fusion.get_room()
+
+	if room == null:
+		return 0
+
+	if room.players == null:
+		return 0
+
+	var human_count: int = room.players.size()
+	var bot_count: int = room.custom_properties.get(
+		"bot_count",
+		0
+	)
+
+	return human_count + bot_count

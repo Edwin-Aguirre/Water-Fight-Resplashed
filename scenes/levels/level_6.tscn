@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://c1lbfaxavgt8q" path="res://scenes/level_1/objects/tree.tscn" id="22_uu8qo"]
 [ext_resource type="PackedScene" uid="uid://dyj8tor26hll1" path="res://scenes/level_6/animals/raccoon.tscn" id="23_uu8qo"]
 [ext_resource type="Script" uid="uid://hegd635ys8ej" path="res://globals/game_manager.gd" id="27_172fc"]
+[ext_resource type="PackedScene" uid="uid://b7x5coi3pk8tv" path="res://scenes/shared/player/flag.tscn" id="29_lynn5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_d2xr8"]
 shader = ExtResource("1_ppjov")
@@ -561,6 +562,14 @@ spawnable_scenes = Array[PackedScene]([ExtResource("7_4fymt"), ExtResource("8_sb
 [node name="GameManager" type="Node" parent="." unique_id=403954452 node_paths=PackedStringArray("match_results_ui")]
 script = ExtResource("27_172fc")
 match_results_ui = NodePath("../CanvasLayer/MatchResultsUI")
+
+[node name="Flags" type="Node3D" parent="." unique_id=444346986]
+
+[node name="Flag" parent="Flags" unique_id=1300122956 instance=ExtResource("29_lynn5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999998, 8)
+
+[node name="Flag2" parent="Flags" unique_id=446431745 instance=ExtResource("29_lynn5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -8)
 
 [editable path="Ground"]
 [editable path="Barrier"]

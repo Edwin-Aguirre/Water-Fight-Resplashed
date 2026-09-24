@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://clxi1balpqg0b" path="res://scenes/level_5/objects/bonsai_tree.tscn" id="28_004to"]
 [ext_resource type="PackedScene" uid="uid://b7bpy8sqglega" path="res://scenes/level_5/animals/crane.tscn" id="29_e0v1o"]
 [ext_resource type="Script" uid="uid://hegd635ys8ej" path="res://globals/game_manager.gd" id="32_n1pyt"]
+[ext_resource type="PackedScene" uid="uid://b7x5coi3pk8tv" path="res://scenes/shared/player/flag.tscn" id="34_ninaw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_idth2"]
 shader = ExtResource("1_0y7y4")
@@ -661,7 +662,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=504830221]
-transform = Transform3D(-0.00029293704, 0, -0.99998665, 0, 1, 0, 0.99998665, 0, -0.00029293704, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293698, 0, -0.9999864, 0, 1, 0, 0.9999864, 0, -0.00029293698, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -679,7 +680,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=958990629]
-transform = Transform3D(-0.00029293745, 0, -0.999988, 0, 1, 0, 0.999988, 0, -0.00029293745, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.0002929374, 0, -0.9999878, 0, 1, 0, 0.9999878, 0, -0.0002929374, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -766,6 +767,14 @@ spawnable_scenes = Array[PackedScene]([ExtResource("7_vm1kt"), ExtResource("8_wn
 [node name="GameManager" type="Node" parent="." unique_id=1279364403 node_paths=PackedStringArray("match_results_ui")]
 script = ExtResource("32_n1pyt")
 match_results_ui = NodePath("../CanvasLayer/MatchResultsUI")
+
+[node name="Flags" type="Node3D" parent="." unique_id=469095968]
+
+[node name="Flag" parent="Flags" unique_id=1300122956 instance=ExtResource("34_ninaw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999998, 3)
+
+[node name="Flag2" parent="Flags" unique_id=1887820945 instance=ExtResource("34_ninaw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -2)
 
 [editable path="Ground"]
 [editable path="Water"]

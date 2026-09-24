@@ -30,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://ca2qnjyb1p344" path="res://scenes/shared/powerups/waterballoon_powerup.tscn" id="24_vmrhw"]
 [ext_resource type="PackedScene" uid="uid://c8gktsny40urc" path="res://scenes/shared/powerups/water_boost_powerup.tscn" id="25_cfnpk"]
 [ext_resource type="Script" uid="uid://hegd635ys8ej" path="res://globals/game_manager.gd" id="27_31oqk"]
+[ext_resource type="PackedScene" uid="uid://b7x5coi3pk8tv" path="res://scenes/shared/player/flag.tscn" id="31_4yk0h"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fcfvj"]
 shader = ExtResource("1_iav0o")
@@ -821,3 +822,11 @@ spawnable_scenes = Array[PackedScene]([ExtResource("17_7o3do"), ExtResource("18_
 [node name="GameManager" type="Node" parent="." unique_id=261793689 node_paths=PackedStringArray("match_results_ui")]
 script = ExtResource("27_31oqk")
 match_results_ui = NodePath("../CanvasLayer/MatchResultsUI")
+
+[node name="Flags" type="Node3D" parent="." unique_id=1962974720]
+
+[node name="Flag" parent="Flags" unique_id=1300122956 instance=ExtResource("31_4yk0h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999998, 7)
+
+[node name="Flag2" parent="Flags" unique_id=370710891 instance=ExtResource("31_4yk0h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -7)

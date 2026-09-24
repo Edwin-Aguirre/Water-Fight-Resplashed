@@ -637,7 +637,8 @@ func create_team_spawn_assignments() -> void:
 		),
 		"bot_spawn_assignments": JSON.stringify(
 			bot_spawn_assignments
-		)
+		),
+		"ctf_team_ids": JSON.stringify(team_ids)
 	})
 
 	print("================================")
