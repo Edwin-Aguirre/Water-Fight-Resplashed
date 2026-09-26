@@ -37,6 +37,7 @@ var splash_size_bonus: Vector3 = Vector3.ZERO
 @onready var animation_player: AnimationPlayer = $PlayerCharacter/AnimationPlayer
 @onready var throw_point: Marker3D = $PlayerCharacter/RightArm/ThrowPoint
 @onready var fusion_replicator: FusionSharedReplicator = $FusionReplicator
+@onready var ctf_flag_holder: Node3D = $PlayerCharacter/Body/CTFFlagHolder
 
 # =========================
 # State
@@ -154,6 +155,19 @@ var network_icon: int:
 		return _network_icon
 	set(value):
 		_network_icon = value
+
+# =========================
+# Networked CTF Flag
+# =========================
+var _network_carrying_flag: int = -1
+
+var network_carrying_flag: int:
+	get:
+		return _network_carrying_flag
+	set(value):
+		_network_carrying_flag = value
+
+		call_deferred("update_ctf_flag")
 
 # =========================
 # Ready
@@ -920,3 +934,62 @@ func receive_powerup_ui_rpc(
 	temp_powerup.duration = duration
 
 	SignalHub.emit_get_powerup(temp_powerup)
+
+func update_ctf_flag() -> void:
+	# If the player is no longer carrying a flag,
+	# return any attached flag to the level.
+	if network_carrying_flag == -1:
+		for flag in get_tree().get_nodes_in_group("CTFFlag"):
+			if flag.get_parent() == ctf_flag_holder:
+				flag.reparent(get_tree().current_scene)
+
+		return
+
+	var flags := get_tree().get_nodes_in_group("CTFFlag")
+
+	for flag in flags:
+		if flag.team_id != network_carrying_flag:
+			continue
+
+		# Already attached.
+		if flag.get_parent() == ctf_flag_holder:
+			return
+
+		# Remember where the flag currently is in the world.
+		var start_position: Vector3 = flag.global_position
+
+		# Reparent the flag to the player's back.
+		# Do not preserve the local transform.
+		flag.reparent(ctf_flag_holder, false)
+
+		# Put the flag back at its original world position.
+		# This prevents it from snapping to the player's back.
+		flag.global_position = start_position
+
+		# Smoothly move the flag from its current position
+		# toward the player's back.
+		var tween := create_tween()
+
+		tween.tween_property(
+			flag,
+			"position",
+			Vector3.ZERO,
+			0.35
+		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+		# Smoothly rotate the flag into its final orientation.
+		tween.parallel().tween_property(
+			flag,
+			"rotation",
+			Vector3.ZERO,
+			0.35
+		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+		print(
+			"CTF FLAG ATTACHED | Player: ",
+			network_name,
+			" | Flag Team: ",
+			flag.team_id
+		)
+
+		return
