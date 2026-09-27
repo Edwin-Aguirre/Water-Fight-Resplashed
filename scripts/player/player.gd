@@ -936,38 +936,73 @@ func receive_powerup_ui_rpc(
 	SignalHub.emit_get_powerup(temp_powerup)
 
 func update_ctf_flag() -> void:
-	# If the player is no longer carrying a flag,
-	# return any attached flag to the level.
+	# =========================
+	# Drop Flag
+	# =========================
 	if network_carrying_flag == -1:
 		for flag in get_tree().get_nodes_in_group("CTFFlag"):
 			if flag.get_parent() == ctf_flag_holder:
-				flag.reparent(get_tree().current_scene)
+				var drop_position := global_position + Vector3(0, 0.08, 0)
+
+				flag.reparent(get_tree().root, true)
+
+				# Start above the ground.
+				var start_position := drop_position + Vector3(0, 0.8, 0)
+
+				flag.global_position = start_position
+				flag.rotation = Vector3.ZERO
+
+				# Floating fall.
+				var tween := create_tween()
+
+				tween.tween_property(
+					flag,
+					"global_position",
+					drop_position,
+					0.7
+				).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+				# Small soft bounce.
+				tween.tween_property(
+					flag,
+					"global_position:y",
+					drop_position.y + 0.12,
+					0.12
+				).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+				tween.tween_property(
+					flag,
+					"global_position:y",
+					drop_position.y,
+					0.15
+				).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+				tween.tween_callback(flag.start_dropped_animation)
+
+				flag.disable_pickup_temporarily()
 
 		return
 
+	# =========================
+	# Pick Up Flag
+	# =========================
 	var flags := get_tree().get_nodes_in_group("CTFFlag")
 
 	for flag in flags:
 		if flag.team_id != network_carrying_flag:
 			continue
 
-		# Already attached.
 		if flag.get_parent() == ctf_flag_holder:
 			return
 
-		# Remember where the flag currently is in the world.
+		flag.stop_dropped_animation()
+
 		var start_position: Vector3 = flag.global_position
 
-		# Reparent the flag to the player's back.
-		# Do not preserve the local transform.
 		flag.reparent(ctf_flag_holder, false)
 
-		# Put the flag back at its original world position.
-		# This prevents it from snapping to the player's back.
 		flag.global_position = start_position
 
-		# Smoothly move the flag from its current position
-		# toward the player's back.
 		var tween := create_tween()
 
 		tween.tween_property(
@@ -977,7 +1012,6 @@ func update_ctf_flag() -> void:
 			0.35
 		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-		# Smoothly rotate the flag into its final orientation.
 		tween.parallel().tween_property(
 			flag,
 			"rotation",
@@ -993,3 +1027,13 @@ func update_ctf_flag() -> void:
 		)
 
 		return
+
+@rpc("any_peer", "call_local", "reliable")
+func drop_ctf_flag() -> void:
+	if not fusion_replicator.has_authority():
+		return
+
+	if network_carrying_flag == -1:
+		return
+
+	network_carrying_flag = -1

@@ -136,6 +136,15 @@ func _on_body_entered(body: Node3D) -> void:
 	if not body.is_on_mount:
 		player_health.take_damage()
 
+	# =========================
+	# CTF Flag Drop
+	# =========================
+	if body.network_carrying_flag != -1:
+		Fusion.rpc_to(
+			Fusion.TARGET_OWNER,
+			body.drop_ctf_flag
+		)
+
 	if player_health.health == 0:
 		body.die()
 		print("Player Died")
