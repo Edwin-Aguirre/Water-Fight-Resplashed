@@ -57,9 +57,9 @@ func _set_water_color() -> void:
 		return
 
 	# =========================
-	# Team Deathmatch
+	# Team Deathmatch & Capture The Flag
 	# =========================
-	if game_mode == 1:
+	if game_mode == 1 or game_mode == 2:
 
 		if tdm_water_material == null:
 			print("Splash: TDM water material is not assigned.")
@@ -115,9 +115,9 @@ func _on_body_entered(body: Node3D) -> void:
 		game_mode = room.custom_properties.get("game_mode", 0)
 
 	# =========================
-	# Team Deathmatch
+	# Team Deathmatch & Capture The Flag
 	# =========================
-	if game_mode == 1:
+	if game_mode == 1 or game_mode == 2:
 
 		# Block damage to teammates.
 		if thrower_team == body.network_icon:

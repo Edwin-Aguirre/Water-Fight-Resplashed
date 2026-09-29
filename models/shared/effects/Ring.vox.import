@@ -1,0 +1,17 @@
+[remap]
+
+importer="MagicaVoxel.With.Extensions.To.MeshLibrary"
+type="MeshLibrary"
+uid="uid://io1akvqilswx"
+path="res://.godot/imported/Ring.vox-06e749fec2475ebb677d18515ccac47c.meshlib"
+
+[deps]
+
+source_file="res://models/shared/effects/Ring.vox"
+dest_files=["res://.godot/imported/Ring.vox-06e749fec2475ebb677d18515ccac47c.meshlib"]
+
+[params]
+
+Scale=0.1
+GreedyMeshGenerator=true
+SnapToGround=false

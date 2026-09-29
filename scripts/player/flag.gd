@@ -5,6 +5,7 @@ extends Node3D
 
 @onready var flag_mesh: MeshInstance3D = %Flag
 @onready var pickup_area: Area3D = %PickupArea
+@onready var ring: MeshInstance3D = $Ring
 
 var can_pickup: bool = true
 var base_parent: Node
@@ -61,6 +62,14 @@ func _process(delta: float) -> void:
 # =========================
 
 func update_appearance() -> void:
+	var data = PlayerData.player_options[team_id]
+
+	var material = ring.get_active_material(0).duplicate() as StandardMaterial3D
+	material.albedo_color = data["color"]
+
+	ring.material_override = material
+	ring.hide()
+
 	flag_mesh.current_frame = team_id
 
 
@@ -121,12 +130,14 @@ func start_dropped_animation() -> void:
 		return
 
 	is_dropped = true
+	ring.show()
 	dropped_time = 0.0
 	dropped_base_y = position.y
 
 
 func stop_dropped_animation() -> void:
 	is_dropped = false
+	ring.hide()
 	dropped_time = 0.0
 	rotation = Vector3.ZERO
 
@@ -137,6 +148,7 @@ func stop_dropped_animation() -> void:
 
 func return_to_base() -> void:
 	is_dropped = false
+	ring.hide()
 	dropped_time = 0.0
 	can_pickup = false
 
