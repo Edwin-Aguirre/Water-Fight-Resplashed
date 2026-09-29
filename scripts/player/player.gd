@@ -1037,3 +1037,14 @@ func drop_ctf_flag() -> void:
 		return
 
 	network_carrying_flag = -1
+
+@rpc("any_peer", "call_local", "reliable")
+func return_ctf_flag_to_base(flag_team_id: int) -> void:
+	var flags := get_tree().get_nodes_in_group("CTFFlag")
+
+	for flag in flags:
+		if flag.team_id != flag_team_id:
+			continue
+
+		flag.return_to_base()
+		return

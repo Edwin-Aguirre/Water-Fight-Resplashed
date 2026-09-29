@@ -7,13 +7,18 @@ extends Node3D
 @onready var pickup_area: Area3D = %PickupArea
 
 var can_pickup: bool = true
+var base_parent: Node
 
 # =========================
 # Dropped Flag Animation
 # =========================
+
 var is_dropped: bool = false
 var dropped_time: float = 0.0
 var dropped_base_y: float = 0.0
+
+var base_position: Vector3
+var base_rotation: Vector3
 
 const DROP_SPIN_SPEED: float = 2.0
 const DROP_BOB_HEIGHT: float = 0.08
@@ -24,6 +29,10 @@ func _ready() -> void:
 	add_to_group("CTFFlag")
 
 	update_appearance()
+
+	base_position = position
+	base_rotation = rotation
+	base_parent = get_parent()
 
 	pickup_area.body_entered.connect(_on_pickup_area_body_entered)
 
@@ -37,11 +46,13 @@ func _process(delta: float) -> void:
 	# =========================
 	# Continuous Spin
 	# =========================
+
 	rotation.y += DROP_SPIN_SPEED * delta
 
 	# =========================
 	# Gentle Bobbing
 	# =========================
+
 	position.y = dropped_base_y + sin(dropped_time * DROP_BOB_SPEED) * DROP_BOB_HEIGHT
 
 
@@ -66,9 +77,22 @@ func _on_pickup_area_body_entered(body: Node3D) -> void:
 
 	var player: Player = body
 
-	# Ignore players on the same team.
+	# =========================
+	# Same Team
+	# =========================
+
 	if player.network_icon == team_id:
+		if is_dropped and player.fusion_replicator.has_authority():
+			Fusion.rpc(
+				player.return_ctf_flag_to_base,
+				team_id
+			)
+
 		return
+
+	# =========================
+	# Enemy Team
+	# =========================
 
 	# Only the player with authority can pick up the flag.
 	if not player.fusion_replicator.has_authority():
@@ -105,6 +129,43 @@ func stop_dropped_animation() -> void:
 	is_dropped = false
 	dropped_time = 0.0
 	rotation = Vector3.ZERO
+
+
+# =========================
+# Return Flag To Base
+# =========================
+
+func return_to_base() -> void:
+	is_dropped = false
+	dropped_time = 0.0
+	can_pickup = false
+
+	# Reparent after the physics callback has finished.
+	call_deferred("_return_to_base_deferred")
+
+
+func _return_to_base_deferred() -> void:
+	reparent(base_parent, false)
+
+	var tween := create_tween()
+
+	tween.tween_property(
+		self,
+		"position",
+		base_position,
+		0.5
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	tween.parallel().tween_property(
+		self,
+		"rotation",
+		base_rotation,
+		0.5
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	await tween.finished
+
+	can_pickup = true
 
 
 # =========================

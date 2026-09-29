@@ -55,7 +55,7 @@ _surfaces = [{
 [sub_resource type="SphereShape3D" id="SphereShape3D_7waqd"]
 radius = 0.75
 
-[node name="Flag" type="Node3D" unique_id=1300122956]
+[node name="Flag" type="Node3D" unique_id=1300122956 groups=["Powerup"]]
 script = ExtResource("1_px8ms")
 
 [node name="Flag" type="MeshInstance3D" parent="." unique_id=1739432761]
