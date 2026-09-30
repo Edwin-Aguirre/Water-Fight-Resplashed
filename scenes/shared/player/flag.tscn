@@ -56,6 +56,9 @@ _surfaces = [{
 [sub_resource type="SphereShape3D" id="SphereShape3D_7waqd"]
 radius = 0.75
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_4yk0h"]
+size = Vector3(3, 1, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c64m3"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
@@ -78,6 +81,7 @@ transparency = 1
 no_depth_test = true
 shading_mode = 0
 albedo_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+grow_amount = 0.073
 stencil_mode = 3
 stencil_flags = 1
 stencil_compare = 5
@@ -159,7 +163,16 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("SphereShape3D_7waqd")
 
+[node name="CaptureArea" type="Area3D" parent="." unique_id=1529218141]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CaptureArea" unique_id=1630261862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_4yk0h")
+debug_color = Color(0.7021107, 0.09985284, 0, 0.42000002)
+
 [node name="Ring" type="MeshInstance3D" parent="." unique_id=1152578860]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0.05)
 transparency = 0.25
 mesh = SubResource("ArrayMesh_ag4r2")

@@ -5,10 +5,13 @@ extends Node3D
 
 @onready var flag_mesh: MeshInstance3D = %Flag
 @onready var pickup_area: Area3D = %PickupArea
-@onready var ring: MeshInstance3D = $Ring
+@onready var capture_area: Area3D = %CaptureArea
+@onready var ring: MeshInstance3D = %Ring
 
 var can_pickup: bool = true
 var base_parent: Node
+var returning_to_base: bool = false
+var is_carried: bool = false
 
 # =========================
 # Dropped Flag Animation
@@ -36,6 +39,7 @@ func _ready() -> void:
 	base_parent = get_parent()
 
 	pickup_area.body_entered.connect(_on_pickup_area_body_entered)
+	capture_area.body_entered.connect(_on_capture_area_body_entered)
 
 
 func _process(delta: float) -> void:
@@ -79,6 +83,9 @@ func update_appearance() -> void:
 
 func _on_pickup_area_body_entered(body: Node3D) -> void:
 	if not can_pickup:
+		return
+
+	if is_carried:
 		return
 
 	if not body is Player:
@@ -128,7 +135,8 @@ func _on_pickup_area_body_entered(body: Node3D) -> void:
 func start_dropped_animation() -> void:
 	if is_dropped:
 		return
-
+	
+	is_carried = false
 	is_dropped = true
 	ring.show()
 	dropped_time = 0.0
@@ -148,35 +156,70 @@ func stop_dropped_animation() -> void:
 
 func return_to_base() -> void:
 	is_dropped = false
+	is_carried = false
 	ring.hide()
 	dropped_time = 0.0
 	can_pickup = false
+	returning_to_base = true
+	set_capture_area_enabled(false)
 
 	# Reparent after the physics callback has finished.
 	call_deferred("_return_to_base_deferred")
 
 
 func _return_to_base_deferred() -> void:
-	reparent(base_parent, false)
+	# Remember where the flag currently is in the world.
+	var start_position := global_position
+
+	# Reparent back to the Flags node.
+	reparent(base_parent, true)
+
+	# Start from the same world position.
+	global_position = start_position
+
+	# Raise the flag slightly while it travels.
+	var travel_position := global_position.lerp(
+		global_position + (base_parent.to_global(base_position) - global_position),
+		1.0
+	)
+
+	travel_position.y += 0.25
 
 	var tween := create_tween()
 
+	# =========================
+	# Fly Toward Base
+	# =========================
+
 	tween.tween_property(
 		self,
-		"position",
-		base_position,
-		0.5
+		"global_position",
+		travel_position,
+		0.7
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	# =========================
+	# Settle Onto Flagpole
+	# =========================
+
+	tween.tween_property(
+		self,
+		"global_position",
+		base_parent.to_global(base_position),
+		0.4
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 	tween.parallel().tween_property(
 		self,
 		"rotation",
 		base_rotation,
-		0.5
+		0.7
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 	await tween.finished
 
+	returning_to_base = false
+	set_capture_area_enabled(true)
 	can_pickup = true
 
 
@@ -190,3 +233,67 @@ func disable_pickup_temporarily() -> void:
 	await get_tree().create_timer(0.5).timeout
 
 	can_pickup = true
+
+
+func set_capture_area_enabled(enabled: bool) -> void:
+	capture_area.set_deferred("monitoring", enabled)
+	capture_area.set_deferred("monitorable", enabled)
+
+
+func _on_capture_area_body_entered(body: Node3D) -> void:
+	if not body is Player:
+		return
+
+	var player: Player = body
+	
+	if not player.fusion_replicator.has_authority():
+		return
+
+	# Only the player's own team base can capture.
+	if player.network_icon != team_id:
+		return
+
+	# Player must be carrying the enemy flag.
+	if player.network_carrying_flag == -1:
+		return
+
+	# The player's own flag must be at its base.
+	if is_dropped:
+		return
+
+	# Make sure the flag being carried is actually the enemy flag.
+	if player.network_carrying_flag == team_id:
+		return
+
+	print(
+	"================================"
+	)
+	print(
+		"VALID CTF CAPTURE!"
+	)
+	print(
+		"Player: ",
+		player.network_name
+	)
+	print(
+		"Scoring Team: ",
+		team_id
+	)
+	print(
+		"Captured Flag Team: ",
+		player.network_carrying_flag
+	)
+	print(
+		"================================"
+	)
+
+	var captured_flag_team := player.network_carrying_flag
+
+	# Return the captured flag to its own base for everyone.
+	Fusion.rpc(
+		player.return_ctf_flag_to_base,
+		captured_flag_team
+	)
+
+	# Remove the flag from the player's back.
+	player.network_carrying_flag = -1

@@ -941,45 +941,50 @@ func update_ctf_flag() -> void:
 	# =========================
 	if network_carrying_flag == -1:
 		for flag in get_tree().get_nodes_in_group("CTFFlag"):
-			if flag.get_parent() == ctf_flag_holder:
-				var drop_position := global_position + Vector3(0, 0.08, 0)
+			if flag.get_parent() != ctf_flag_holder:
+				continue
 
-				flag.reparent(get_tree().root, true)
+			if flag.returning_to_base:
+				continue
 
-				# Start above the ground.
-				var start_position := drop_position + Vector3(0, 0.8, 0)
+			var drop_position := global_position + Vector3(0, 0.08, 0)
 
-				flag.global_position = start_position
-				flag.rotation = Vector3.ZERO
+			flag.reparent(get_tree().root, true)
 
-				# Floating fall.
-				var tween := create_tween()
+			# Start above the ground.
+			var start_position := drop_position + Vector3(0, 0.8, 0)
 
-				tween.tween_property(
-					flag,
-					"global_position",
-					drop_position,
-					0.7
-				).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			flag.global_position = start_position
+			flag.rotation = Vector3.ZERO
 
-				# Small soft bounce.
-				tween.tween_property(
-					flag,
-					"global_position:y",
-					drop_position.y + 0.12,
-					0.12
-				).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			# Floating fall.
+			var tween := create_tween()
 
-				tween.tween_property(
-					flag,
-					"global_position:y",
-					drop_position.y,
-					0.15
-				).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tween.tween_property(
+				flag,
+				"global_position",
+				drop_position,
+				0.7
+			).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
-				tween.tween_callback(flag.start_dropped_animation)
+			# Small soft bounce.
+			tween.tween_property(
+				flag,
+				"global_position:y",
+				drop_position.y + 0.12,
+				0.12
+			).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
-				flag.disable_pickup_temporarily()
+			tween.tween_property(
+				flag,
+				"global_position:y",
+				drop_position.y,
+				0.15
+			).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+			tween.tween_callback(flag.start_dropped_animation)
+
+			flag.disable_pickup_temporarily()
 
 		return
 
@@ -996,6 +1001,8 @@ func update_ctf_flag() -> void:
 			return
 
 		flag.stop_dropped_animation()
+		flag.is_carried = true
+		flag.set_capture_area_enabled(false)
 
 		var start_position: Vector3 = flag.global_position
 
