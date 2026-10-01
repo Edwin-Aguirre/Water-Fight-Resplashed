@@ -7,6 +7,7 @@
 [ext_resource type="Shader" uid="uid://bsu72mt2vrcda" path="res://shaders/flag.gdshader" id="2_fc0id"]
 [ext_resource type="MeshLibrary" uid="uid://dnmr3lmr50evf" path="res://models/shared/player/Flag.vox" id="3_fc0id"]
 [ext_resource type="MeshLibrary" uid="uid://io1akvqilswx" path="res://models/shared/effects/Ring.vox" id="8_kcsm5"]
+[ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="8_qoj0g"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_63okl"]
 render_priority = 1
@@ -136,6 +137,55 @@ _data = {
 
 [node name="Flag" type="Node3D" unique_id=1300122956 groups=["Powerup"]]
 script = ExtResource("1_px8ms")
+
+[node name="ScoreLabel" type="Label3D" parent="." unique_id=467553686]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.03)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.8627451, 0.87058824, 0.81960785, 1)
+outline_modulate = Color(0.12941177, 0.11372549, 0.14509805, 1)
+text = "0/3"
+font = ExtResource("8_qoj0g")
+font_size = 16
+outline_size = 8
+
+[node name="ScoreLabel2" type="Label3D" parent="ScoreLabel" unique_id=667704538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.020000001)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.8627451, 0.87058824, 0.81960785, 1)
+outline_modulate = Color(0.12941177, 0.11372549, 0.14509805, 1)
+text = "0/3"
+font = ExtResource("8_qoj0g")
+font_size = 16
+outline_size = 8
+
+[node name="ScoreLabel3" type="Label3D" parent="ScoreLabel" unique_id=457419470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.040000003)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.8627451, 0.87058824, 0.81960785, 1)
+outline_modulate = Color(0.12941177, 0.11372549, 0.14509805, 1)
+text = "0/3"
+font = ExtResource("8_qoj0g")
+font_size = 16
+outline_size = 8
+
+[node name="ScoreLabel4" type="Label3D" parent="ScoreLabel" unique_id=757152000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.060000002)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.8627451, 0.87058824, 0.81960785, 1)
+outline_modulate = Color(0.12941177, 0.11372549, 0.14509805, 1)
+text = "0/3"
+font = ExtResource("8_qoj0g")
+font_size = 16
+outline_size = 8
 
 [node name="Flag" type="MeshInstance3D" parent="." unique_id=1739432761]
 unique_name_in_owner = true

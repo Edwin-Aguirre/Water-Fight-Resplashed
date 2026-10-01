@@ -7,6 +7,7 @@ extends Node3D
 @onready var pickup_area: Area3D = %PickupArea
 @onready var capture_area: Area3D = %CaptureArea
 @onready var ring: MeshInstance3D = %Ring
+@onready var score_label: Label3D = %ScoreLabel
 
 var can_pickup: bool = true
 var base_parent: Node
@@ -75,6 +76,36 @@ func update_appearance() -> void:
 	ring.hide()
 
 	flag_mesh.current_frame = team_id
+	update_ctf_score_display()
+
+
+func update_score_label(text: String, color: Color) -> void:
+	var score_labels = [score_label] + score_label.get_children()
+
+	for label in score_labels:
+		if label is Label3D:
+			label.modulate = color
+			label.text = text
+
+			if color == Color("211d25"):
+				label.outline_modulate = Color.BLACK
+
+
+func update_ctf_score_display() -> void:
+	var game_manager := get_tree().get_first_node_in_group("GameManager")
+
+	if game_manager == null:
+		return
+
+	var score: int = game_manager.ctf_team_scores.get(team_id, 0)
+	var points_to_win: int = game_manager.ctf_points_to_win
+
+	var data = PlayerData.player_options[team_id]
+
+	update_score_label(
+		str(score) + "/" + str(points_to_win),
+		data["color"]
+	)
 
 
 # =========================
@@ -86,6 +117,7 @@ func _on_pickup_area_body_entered(body: Node3D) -> void:
 		return
 
 	if is_carried:
+		score_label.hide()
 		return
 
 	if not body is Player:
@@ -158,6 +190,7 @@ func return_to_base() -> void:
 	is_dropped = false
 	is_carried = false
 	ring.hide()
+	score_label.show()
 	dropped_time = 0.0
 	can_pickup = false
 	returning_to_base = true

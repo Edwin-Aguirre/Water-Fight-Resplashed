@@ -163,8 +163,6 @@ func check_for_winner() -> void:
 		check_ffa_winner()
 	elif game_mode == 1:
 		check_team_deathmatch_winner()
-	elif game_mode == 2:
-		check_capture_the_flag_winner()
 
 
 func check_ffa_winner() -> void:
@@ -261,20 +259,6 @@ func declare_team_winner(winner: Player, winning_team: int) -> void:
 # ============================================================
 # CAPTURE THE FLAG
 # ============================================================
-
-func check_capture_the_flag_winner() -> void:
-	# CTF does not use player elimination to determine the winner.
-	#
-	# The flag system will eventually call:
-	#
-	# declare_ctf_score(team_id)
-	#
-	# when a team successfully captures the enemy flag.
-	#
-	# For now, there is nothing to check here.
-	pass
-
-
 func declare_ctf_score(scoring_team: int, scoring_player_name: String) -> void:
 	if match_over:
 		return
@@ -284,6 +268,8 @@ func declare_ctf_score(scoring_team: int, scoring_player_name: String) -> void:
 	
 	ctf_team_scores[scoring_team] += 1
 	
+	var team_0_score: int = ctf_team_scores[0]
+	var team_1_score: int = ctf_team_scores[1]
 	var current_score: int = ctf_team_scores[scoring_team]
 	
 	print("================================")
@@ -291,15 +277,35 @@ func declare_ctf_score(scoring_team: int, scoring_player_name: String) -> void:
 	print("SCORING TEAM: ", scoring_team)
 	print("SCORING PLAYER: ", scoring_player_name)
 	print("TEAM SCORE: ", current_score, " / ", ctf_points_to_win)
-	print("TEAM 0 SCORE: ", ctf_team_scores[0])
-	print("TEAM 1 SCORE: ", ctf_team_scores[1])
+	print("TEAM 0 SCORE: ", team_0_score)
+	print("TEAM 1 SCORE: ", team_1_score)
 	print("================================")
+	
+	Fusion.rpc(
+		update_ctf_score_rpc,
+		team_0_score,
+		team_1_score
+	)
 	
 	if current_score >= ctf_points_to_win:
 		declare_ctf_winner(
 			scoring_team,
 			scoring_player_name
 		)
+
+
+@rpc("authority", "call_local", "reliable")
+func update_ctf_score_rpc(
+	team_0_score: int,
+	team_1_score: int
+) -> void:
+	ctf_team_scores[0] = team_0_score
+	ctf_team_scores[1] = team_1_score
+	
+	var flags := get_tree().get_nodes_in_group("CTFFlag")
+	
+	for flag in flags:
+		flag.update_ctf_score_display()
 
 
 func declare_ctf_winner(winning_team: int, winning_player_name: String) -> void:
