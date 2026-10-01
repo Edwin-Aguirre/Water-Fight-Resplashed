@@ -57,7 +57,7 @@ _surfaces = [{
 radius = 0.75
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4yk0h"]
-size = Vector3(3, 1, 1)
+size = Vector3(1.5, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c64m3"]
 vertex_color_use_as_albedo = true

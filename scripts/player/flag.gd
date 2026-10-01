@@ -297,3 +297,11 @@ func _on_capture_area_body_entered(body: Node3D) -> void:
 
 	# Remove the flag from the player's back.
 	player.network_carrying_flag = -1
+	
+	var game_manager := get_tree().get_first_node_in_group("GameManager")
+
+	if game_manager != null:
+		game_manager.declare_ctf_score(
+			team_id,
+			player.network_name
+		)

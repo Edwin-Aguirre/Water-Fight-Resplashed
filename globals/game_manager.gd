@@ -7,6 +7,13 @@ var players: Array[Player] = []
 var match_started := false
 var match_over := false
 
+var ctf_points_to_win: int = 3
+
+var ctf_team_scores: Dictionary = {
+	0: 0,
+	1: 0
+}
+
 
 func _exit_tree() -> void:
 	if Fusion:
@@ -272,24 +279,27 @@ func declare_ctf_score(scoring_team: int, scoring_player_name: String) -> void:
 	if match_over:
 		return
 	
+	if not ctf_team_scores.has(scoring_team):
+		ctf_team_scores[scoring_team] = 0
+	
+	ctf_team_scores[scoring_team] += 1
+	
+	var current_score: int = ctf_team_scores[scoring_team]
+	
 	print("================================")
 	print("CTF SCORE!")
 	print("SCORING TEAM: ", scoring_team)
 	print("SCORING PLAYER: ", scoring_player_name)
+	print("TEAM SCORE: ", current_score, " / ", ctf_points_to_win)
+	print("TEAM 0 SCORE: ", ctf_team_scores[0])
+	print("TEAM 1 SCORE: ", ctf_team_scores[1])
 	print("================================")
 	
-	# We are NOT ending the match yet.
-	#
-	# Later this will increase the team's score.
-	#
-	# Example:
-	# Red: 1
-	# Blue: 0
-	#
-	# When the required score is reached,
-	# we will call declare_ctf_winner().
-	
-	# Nothing else happens yet.
+	if current_score >= ctf_points_to_win:
+		declare_ctf_winner(
+			scoring_team,
+			scoring_player_name
+		)
 
 
 func declare_ctf_winner(winning_team: int, winning_player_name: String) -> void:
