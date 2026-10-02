@@ -23,22 +23,21 @@ func _ready() -> void:
 # =========================
 func take_damage() -> void:
 	show_hearts()
+
 	if health <= 0:
 		return
-	
+
 	health -= 1
-	
+
 	var lost_heart = hearts[health]
 	var anim_player = lost_heart.get_node("AnimationPlayer")
 	anim_player.play("heart")
-	
-	# Remove from array BEFORE freeing
+
 	hearts.remove_at(health)
-	
-	# Wait for animation, then free
+
 	await anim_player.animation_finished
 	lost_heart.queue_free()
-	
+
 	update_heart_positions()
 
 # =========================
@@ -115,3 +114,19 @@ func show_hearts() -> void:
 	# Scale down to a tiny number instead of absolute zero
 	tween.tween_property(self, "scale", Vector3(0.001, 0.001, 0.001), 0.2)\
 	.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+
+func reset_health() -> void:
+	for heart in hearts:
+		if is_instance_valid(heart):
+			heart.queue_free()
+
+	hearts.clear()
+
+	for i in range(max_health):
+		var new_heart = heart_scene.instantiate()
+		add_child(new_heart)
+		hearts.append(new_heart)
+
+	health = max_health
+
+	update_heart_positions()

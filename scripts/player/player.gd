@@ -45,6 +45,7 @@ var splash_size_bonus: Vector3 = Vector3.ZERO
 var move_input: Vector2
 var move_direction: Vector3
 var last_movement_direction: Vector3 = Vector3.BACK
+var ctf_respawn_position: Vector3
 
 var is_throwing := false
 var is_dead := false
@@ -864,7 +865,9 @@ func die():
 
 	current_anim = "dead"
 
-	if not is_bot:
+	var room = Fusion.get_room()
+
+	if not is_bot and (room == null or room.custom_properties.get("game_mode", 0) != 2):
 		var camera_pivot = get_node_or_null("CameraPivot")
 
 		if camera_pivot != null:
@@ -877,9 +880,26 @@ func die():
 	particles.emitting = true
 	particles.one_shot = true
 
-	await get_tree().create_timer(0.5).timeout
+	if room != null and room.custom_properties.get("game_mode", 0) == 2:
+		respawn_for_ctf()
+	else:
+		await get_tree().create_timer(0.5).timeout
+		Fusion.rpc(hide_after_death_rpc)
 
-	Fusion.rpc(hide_after_death_rpc)
+
+func respawn_for_ctf() -> void:
+	if not fusion_replicator.has_authority():
+		return
+
+	global_position = ctf_respawn_position
+
+	Fusion.rpc(reset_ctf_health_rpc)
+	is_dead = false
+
+	var camera_pivot = get_node_or_null("CameraPivot")
+
+	if camera_pivot != null and not is_bot:
+		camera_pivot.stop_spectating()
 
 # =========================
 # Death RPC
@@ -901,6 +921,11 @@ func death_rpc() -> void:
 func hide_after_death_rpc() -> void:
 	visible = false
 	set_collision_layer_value(1, false)
+
+@rpc("any_peer", "call_local", "reliable")
+func reset_ctf_health_rpc() -> void:
+	var player_health: PlayerHealth = get_node("PlayerCharacter/Head/Health")
+	player_health.reset_health()
 
 # =========================
 # Health UI RPC

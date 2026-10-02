@@ -165,3 +165,17 @@ func _update_spectator_ui() -> void:
 
 	if target is Player:
 		spectator_ui.update_target(target as Player)
+
+func stop_spectating() -> void:
+	var local_player := get_parent()
+
+	if not local_player is Player:
+		return
+
+	target = local_player
+	look_ahead_offset = Vector3.ZERO
+
+	var spectator_ui := get_tree().get_first_node_in_group("SpectatorUI")
+
+	if spectator_ui != null:
+		spectator_ui.hide()

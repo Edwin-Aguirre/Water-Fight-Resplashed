@@ -212,6 +212,7 @@ func spawn_player_at_team_spawn(spawns: Array) -> Player:
 	# The player is positioned immediately after spawning.
 	# There is no temporary spawn point.
 	player.global_position = spawn_point.global_position
+	player.ctf_respawn_position = spawn_point.global_position
 
 	player.network_name = PlayerData.nickname
 	player.network_icon = PlayerData.selected_index
@@ -219,6 +220,57 @@ func spawn_player_at_team_spawn(spawns: Array) -> Player:
 	player.player_character.update_appearance()
 
 	return player
+
+
+func get_team_spawn_position(player: Player) -> Vector3:
+	var room = Fusion.get_room()
+
+	if room == null:
+		push_error("PlayerSpawner: Room is null!")
+		return player.global_position
+
+	var spawns = player_spawn_points.get_children()
+
+	if spawns.is_empty():
+		push_error("No spawn points found!")
+		return player.global_position
+
+	var assignments_text: String = room.custom_properties.get(
+		"human_spawn_assignments",
+		""
+	)
+
+	if assignments_text.is_empty():
+		push_error("No human spawn assignments were found!")
+		return player.global_position
+
+	var parsed = JSON.parse_string(assignments_text)
+
+	if parsed == null:
+		push_error("Failed to parse human spawn assignments!")
+		return player.global_position
+
+	var human_spawn_assignments: Dictionary = parsed
+	var my_id = Fusion.get_local_player_id()
+	var my_key := str(my_id)
+
+	if not human_spawn_assignments.has(my_key):
+		push_error(
+			"No spawn assignment found for Player ID: ",
+			my_id
+		)
+		return player.global_position
+
+	var spawn_index: int = human_spawn_assignments[my_key]
+
+	if spawn_index < 0 or spawn_index >= spawns.size():
+		push_error(
+			"Invalid spawn index: ",
+			spawn_index
+		)
+		return player.global_position
+
+	return spawns[spawn_index].global_position
 
 
 # ============================================================
@@ -389,6 +441,7 @@ func spawn_bots_at_team_spawns(spawns: Array) -> void:
 
 		# Position the bot immediately at its assigned spawn.
 		bot.global_position = spawn_point.global_position
+		bot.ctf_respawn_position = spawn_point.global_position
 
 		print(
 			"Bot Index: ",
