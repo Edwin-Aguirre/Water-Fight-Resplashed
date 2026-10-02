@@ -442,6 +442,7 @@ func setup_ctf_flags() -> void:
 		for flag in flags:
 			if flag is Flag:
 				flag.visible = false
+				flag.set_flag_active(false)
 
 		print("CTF flags hidden because game mode is not CTF.")
 		return
@@ -489,6 +490,7 @@ func setup_ctf_flags() -> void:
 		flag.team_id = team_ids[i]
 		flag.update_appearance()
 		flag.visible = true
+		flag.set_flag_active(true)
 
 		print(
 			"CTF Flag ",

@@ -338,3 +338,17 @@ func _on_capture_area_body_entered(body: Node3D) -> void:
 			team_id,
 			player.network_name
 		)
+
+func set_flag_active(active: bool) -> void:
+	if active:
+		pickup_area.set_deferred("monitoring", true)
+		pickup_area.set_deferred("monitorable", true)
+
+		capture_area.set_deferred("monitoring", true)
+		capture_area.set_deferred("monitorable", true)
+	else:
+		pickup_area.set_deferred("monitoring", false)
+		pickup_area.set_deferred("monitorable", false)
+
+		capture_area.set_deferred("monitoring", false)
+		capture_area.set_deferred("monitorable", false)
