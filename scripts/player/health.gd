@@ -130,3 +130,23 @@ func reset_health() -> void:
 	health = max_health
 
 	update_heart_positions()
+
+func sync_damage_visuals(current_health: int) -> void:
+	if current_health >= health:
+		return
+
+	health = current_health
+
+	if health < hearts.size():
+		var lost_heart = hearts[health]
+
+		if is_instance_valid(lost_heart):
+			var anim_player = lost_heart.get_node("AnimationPlayer")
+			anim_player.play("heart")
+
+			hearts.remove_at(health)
+
+			await anim_player.animation_finished
+			lost_heart.queue_free()
+
+			update_heart_positions()

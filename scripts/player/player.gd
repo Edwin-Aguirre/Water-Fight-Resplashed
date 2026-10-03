@@ -901,6 +901,12 @@ func respawn_for_ctf() -> void:
 	if camera_pivot != null and not is_bot:
 		camera_pivot.stop_spectating()
 
+@rpc("any_peer", "call_local")
+func sync_damage_visuals_rpc(current_health: int) -> void:
+	var player_health: PlayerHealth = get_node("PlayerCharacter/Head/Health")
+	player_health.show_hearts()
+	player_health.sync_damage_visuals(current_health)
+
 # =========================
 # Death RPC
 # =========================

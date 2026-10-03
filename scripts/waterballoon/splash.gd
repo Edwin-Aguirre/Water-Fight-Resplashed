@@ -2,6 +2,7 @@ extends Area3D
 
 var thrower: Player = null
 var thrower_team: int = 0
+var damaged_players: Array[Node] = []
 
 # =========================
 # Water Material
@@ -106,6 +107,23 @@ func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group("Player"):
 		return
 
+	print(
+		"SPLASH HIT: ",
+		name,
+		" -> ",
+		body.name,
+		" | Health: ",
+		body.get_node("PlayerCharacter/Head/Health").health
+	)
+
+	if not body.fusion_replicator.has_authority():
+		return
+
+	if body in damaged_players:
+		return
+
+	damaged_players.append(body)
+
 	var player_health = body.get_node("PlayerCharacter/Head/Health")
 
 	var room = Fusion.get_room()
@@ -135,6 +153,10 @@ func _on_body_entered(body: Node3D) -> void:
 	# =========================
 	if not body.is_on_mount:
 		player_health.take_damage()
+		Fusion.rpc(
+			body.sync_damage_visuals_rpc,
+			player_health.health
+		)
 
 	# =========================
 	# CTF Flag Drop
