@@ -844,9 +844,54 @@ func spawn_single_projectile(angle_offset := 0.0):
 # Mount
 # =========================
 func start_mount():
+	if not fusion_replicator.has_authority():
+		return
+
 	is_on_mount = true
 	mount_started = true
 	current_anim = "mount_start"
+
+	Fusion.rpc(sync_mount_started_rpc)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func sync_mount_started_rpc() -> void:
+	is_on_mount = true
+	mount_started = true
+	current_anim = "mount_start"
+
+	var mount_node = player_character.get_node("Mount")
+
+	if not mount_node.visible:
+		mount_node.show_mount()
+
+func stop_mount() -> void:
+	if not fusion_replicator.has_authority():
+		return
+
+	Fusion.rpc(sync_mount_stopped_rpc)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func sync_mount_stopped_rpc() -> void:
+	# Keep the mount state active while the dismount animation plays.
+	is_on_mount = true
+	mount_started = true
+	mount_idle_ready = false
+
+	current_anim = "mount_start"
+	animation_player.play_backwards("mount_start")
+
+	var mount_node = player_character.get_node("Mount")
+
+	if mount_node.visible:
+		mount_node.hide_mount()
+
+	await animation_player.animation_finished
+
+	is_on_mount = false
+	mount_started = false
+	mount_idle_ready = false
 
 func _on_animation_finished(anim_name: String) -> void:
 	if anim_name == "mount_start":

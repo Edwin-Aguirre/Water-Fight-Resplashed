@@ -28,16 +28,26 @@ func _update_model():
 	if mesh:
 		mesh.current_frame = model_type
 
-func destroy():
-	emit_signal("destroyed")
+@rpc("any_peer", "call_local", "reliable")
+func destroy() -> void:
+	if triggered:
+		return
+
+	triggered = true
+
+	framed_mesh_instance.hide()
+	collision_shape_3d.disabled = true
+	particle_explosion.particle_color = particle_color
+	particle_explosion.play_particles()
+
+	if Fusion.is_master_client():
+		emit_signal("destroyed")
 
 func _on_area_entered(area: Area3D) -> void:
 	if triggered:
 		return
 
 	if area.is_in_group("Splash"):
-		triggered = true
-		
 		destroy_object()
 		
 		if Fusion.is_master_client():
@@ -51,8 +61,4 @@ func spawn_powerup(powerup_index: int) -> void:
 	instance.global_position = global_position
 
 func destroy_object() -> void:
-	framed_mesh_instance.hide()
-	collision_shape_3d.disabled = true
-	particle_explosion.particle_color = particle_color
-	particle_explosion.play_particles()
-	destroy()
+	Fusion.rpc(destroy)

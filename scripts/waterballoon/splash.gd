@@ -181,7 +181,4 @@ func _on_body_entered(body: Node3D) -> void:
 # =========================
 func remove_mount(player: Node3D) -> void:
 	if player.is_on_mount:
-		player.player_character.get_node("Mount").hide_mount()
-		player.animation_player.play_backwards("mount_start")
-		await get_tree().create_timer(1.0).timeout
-		player.is_on_mount = false
+		player.stop_mount()
