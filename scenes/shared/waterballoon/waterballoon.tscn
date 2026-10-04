@@ -47,7 +47,4 @@ root_max_forecast_time = 0.0
 process_priority = -2147483647
 process_physics_priority = -2147483647
 
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=70643415]
-
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

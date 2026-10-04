@@ -33,6 +33,7 @@ enabled=PackedStringArray("res://addons/MagicaVoxel_Importer_with_Extensions/plu
 [fusion]
 
 connection/app_id="51648ff8-b790-4134-ac06-45c1742c8bf5"
+debug/log_level=0
 
 [global_group]
 

@@ -150,12 +150,12 @@ shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
-[node name="LevelBoundary" type="CSGBox3D" parent="." unique_id=1943328244]
-transform = Transform3D(20, 0, 0, 0, 5, 0, 0, 0, 20, 0, 7.5, 0)
+[node name="LevelBoundary" type="CSGBox3D" parent="." unique_id=1861885009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
 visible = false
 use_collision = true
 flip_faces = true
-size = Vector3(1, 2.4089355, 1)
+size = Vector3(20, 15, 20)
 
 [node name="Ground" parent="." unique_id=145104145 instance=ExtResource("3_h717f")]
 model_type = 8
@@ -662,7 +662,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=504830221]
-transform = Transform3D(-0.00029293698, 0, -0.9999864, 0, 1, 0, 0.9999864, 0, -0.00029293698, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293695, 0, -0.99998635, 0, 1, 0, 0.99998635, 0, -0.00029293695, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -680,7 +680,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=958990629]
-transform = Transform3D(-0.0002929374, 0, -0.9999878, 0, 1, 0, 0.9999878, 0, -0.0002929374, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293736, 0, -0.9999877, 0, 1, 0, 0.9999877, 0, -0.00029293736, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")

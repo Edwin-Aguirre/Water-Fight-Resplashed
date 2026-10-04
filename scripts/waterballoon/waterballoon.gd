@@ -11,6 +11,10 @@ var arc_height: float = 2.5
 var has_hit: bool = false
 var splash_size: Vector3 = Vector3.ONE
 
+func _physics_process(_delta: float) -> void:
+	if global_position.y < -5.0:
+		queue_free()
+
 func launch(direction: Vector3) -> void:
 	var velocity = direction * throw_force
 	velocity.y += arc_height
@@ -146,7 +150,3 @@ func _on_body_entered(_body: Node) -> void:
 	splash_scene.scale = splash_size
 	
 	call_deferred("queue_free")
-
-
-func _on_visible_on_screen_notifier_3d_screen_exited() -> void:
-	queue_free()
