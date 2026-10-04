@@ -9,10 +9,7 @@ var match_over := false
 
 var ctf_points_to_win: int = 3
 
-var ctf_team_scores: Dictionary = {
-	0: 0,
-	1: 0
-}
+var ctf_team_scores: Dictionary = {}
 
 
 func _exit_tree() -> void:
@@ -262,31 +259,29 @@ func declare_team_winner(winner: Player, winning_team: int) -> void:
 func declare_ctf_score(scoring_team: int, scoring_player_name: String) -> void:
 	if match_over:
 		return
-	
+
 	if not ctf_team_scores.has(scoring_team):
 		ctf_team_scores[scoring_team] = 0
-	
+
 	ctf_team_scores[scoring_team] += 1
-	
-	var team_0_score: int = ctf_team_scores[0]
-	var team_1_score: int = ctf_team_scores[1]
+
 	var current_score: int = ctf_team_scores[scoring_team]
-	
+
 	print("================================")
 	print("CTF SCORE!")
 	print("SCORING TEAM: ", scoring_team)
 	print("SCORING PLAYER: ", scoring_player_name)
 	print("TEAM SCORE: ", current_score, " / ", ctf_points_to_win)
-	print("TEAM 0 SCORE: ", team_0_score)
-	print("TEAM 1 SCORE: ", team_1_score)
+	print("ALL TEAM SCORES: ", ctf_team_scores)
 	print("================================")
-	
+
+	# Send the scoring team and its new score.
 	Fusion.rpc(
 		update_ctf_score_rpc,
-		team_0_score,
-		team_1_score
+		scoring_team,
+		current_score
 	)
-	
+
 	if current_score >= ctf_points_to_win:
 		declare_ctf_winner(
 			scoring_team,
@@ -296,14 +291,20 @@ func declare_ctf_score(scoring_team: int, scoring_player_name: String) -> void:
 
 @rpc("authority", "call_local", "reliable")
 func update_ctf_score_rpc(
-	team_0_score: int,
-	team_1_score: int
+	scoring_team: int,
+	new_score: int
 ) -> void:
-	ctf_team_scores[0] = team_0_score
-	ctf_team_scores[1] = team_1_score
-	
+	ctf_team_scores[scoring_team] = new_score
+
+	print(
+		"CTF SCORE RPC RECEIVED | Team: ",
+		scoring_team,
+		" | Score: ",
+		new_score
+	)
+
 	var flags := get_tree().get_nodes_in_group("CTFFlag")
-	
+
 	for flag in flags:
 		flag.update_ctf_score_display()
 

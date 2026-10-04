@@ -83,7 +83,10 @@ func _process(delta: float) -> void:
 
 					if capture_player.network_capture_progress <= 0.0:
 						capture_player.network_capture_progress = 0.0
-						capture_draining = false
+						# Keep draining mode active.
+						# The player must re-enter the capture area
+						# before progress can start filling again.
+						capture_draining = true
 				else:
 					# Player is inside the capture area.
 					capture_player.network_capture_progress += (
