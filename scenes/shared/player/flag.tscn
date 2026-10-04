@@ -8,6 +8,7 @@
 [ext_resource type="MeshLibrary" uid="uid://dnmr3lmr50evf" path="res://models/shared/player/Flag.vox" id="3_fc0id"]
 [ext_resource type="MeshLibrary" uid="uid://io1akvqilswx" path="res://models/shared/effects/Ring.vox" id="8_kcsm5"]
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="8_qoj0g"]
+[ext_resource type="Shader" uid="uid://cwl27153p04dx" path="res://shaders/progress_ring.gdshader" id="9_kcsm5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_63okl"]
 render_priority = 1
@@ -58,7 +59,7 @@ _surfaces = [{
 radius = 0.75
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4yk0h"]
-size = Vector3(1.5, 1, 1)
+size = Vector3(2, 1, 1.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c64m3"]
 vertex_color_use_as_albedo = true
@@ -95,6 +96,13 @@ stencil_mode = 2
 stencil_flags = 2
 stencil_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 stencil_outline_thickness = 0.073
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_78eq7"]
+render_priority = 0
+shader = ExtResource("9_kcsm5")
+shader_parameter/progress = 0.75
+shader_parameter/empty_color = Color(0.2, 0.2, 0.2, 0.3)
+shader_parameter/filled_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_oapsw"]
 length = 0.001
@@ -231,7 +239,21 @@ script = ExtResource("2_63okl")
 frames = ExtResource("8_kcsm5")
 metadata/_custom_type_script = "uid://3ok6uhdu8yf1"
 
+[node name="CaptureRing" type="MeshInstance3D" parent="." unique_id=1253524004]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0.05)
+transparency = 0.25
+mesh = SubResource("ArrayMesh_ag4r2")
+surface_material_override/0 = SubResource("ShaderMaterial_78eq7")
+script = ExtResource("2_63okl")
+frames = ExtResource("8_kcsm5")
+metadata/_custom_type_script = "uid://3ok6uhdu8yf1"
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=71559145]
 libraries/ = SubResource("AnimationLibrary_4jk52")
 autoplay = &"ring"
 speed_scale = 1.5
+
+[node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="." unique_id=1510850093]
+process_priority = -2147483647
+process_physics_priority = -2147483647

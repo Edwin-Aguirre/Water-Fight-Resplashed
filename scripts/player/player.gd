@@ -171,6 +171,17 @@ var network_carrying_flag: int:
 		call_deferred("update_ctf_flag")
 
 # =========================
+# Networked CTF Capture Progress
+# =========================
+var _network_capture_progress: float = 0.0
+
+var network_capture_progress: float:
+	get:
+		return _network_capture_progress
+	set(value):
+		_network_capture_progress = value
+
+# =========================
 # Ready
 # =========================
 func _ready():

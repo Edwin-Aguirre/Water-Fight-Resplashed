@@ -7,12 +7,23 @@ extends Node3D
 @onready var pickup_area: Area3D = %PickupArea
 @onready var capture_area: Area3D = %CaptureArea
 @onready var ring: MeshInstance3D = %Ring
+@onready var capture_ring: MeshInstance3D = %CaptureRing
 @onready var score_label: Label3D = %ScoreLabel
 
 var can_pickup: bool = true
 var base_parent: Node
 var returning_to_base: bool = false
 var is_carried: bool = false
+
+# =========================
+# Capture Progress
+# =========================
+
+var capture_ring_material: ShaderMaterial
+var capture_player: Player = null
+var capture_draining: bool = false
+
+const CAPTURE_DURATION: float = 5.0
 
 # =========================
 # Dropped Flag Animation
@@ -41,9 +52,63 @@ func _ready() -> void:
 
 	pickup_area.body_entered.connect(_on_pickup_area_body_entered)
 	capture_area.body_entered.connect(_on_capture_area_body_entered)
+	capture_area.body_exited.connect(_on_capture_area_body_exited)
 
 
 func _process(delta: float) -> void:
+	# =========================
+	# Capture Progress
+	# =========================
+
+	# Only the player who has authority over the
+	# capturing player should change the networked value.
+	if capture_player != null:
+		if capture_player.fusion_replicator.has_authority():
+
+			if not is_instance_valid(capture_player):
+				capture_player = null
+				capture_draining = false
+			else:
+				if capture_draining:
+					# Player left the capture area.
+					capture_player.network_capture_progress -= (
+						delta / CAPTURE_DURATION
+					)
+
+					capture_player.network_capture_progress = clamp(
+						capture_player.network_capture_progress,
+						0.0,
+						1.0
+					)
+
+					if capture_player.network_capture_progress <= 0.0:
+						capture_player.network_capture_progress = 0.0
+						capture_draining = false
+				else:
+					# Player is inside the capture area.
+					capture_player.network_capture_progress += (
+						delta / CAPTURE_DURATION
+					)
+
+					capture_player.network_capture_progress = clamp(
+						capture_player.network_capture_progress,
+						0.0,
+						1.0
+					)
+
+					if capture_player.network_capture_progress >= 1.0:
+						complete_capture()
+
+	# =========================
+	# Display Networked Progress
+	# =========================
+
+	update_capture_ring_from_network()
+
+	# =========================
+	# Dropped Flag Animation
+	# =========================
+
 	if not is_dropped:
 		return
 
@@ -59,7 +124,57 @@ func _process(delta: float) -> void:
 	# Gentle Bobbing
 	# =========================
 
-	position.y = dropped_base_y + sin(dropped_time * DROP_BOB_SPEED) * DROP_BOB_HEIGHT
+	position.y = dropped_base_y + sin(
+		dropped_time * DROP_BOB_SPEED
+	) * DROP_BOB_HEIGHT
+
+
+# =========================
+# Display Networked Capture
+# =========================
+
+func update_capture_ring_from_network() -> void:
+	if capture_ring_material == null:
+		return
+
+	var players := get_tree().get_nodes_in_group("Player")
+
+	for player in players:
+		if not player is Player:
+			continue
+
+		# This flag belongs to this player's team.
+		if player.network_icon != team_id:
+			continue
+
+		# Player must be carrying an enemy flag.
+		if player.network_carrying_flag == -1:
+			continue
+
+		if player.network_carrying_flag == team_id:
+			continue
+
+		var progress: float = player.network_capture_progress
+
+		capture_ring_material.set_shader_parameter(
+			"progress",
+			progress
+		)
+
+		# Show the ring while there is capture progress.
+		# Also keep it visible at 0 so it is ready for the
+		# next capture.
+		if not is_carried and not returning_to_base:
+			capture_ring.show()
+
+		return
+
+	# Nobody on this team is currently carrying an enemy flag.
+	if not is_carried and not returning_to_base:
+		capture_ring_material.set_shader_parameter(
+			"progress",
+			0.0
+		)
 
 
 # =========================
@@ -68,6 +183,13 @@ func _process(delta: float) -> void:
 
 func update_appearance() -> void:
 	var data = PlayerData.player_options[team_id]
+
+	# Create a unique material for this flag's capture ring.
+	capture_ring_material = capture_ring.get_active_material(0).duplicate() as ShaderMaterial
+	capture_ring.material_override = capture_ring_material
+
+	capture_ring_material.set_shader_parameter("progress", 0.0)
+	capture_ring_material.set_shader_parameter("filled_color", data["color"])
 
 	var material = ring.get_active_material(0).duplicate() as StandardMaterial3D
 	material.albedo_color = data["color"]
@@ -118,6 +240,7 @@ func _on_pickup_area_body_entered(body: Node3D) -> void:
 
 	if is_carried:
 		score_label.hide()
+		capture_ring.hide()
 		return
 
 	if not body is Player:
@@ -152,13 +275,6 @@ func _on_pickup_area_body_entered(body: Node3D) -> void:
 
 	player.network_carrying_flag = team_id
 
-	print(
-		"FLAG PICKED UP | Player: ",
-		player.network_name,
-		" | Flag Team: ",
-		team_id
-	)
-
 
 # =========================
 # Dropped Flag Animation
@@ -167,7 +283,7 @@ func _on_pickup_area_body_entered(body: Node3D) -> void:
 func start_dropped_animation() -> void:
 	if is_dropped:
 		return
-	
+
 	is_carried = false
 	is_dropped = true
 	ring.show()
@@ -191,9 +307,33 @@ func return_to_base() -> void:
 	is_carried = false
 	ring.hide()
 	score_label.show()
+	capture_ring.show()
 	dropped_time = 0.0
 	can_pickup = false
 	returning_to_base = true
+
+	# Reset capture state.
+	capture_player = null
+	capture_draining = false
+
+	# Reset the networked capture progress.
+	for player in get_tree().get_nodes_in_group("Player"):
+		if not player is Player:
+			continue
+
+		if player.network_icon != team_id:
+			continue
+
+		if player.network_capture_progress != 0.0:
+			if player.fusion_replicator.has_authority():
+				player.network_capture_progress = 0.0
+
+	if capture_ring_material != null:
+		capture_ring_material.set_shader_parameter(
+			"progress",
+			0.0
+		)
+
 	set_capture_area_enabled(false)
 
 	# Reparent after the physics callback has finished.
@@ -252,6 +392,16 @@ func _return_to_base_deferred() -> void:
 	await tween.finished
 
 	returning_to_base = false
+
+	# Reset the visual progress.
+	if capture_ring_material != null:
+		capture_ring_material.set_shader_parameter(
+			"progress",
+			0.0
+		)
+
+	capture_ring.show()
+
 	set_capture_area_enabled(true)
 	can_pickup = true
 
@@ -273,12 +423,16 @@ func set_capture_area_enabled(enabled: bool) -> void:
 	capture_area.set_deferred("monitorable", enabled)
 
 
+# =========================
+# Capture Area
+# =========================
+
 func _on_capture_area_body_entered(body: Node3D) -> void:
 	if not body is Player:
 		return
 
 	var player: Player = body
-	
+
 	if not player.fusion_replicator.has_authority():
 		return
 
@@ -286,7 +440,7 @@ func _on_capture_area_body_entered(body: Node3D) -> void:
 	if player.network_icon != team_id:
 		return
 
-	# Player must be carrying the enemy flag.
+	# Player must be carrying a flag.
 	if player.network_carrying_flag == -1:
 		return
 
@@ -294,33 +448,58 @@ func _on_capture_area_body_entered(body: Node3D) -> void:
 	if is_dropped:
 		return
 
-	# Make sure the flag being carried is actually the enemy flag.
+	# Make sure the carried flag is actually an enemy flag.
 	if player.network_carrying_flag == team_id:
 		return
 
-	print(
-	"================================"
-	)
-	print(
-		"VALID CTF CAPTURE!"
-	)
-	print(
-		"Player: ",
-		player.network_name
-	)
-	print(
-		"Scoring Team: ",
-		team_id
-	)
-	print(
-		"Captured Flag Team: ",
-		player.network_carrying_flag
-	)
-	print(
-		"================================"
-	)
+	# Start or resume capturing.
+	capture_player = player
+	capture_draining = false
+
+
+func _on_capture_area_body_exited(body: Node3D) -> void:
+	if not body is Player:
+		return
+
+	if body != capture_player:
+		return
+
+	# Keep capture_player assigned while draining.
+	# This allows the same networked property to decrease.
+	capture_draining = true
+
+
+# =========================
+# Complete Capture
+# =========================
+
+func complete_capture() -> void:
+	if capture_player == null:
+		return
+
+	var player: Player = capture_player
+
+	# Make sure the player is still valid.
+	if not is_instance_valid(player):
+		capture_player = null
+		capture_draining = false
+		return
+
+	# Make sure the player is still carrying an enemy flag.
+	if player.network_carrying_flag == -1:
+		player.network_capture_progress = 0.0
+		capture_player = null
+		capture_draining = false
+		return
 
 	var captured_flag_team := player.network_carrying_flag
+
+	# Reset the networked capture progress.
+	player.network_capture_progress = 0.0
+
+	# Stop capturing.
+	capture_player = null
+	capture_draining = false
 
 	# Return the captured flag to its own base for everyone.
 	Fusion.rpc(
@@ -330,7 +509,7 @@ func _on_capture_area_body_entered(body: Node3D) -> void:
 
 	# Remove the flag from the player's back.
 	player.network_carrying_flag = -1
-	
+
 	var game_manager := get_tree().get_first_node_in_group("GameManager")
 
 	if game_manager != null:
@@ -338,6 +517,11 @@ func _on_capture_area_body_entered(body: Node3D) -> void:
 			team_id,
 			player.network_name
 		)
+
+
+# =========================
+# Flag Active State
+# =========================
 
 func set_flag_active(active: bool) -> void:
 	if active:
