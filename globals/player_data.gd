@@ -4,43 +4,43 @@ var nickname: String = ""
 var selected_index: int = 0
 var player_options := [
 	{
-		"icon": preload("res://sprites/Red.png"),
+		"icon": preload("uid://juxfms8cuqn2"),
 		"color": Color("#b2434d"),
 	},
 	{
-		"icon": preload("res://sprites/Orange.png"),
+		"icon": preload("uid://bsbmalx1t5s7o"),
 		"color": Color("#ce6442"),
 	},
 	{
-		"icon": preload("res://sprites/Yellow.png"),
+		"icon": preload("uid://ccfh52lu2uur0"),
 		"color": Color("#f3db6f"),
 	},
 	{
-		"icon": preload("res://sprites/Green.png"),
+		"icon": preload("uid://dwjnaoo2ovilg"),
 		"color": Color("#29684a"),
 	},
 	{
-		"icon": preload("res://sprites/Blue.png"),
+		"icon": preload("uid://b7mw051manol4"),
 		"color": Color("#346376"),
 	},
 	{
-		"icon": preload("res://sprites/Purple.png"),
+		"icon": preload("uid://gwn8ldysjfyy"),
 		"color": Color("#944e89"),
 	},
 	{
-		"icon": preload("res://sprites/Pink.png"),
+		"icon": preload("uid://bnhg7t6knkwcu"),
 		"color": Color("#ef93b5"),
 	},
 	{
-		"icon": preload("res://sprites/Cyan.png"),
+		"icon": preload("uid://dkwawqhon0ofl"),
 		"color": Color("#aae3db"),
 	},
 	{
-		"icon": preload("res://sprites/Black.png"),
+		"icon": preload("uid://mk5pgvrdbrlo"),
 		"color": Color("#211d25"),
 	},
 	{
-		"icon": preload("res://sprites/Gray.png"),
+		"icon": preload("uid://cv6xl8vr5cjni"),
 		"color": Color("#7c808b"),
 	},
 ]

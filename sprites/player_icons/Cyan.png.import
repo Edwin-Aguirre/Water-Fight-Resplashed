@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkwawqhon0ofl"
-path="res://.godot/imported/Cyan.png-1c11a338794acc3dd31fe5b56bdca2be.ctex"
+path="res://.godot/imported/Cyan.png-8fe97eb1280735a09f8fb1225d4a6af4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Cyan.png"
-dest_files=["res://.godot/imported/Cyan.png-1c11a338794acc3dd31fe5b56bdca2be.ctex"]
+source_file="res://sprites/player_icons/Cyan.png"
+dest_files=["res://.godot/imported/Cyan.png-8fe97eb1280735a09f8fb1225d4a6af4.ctex"]
 
 [params]
 

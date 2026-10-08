@@ -2,8 +2,9 @@
 
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="1_0hw60"]
 [ext_resource type="Script" uid="uid://bnho1atsq18kb" path="res://scripts/player/player_avatar.gd" id="1_y5fdd"]
-[ext_resource type="Texture2D" uid="uid://b7mw051manol4" path="res://sprites/Blue.png" id="2_y5fdd"]
+[ext_resource type="Texture2D" uid="uid://b7mw051manol4" path="res://sprites/player_icons/Blue.png" id="2_y5fdd"]
 [ext_resource type="Script" uid="uid://jbnxebduapcj" path="res://scripts/ui/button.gd" id="4_5mawj"]
+
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ar1i7"]
 content_margin_left = 4.0

@@ -143,10 +143,11 @@ func _on_body_entered(_body: Node) -> void:
 	splash_scene.thrower = thrower
 	splash_scene.thrower_team = thrower_team
 	
+	splash_scene.scale = splash_size
+
 	get_parent().add_child(splash_scene)
-	
+
 	splash_scene.global_position = global_position
 	splash_scene.get_child(3).emitting = true
-	splash_scene.scale = splash_size
 	
 	call_deferred("queue_free")

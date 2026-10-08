@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://juxfms8cuqn2"
-path="res://.godot/imported/Red.png-193816ab93fbd4db44b886fcec0b8aa9.ctex"
+uid="uid://bsbmalx1t5s7o"
+path="res://.godot/imported/Orange.png-b411e32aec17f41c100f5db1f72f69d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Red.png"
-dest_files=["res://.godot/imported/Red.png-193816ab93fbd4db44b886fcec0b8aa9.ctex"]
+source_file="res://sprites/player_icons/Orange.png"
+dest_files=["res://.godot/imported/Orange.png-b411e32aec17f41c100f5db1f72f69d8.ctex"]
 
 [params]
 

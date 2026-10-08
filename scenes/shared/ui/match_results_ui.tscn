@@ -3,8 +3,9 @@
 [ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_4uhy3"]
 [ext_resource type="Script" uid="uid://dimlaqd2qotvr" path="res://scripts/ui/match_results_ui.gd" id="1_yyr5p"]
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_yyr5p"]
-[ext_resource type="Texture2D" uid="uid://juxfms8cuqn2" path="res://sprites/Red.png" id="4_8qn0e"]
+[ext_resource type="Texture2D" uid="uid://juxfms8cuqn2" path="res://sprites/player_icons/Red.png" id="4_8qn0e"]
 [ext_resource type="Script" uid="uid://jbnxebduapcj" path="res://scripts/ui/button.gd" id="5_lo4e4"]
+
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8qn0e"]
 shader = ExtResource("1_4uhy3")
