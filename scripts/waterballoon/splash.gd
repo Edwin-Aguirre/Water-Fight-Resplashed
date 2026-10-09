@@ -158,13 +158,12 @@ func _on_body_entered(body: Node3D) -> void:
 			body.drop_ctf_flag
 		)
 
+
 	if player_health.health == 0:
-		body.die()
-		print("Player Died")
+		var killer = find_killer_by_icon(thrower_team)
+		body.die(killer)
 
 	remove_mount(body)
-
-	print("Take Damage")
 
 
 # =========================
@@ -173,3 +172,14 @@ func _on_body_entered(body: Node3D) -> void:
 func remove_mount(player: Node3D) -> void:
 	if player.is_on_mount:
 		player.stop_mount()
+
+
+func find_killer_by_icon(icon_index: int) -> Player:
+	if icon_index < 0:
+		return null
+
+	for node in get_tree().get_nodes_in_group("Player"):
+		if node is Player and node.network_icon == icon_index:
+			return node
+
+	return null

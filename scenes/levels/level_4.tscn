@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="6_beuva"]
 [ext_resource type="PackedScene" uid="uid://bsjkgavvsi1co" path="res://scenes/shared/ui/spectator_ui.tscn" id="6_suy3i"]
 [ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="7_05se8"]
+[ext_resource type="PackedScene" uid="uid://dxgreohq2mg7f" path="res://scenes/shared/ui/kill_feed_ui.tscn" id="7_seltb"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="8_12cdj"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="9_r3huh"]
 [ext_resource type="PackedScene" uid="uid://dscvxa0lbufh2" path="res://scenes/shared/powerups/shopping_cart_powerup.tscn" id="10_lc5pf"]
@@ -129,6 +130,8 @@ grow_vertical = 2
 game_manager = NodePath("../../GameManager")
 
 [node name="SpectatorUI" parent="CanvasLayer" unique_id=1479238137 instance=ExtResource("6_suy3i")]
+
+[node name="KillFeedUI" parent="CanvasLayer" unique_id=817320237 instance=ExtResource("7_seltb")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1041504993]
 environment = SubResource("Environment_y0jd0")

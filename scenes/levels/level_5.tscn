@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="5_sfnul"]
 [ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="6_fea5r"]
 [ext_resource type="PackedScene" uid="uid://bsjkgavvsi1co" path="res://scenes/shared/ui/spectator_ui.tscn" id="6_n1pyt"]
+[ext_resource type="PackedScene" uid="uid://dxgreohq2mg7f" path="res://scenes/shared/ui/kill_feed_ui.tscn" id="7_2vq5a"]
 [ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="7_vm1kt"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="8_wnnhf"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="9_ahsud"]
@@ -139,6 +140,8 @@ grow_vertical = 2
 game_manager = NodePath("../../GameManager")
 
 [node name="SpectatorUI" parent="CanvasLayer" unique_id=1479238137 instance=ExtResource("6_n1pyt")]
+
+[node name="KillFeedUI" parent="CanvasLayer" unique_id=817320237 instance=ExtResource("7_2vq5a")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1072182672]
 environment = SubResource("Environment_t4lb3")
@@ -662,7 +665,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=504830221]
-transform = Transform3D(-0.00029293695, 0, -0.99998635, 0, 1, 0, 0.99998635, 0, -0.00029293695, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293692, 0, -0.99998623, 0, 1, 0, 0.99998623, 0, -0.00029293692, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -680,7 +683,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=958990629]
-transform = Transform3D(-0.00029293736, 0, -0.9999877, 0, 1, 0, 0.9999877, 0, -0.00029293736, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293733, 0, -0.9999876, 0, 1, 0, 0.9999876, 0, -0.00029293733, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dxgreohq2mg7f"]
+
+[ext_resource type="Script" uid="uid://ro2gtmmd8xwq" path="res://scripts/ui/kill_feed_ui.gd" id="1_w6rfi"]
+
+[node name="KillFeedUI" type="Control" unique_id=817320237 groups=["KillFeedUI"]]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_w6rfi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=363714911]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -305.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 55.0
+grow_horizontal = 0

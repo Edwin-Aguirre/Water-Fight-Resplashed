@@ -912,12 +912,28 @@ func _on_animation_finished(anim_name: String) -> void:
 # =========================
 # Death
 # =========================
-func die():
+func die(killer: Player = null):
 	if is_dead:
 		return
 
 	is_dead = true
-	Fusion.rpc(death_rpc)
+
+	if killer != null:
+		Fusion.rpc(
+			death_rpc,
+			killer.network_name,
+			killer.network_icon,
+			network_name,
+			network_icon
+		)
+	else:
+		Fusion.rpc(
+			death_rpc,
+			"",
+			-1,
+			network_name,
+			network_icon
+		)
 
 	current_anim = "dead"
 
@@ -967,8 +983,24 @@ func sync_damage_visuals_rpc(current_health: int) -> void:
 # Death RPC
 # =========================
 @rpc("any_peer", "call_local", "reliable")
-func death_rpc() -> void:
+func death_rpc(
+	killer_nickname: String,
+	killer_icon_index: int,
+	victim_nickname: String,
+	victim_icon_index: int
+) -> void:
 	is_dead = true
+
+	if killer_icon_index >= 0:
+		var kill_feed = get_tree().get_first_node_in_group("KillFeedUI")
+
+		if kill_feed != null:
+			kill_feed.add_kill(
+				killer_nickname,
+				killer_icon_index,
+				victim_nickname,
+				victim_icon_index
+			)
 
 	if Fusion.is_master_client():
 		var game_manager := get_tree().get_first_node_in_group("GameManager")
