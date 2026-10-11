@@ -7,6 +7,10 @@ extends MarginContainer
 @onready var fusion_replicator: FusionSharedReplicator = $FusionReplicator
 @onready var host_label: Label = %HostLabel
 
+@onready var preview_character: Node3D = %PlayerCharacter
+@onready var preview_hat: MeshInstance3D = preview_character.get_node("Head/Hat")
+@onready var preview_backpack: MeshInstance3D = preview_character.get_node("Body/Backpack")
+
 var _network_icon: int = 0
 var network_icon: int:
 	get:
@@ -40,6 +44,7 @@ var is_bot: bool:
 
 var bot_data_index: int = -1
 
+
 func _ready() -> void:
 	add_to_group("PlayerAvatar")
 	host_label.hide()
@@ -60,7 +65,8 @@ func _ready() -> void:
 	left_button.pressed.connect(_on_left_button_pressed)
 	right_button.pressed.connect(_on_right_button_pressed)
 
-func update_buttons():
+
+func update_buttons() -> void:
 	if fusion_replicator.has_authority():
 		left_button.show()
 		right_button.show()
@@ -68,57 +74,60 @@ func update_buttons():
 		left_button.hide()
 		right_button.hide()
 
-func update_icon():
-	var data = PlayerData.player_options[network_icon]
-	player_icon.texture = data["icon"]
 
-func update_host_label():
-	# If this avatar belongs to the host AND it is not my local avatar -> show it!
+func update_icon() -> void:
+	if not is_node_ready():
+		return
+	
+	preview_hat.current_frame = network_icon
+	preview_backpack.current_frame = network_icon
+
+func update_host_label() -> void:
 	if is_host and not fusion_replicator.has_authority():
 		host_label.show()
 	else:
 		host_label.hide()
 
+
 func _on_player_left(_peer_id: int, _is_inactive: bool = false) -> void:
-	# If the host leaves, Photon auto-assigns a new one. 
-	# If that happens to be us, tell everyone!
 	if fusion_replicator.has_authority():
 		is_host = Fusion.is_master_client()
 
-func _on_left_button_pressed():
+
+func _on_left_button_pressed() -> void:
 	var new_icon = network_icon - 1
-	
+
 	if new_icon < 0:
 		new_icon = PlayerData.player_options.size() - 1
-	
+
 	network_icon = new_icon
-	
+
 	if is_bot:
 		BotData.bots[bot_data_index]["selected_index"] = new_icon
 	else:
 		PlayerData.selected_index = new_icon
-	
+
 	_update_lobby_start_button()
 
 
-func _on_right_button_pressed():
+func _on_right_button_pressed() -> void:
 	var new_icon = network_icon + 1
-	
+
 	if new_icon >= PlayerData.player_options.size():
 		new_icon = 0
-	
+
 	network_icon = new_icon
-	
+
 	if is_bot:
 		BotData.bots[bot_data_index]["selected_index"] = new_icon
 	else:
 		PlayerData.selected_index = new_icon
-	
+
 	_update_lobby_start_button()
 
 
-func _update_lobby_start_button():
+func _update_lobby_start_button() -> void:
 	var lobby = get_tree().get_first_node_in_group("Lobby")
-	
+
 	if lobby != null and lobby.has_method("update_start_game_button"):
 		lobby.update_start_game_button()

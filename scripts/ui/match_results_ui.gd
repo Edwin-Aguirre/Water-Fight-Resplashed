@@ -9,6 +9,10 @@ extends Control
 @onready var return_lobby_button: Button = %ReturnLobbyButton
 
 
+@onready var preview_character: Node3D = %PlayerCharacter
+@onready var preview_hat: MeshInstance3D = preview_character.get_node("Head/Hat")
+@onready var preview_backpack: MeshInstance3D = preview_character.get_node("Body/Backpack")
+
 func _ready() -> void:
 	return_lobby_button.pressed.connect(_on_return_lobby_pressed)
 	hide()
@@ -24,21 +28,20 @@ func show_result(
 		result_label.text = "YOU WIN!"
 	else:
 		result_label.text = "YOU LOSE!"
-	
+
 	if is_team_match:
 		winner_label.text = _get_team_name(winner_icon_index) + " Wins!"
 	else:
 		winner_label.text = winner_name + " Wins!"
-	
-	if winner_icon_index >= 0 and winner_icon_index < PlayerData.player_options.size():
-		winner_icon.texture = PlayerData.player_options[winner_icon_index]["icon"]
-	
+
+	_update_winner_preview(winner_icon_index)
+
 	show()
-	
+
 	scale = Vector2.ZERO
-	
+
 	var tween := create_tween()
-	
+
 	tween.tween_property(
 		self,
 		"scale",
@@ -46,6 +49,15 @@ func show_result(
 		0.4
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
+
+func _update_winner_preview(icon_index: int) -> void:
+	if icon_index < 0 or icon_index >= PlayerData.player_options.size():
+		push_warning("MatchResultsUI: Invalid winner icon index.")
+		return
+
+	# Match the winner's selected hat and backpack.
+	preview_hat.current_frame = icon_index
+	preview_backpack.current_frame = icon_index
 
 func _get_team_name(team_index: int) -> String:
 	match team_index:
@@ -69,7 +81,7 @@ func _get_team_name(team_index: int) -> String:
 			return "Team Black"
 		9:
 			return "Team Gray"
-	
+
 	return "Team"
 
 
@@ -77,5 +89,5 @@ func _on_return_lobby_pressed() -> void:
 	if game_manager == null:
 		push_error("MatchResultsUI: GameManager is not assigned!")
 		return
-	
+
 	game_manager.return_to_lobby()
