@@ -26,8 +26,16 @@ func _start_tween(target_scale: Vector2, duration: float) -> void:
 func _on_mouse_entered() -> void:
 	_start_tween(hover_scale, 0.1)
 
+	var subviewport: SubViewport = get_node_or_null("SubViewport") 
+	if subviewport:
+		subviewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+
 func _on_mouse_exited() -> void:
 	_start_tween(default_scale, 0.1)
+
+	var subviewport: SubViewport = get_node_or_null("SubViewport") 
+	if subviewport:
+		subviewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func _on_button_down() -> void:
 	# Shrink quickly when pressed down
