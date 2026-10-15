@@ -114,9 +114,11 @@ func _update_selected_button() -> void:
 
 		if is_selected:
 			button.disabled = false
+			button.modulate.a = 1.0
 			button._on_mouse_entered()
 		else:
 			button.disabled = true
+			button.modulate.a = 0.5
 			button._on_mouse_exited()
 
 	var lobby = owner

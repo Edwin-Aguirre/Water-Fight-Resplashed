@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ralujlr2gysm" path="res://scenes/level_preview/level_2_preview.tscn" id="7_by8lx"]
 [ext_resource type="Script" uid="uid://c4o831v11di7b" path="res://scripts/ui/levels_panel.gd" id="7_gb4he"]
 [ext_resource type="PackedScene" uid="uid://dfcoyvfhbrbb" path="res://scenes/level_preview/level_3_preview.tscn" id="8_l7iwj"]
+[ext_resource type="Shader" uid="uid://bm6qhfugh1g5h" path="res://shaders/round_corners.gdshader" id="8_wfw4p"]
 [ext_resource type="PackedScene" uid="uid://5x3nqvsiubey" path="res://scenes/level_preview/level_4_preview.tscn" id="9_fbk4j"]
 [ext_resource type="PackedScene" uid="uid://brak675w7c6c4" path="res://scenes/level_preview/level_5_preview.tscn" id="10_eloen"]
 [ext_resource type="PackedScene" uid="uid://cmjsrv0q2bryw" path="res://scenes/level_preview/level_6_preview.tscn" id="12_ditmt"]
@@ -359,12 +360,12 @@ content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.12941177, 0.11372549, 0.14509805, 0.78431374)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+bg_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
 shadow_size = 2
 shadow_offset = Vector2(0, 4)
 anti_aliasing_size = 0.5
@@ -375,11 +376,11 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 5
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
 shadow_size = 2
 shadow_offset = Vector2(0, 4)
 anti_aliasing_size = 0.5
@@ -403,9 +404,27 @@ shadow_size = 2
 shadow_offset = Vector2(0, 4)
 anti_aliasing_size = 0.5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfw4p"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+
 [sub_resource type="ButtonGroup" id="ButtonGroup_otupm"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_otupm"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wi5tg"]
+shader = ExtResource("8_wfw4p")
+shader_parameter/rect_size = Vector2(250, 250)
+shader_parameter/corner_radius = 20.0
+shader_parameter/antialiasing = 1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7waqd"]
 viewport_path = NodePath("Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level1Button/SubViewport")
 
 [sub_resource type="LabelSettings" id="LabelSettings_otupm"]
@@ -414,19 +433,19 @@ font_size = 17
 outline_size = 13
 outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_qe0e8"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_wfw4p"]
 viewport_path = NodePath("Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level2Button/SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_wbwnr"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_8brka"]
 viewport_path = NodePath("Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level3Button/SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_7iahd"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_qoojq"]
 viewport_path = NodePath("Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level4Button/SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_bfhqx"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_uhx4n"]
 viewport_path = NodePath("Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level5Button/SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_sdqcg"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_by8lx"]
 viewport_path = NodePath("Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level6Button/SubViewport")
 
 [node name="ConnectToServer" type="Control" unique_id=1729232623]
@@ -910,11 +929,23 @@ mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qe0e8")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wfw4p")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_otupm")
-icon = SubResource("ViewportTexture_otupm")
-expand_icon = true
 script = ExtResource("5_by8lx")
+
+[node name="LevelPreview" type="TextureRect" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level1Button" unique_id=458161222]
+material = SubResource("ShaderMaterial_wi5tg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.97, 0.97)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("ViewportTexture_7waqd")
+expand_mode = 1
 
 [node name="SubViewport" type="SubViewport" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level1Button" unique_id=2055776038]
 own_world_3d = true
@@ -962,11 +993,23 @@ mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qe0e8")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wfw4p")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_otupm")
-icon = SubResource("ViewportTexture_qe0e8")
-expand_icon = true
 script = ExtResource("5_by8lx")
+
+[node name="LevelPreview" type="TextureRect" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level2Button" unique_id=624744096]
+material = SubResource("ShaderMaterial_wi5tg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.97, 0.97)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("ViewportTexture_wfw4p")
+expand_mode = 1
 
 [node name="SubViewport" type="SubViewport" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level2Button" unique_id=1672628238]
 own_world_3d = true
@@ -1014,11 +1057,23 @@ mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qe0e8")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wfw4p")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_otupm")
-icon = SubResource("ViewportTexture_wbwnr")
-expand_icon = true
 script = ExtResource("5_by8lx")
+
+[node name="LevelPreview" type="TextureRect" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level3Button" unique_id=1201588340]
+material = SubResource("ShaderMaterial_wi5tg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.97, 0.97)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("ViewportTexture_8brka")
+expand_mode = 1
 
 [node name="SubViewport" type="SubViewport" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level3Button" unique_id=1839956918]
 own_world_3d = true
@@ -1066,11 +1121,23 @@ mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qe0e8")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wfw4p")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_otupm")
-icon = SubResource("ViewportTexture_7iahd")
-expand_icon = true
 script = ExtResource("5_by8lx")
+
+[node name="LevelPreview" type="TextureRect" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level4Button" unique_id=1937967923]
+material = SubResource("ShaderMaterial_wi5tg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.97, 0.97)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("ViewportTexture_qoojq")
+expand_mode = 1
 
 [node name="SubViewport" type="SubViewport" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level4Button" unique_id=1766420585]
 own_world_3d = true
@@ -1118,11 +1185,23 @@ mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qe0e8")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wfw4p")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_otupm")
-icon = SubResource("ViewportTexture_bfhqx")
-expand_icon = true
 script = ExtResource("5_by8lx")
+
+[node name="LevelPreview" type="TextureRect" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level5Button" unique_id=1143121057]
+material = SubResource("ShaderMaterial_wi5tg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.97, 0.97)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("ViewportTexture_uhx4n")
+expand_mode = 1
 
 [node name="SubViewport" type="SubViewport" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level5Button" unique_id=687306821]
 own_world_3d = true
@@ -1170,11 +1249,23 @@ mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qe0e8")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_wfw4p")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_otupm")
-icon = SubResource("ViewportTexture_sdqcg")
-expand_icon = true
 script = ExtResource("5_by8lx")
+
+[node name="LevelPreview" type="TextureRect" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level6Button" unique_id=1798379932]
+material = SubResource("ShaderMaterial_wi5tg")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.97, 0.97)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("ViewportTexture_by8lx")
+expand_mode = 1
 
 [node name="SubViewport" type="SubViewport" parent="Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level6Button" unique_id=1457667705]
 own_world_3d = true
