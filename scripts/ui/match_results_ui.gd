@@ -91,3 +91,4 @@ func _on_return_lobby_pressed() -> void:
 		return
 
 	game_manager.return_to_lobby()
+	AudioManager.stop_level_music()

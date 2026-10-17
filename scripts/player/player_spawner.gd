@@ -7,6 +7,7 @@ const PLAYER = preload("uid://cy7fctg1ku030")
 
 
 func _ready() -> void:
+	play_level_gameplay_music()
 	var lobbies = get_tree().get_nodes_in_group("Lobby")
 
 	for lobby in lobbies:
@@ -571,3 +572,22 @@ func get_expected_player_count() -> int:
 	)
 
 	return human_count + bot_count
+
+func play_level_gameplay_music() -> void:
+	var scene_name := scene_file_path.get_file().get_basename()
+
+	match scene_name:
+		"level_1":
+			AudioManager.play_music(AudioManager.LEVEL1)
+		"level_2":
+			AudioManager.play_music(AudioManager.LEVEL2)
+		"level_3":
+			AudioManager.play_music(AudioManager.LEVEL3)
+		"level_4":
+			AudioManager.play_music(AudioManager.LEVEL4)
+		"level_5":
+			AudioManager.play_music(AudioManager.LEVEL5)
+		"level_6":
+			AudioManager.play_music(AudioManager.LEVEL6)
+		_:
+			print("Gameplay music skipped for scene: ", scene_name)

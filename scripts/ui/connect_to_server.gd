@@ -68,6 +68,7 @@ func _ready() -> void:
 	nickname_input.text = PlayerData.nickname
 	
 	start_game_button.disabled = true
+	AudioManager.play_music(AudioManager.LOBBY)
 
 
 func _setup_game_mode_option_button() -> void:
@@ -722,6 +723,8 @@ func _select_level(level: PackedScene):
 func _on_change_level():
 	lobby_panel.hide()
 	levels_panel.show()
+	levels_panel._update_selected_button()
+	AudioManager.pause_music(AudioManager.LOBBY)
 
 
 func _on_load_level():
@@ -740,11 +743,15 @@ func _on_load_level():
 	
 	Fusion.load_scene(level_to_load)
 	Fusion.get_room().open = false
+	AudioManager.stop_level_music()
 
 
 func _on_back_to_lobby():
 	lobby_panel.show()
 	levels_panel.hide()
+	
+	AudioManager.stop_level_music()
+	AudioManager.resume_music(AudioManager.LOBBY)
 
 
 func _on_connection_failed(error: String) -> void:

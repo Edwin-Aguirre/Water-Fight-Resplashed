@@ -28,7 +28,6 @@ func _ready() -> void:
 	previous_button.pressed.connect(_on_previous_pressed)
 	next_button.pressed.connect(_on_next_pressed)
 
-	_update_selected_button()
 	_set_initial_card_positions()
 
 func _set_initial_card_positions() -> void:
@@ -127,13 +126,19 @@ func _update_selected_button() -> void:
 		match selected_level:
 			0:
 				lobby._select_level(lobby.LEVEL_1)
+				AudioManager.play_level_music(AudioManager.LEVEL1)
 			1:
 				lobby._select_level(lobby.LEVEL_2)
+				AudioManager.play_level_music(AudioManager.LEVEL2)
 			2:
 				lobby._select_level(lobby.LEVEL_3)
+				AudioManager.play_level_music(AudioManager.LEVEL3)
 			3:
 				lobby._select_level(lobby.LEVEL_4)
+				AudioManager.play_level_music(AudioManager.LEVEL4)
 			4:
 				lobby._select_level(lobby.LEVEL_5)
+				AudioManager.play_level_music(AudioManager.LEVEL5)
 			5:
 				lobby._select_level(lobby.LEVEL_6)
+				AudioManager.play_level_music(AudioManager.LEVEL6)
