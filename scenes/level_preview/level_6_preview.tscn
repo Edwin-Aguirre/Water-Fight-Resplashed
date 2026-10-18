@@ -165,76 +165,76 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="TrafficCones" type="Node3D" parent="." unique_id=392194092]
 
-[node name="TrafficCone" parent="TrafficCones" unique_id=1104132567 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone" parent="TrafficCones" unique_id=1104132567 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, 3)
 particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
 
-[node name="TrafficCone13" parent="TrafficCones" unique_id=643582203 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone13" parent="TrafficCones" unique_id=643582203 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, 3)
 particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
 
-[node name="TrafficCone4" parent="TrafficCones" unique_id=211893963 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone4" parent="TrafficCones" unique_id=211893963 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 7)
 particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
 
-[node name="TrafficCone9" parent="TrafficCones" unique_id=488823076 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone9" parent="TrafficCones" unique_id=488823076 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, -3)
 particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
 
-[node name="TrafficCone11" parent="TrafficCones" unique_id=542717069 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone11" parent="TrafficCones" unique_id=542717069 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, -3)
 particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
 
-[node name="TrafficCone16" parent="TrafficCones" unique_id=1557695857 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone16" parent="TrafficCones" unique_id=1557695857 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, -7)
 particle_color = Color(0.80784315, 0.39215687, 0.25882354, 1)
 
-[node name="TrafficCone2" parent="TrafficCones" unique_id=670638563 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone2" parent="TrafficCones" unique_id=670638563 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.6, 7)
 model_type = 1
 particle_color = Color(0.90588236, 0.5647059, 0.33333334, 1)
 
-[node name="TrafficCone7" parent="TrafficCones" unique_id=861710658 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone7" parent="TrafficCones" unique_id=861710658 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, 3)
 model_type = 1
 particle_color = Color(0.90588236, 0.5647059, 0.33333334, 1)
 
-[node name="TrafficCone10" parent="TrafficCones" unique_id=784713366 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone10" parent="TrafficCones" unique_id=784713366 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, 0)
 model_type = 1
 particle_color = Color(0.90588236, 0.5647059, 0.33333334, 1)
 
-[node name="TrafficCone5" parent="TrafficCones" unique_id=1577517729 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone5" parent="TrafficCones" unique_id=1577517729 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.6, -3)
 model_type = 1
 particle_color = Color(0.90588236, 0.5647059, 0.33333334, 1)
 
-[node name="TrafficCone14" parent="TrafficCones" unique_id=608817691 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone14" parent="TrafficCones" unique_id=608817691 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, -7)
 model_type = 1
 particle_color = Color(0.90588236, 0.5647059, 0.33333334, 1)
 
-[node name="TrafficCone3" parent="TrafficCones" unique_id=1690848168 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone3" parent="TrafficCones" unique_id=1690848168 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.6, 7)
 model_type = 2
 particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
 
-[node name="TrafficCone8" parent="TrafficCones" unique_id=1078505308 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone8" parent="TrafficCones" unique_id=1078505308 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, 3)
 model_type = 2
 particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
 
-[node name="TrafficCone12" parent="TrafficCones" unique_id=1458560481 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone12" parent="TrafficCones" unique_id=1458560481 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.6, 0)
 model_type = 2
 particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
 
-[node name="TrafficCone15" parent="TrafficCones" unique_id=717275091 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone15" parent="TrafficCones" unique_id=717275091 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.6, -3)
 model_type = 2
 particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
 
-[node name="TrafficCone6" parent="TrafficCones" unique_id=927836033 groups=["destructible"] instance=ExtResource("5_hmwlj")]
+[node name="TrafficCone6" parent="TrafficCones" unique_id=927836033 instance=ExtResource("5_hmwlj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -7)
 model_type = 2
 particle_color = Color(0.8980392, 0.34509805, 0.34509805, 1)
