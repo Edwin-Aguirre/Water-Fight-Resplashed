@@ -41,64 +41,65 @@ shader_parameter/enable_fade = false
 shader_parameter/fade_progress = 1.0
 
 [node name="KillFeedEntry" type="Panel" unique_id=1155393528]
+texture_filter = 1
 material = SubResource("ShaderMaterial_p3wel")
 custom_minimum_size = Vector2(300, 50)
 offset_right = 300.0
 offset_bottom = 50.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_a3mn6")
 script = ExtResource("2_wjilq")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2004570667]
-custom_minimum_size = Vector2(50, 0)
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2132966230]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = 14.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=2132966230]
-layout_mode = 2
-
-[node name="KillerName" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1251906011]
+[node name="KillerName" type="Label" parent="HBoxContainer" unique_id=1251906011]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 text = "Player 1"
 label_settings = SubResource("LabelSettings_yen1t")
 horizontal_alignment = 1
 
-[node name="KillerIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1481777713]
+[node name="KillerIcon" type="TextureRect" parent="HBoxContainer" unique_id=1481777713]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_ac43n")
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-size_flags_horizontal = 3
 texture = ExtResource("4_6iv3a")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="KillAction" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1176074040]
+[node name="KillAction" type="TextureRect" parent="HBoxContainer" unique_id=1176074040]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_ac43n")
-custom_minimum_size = Vector2(32, 0)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("5_w15du")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="VictimIcon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=426771865]
+[node name="VictimIcon" type="TextureRect" parent="HBoxContainer" unique_id=426771865]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_ac43n")
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-size_flags_horizontal = 3
 texture = ExtResource("4_6iv3a")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="VictimName" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1459853448]
+[node name="VictimName" type="Label" parent="HBoxContainer" unique_id=1459853448]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 text = "Player 2"
 label_settings = SubResource("LabelSettings_yen1t")
 horizontal_alignment = 1

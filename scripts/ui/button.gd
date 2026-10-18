@@ -25,6 +25,7 @@ func _start_tween(target_scale: Vector2, duration: float) -> void:
 
 func _on_mouse_entered() -> void:
 	_start_tween(hover_scale, 0.1)
+	AudioManager.play_sfx(AudioManager.BUTTON_HOVER)
 
 	var subviewport: SubViewport = get_node_or_null("SubViewport") 
 	if subviewport:
@@ -40,6 +41,7 @@ func _on_mouse_exited() -> void:
 func _on_button_down() -> void:
 	# Shrink quickly when pressed down
 	_start_tween(click_scale, 0.05)
+	AudioManager.play_sfx(AudioManager.BUTTON_CLICK)
 
 func _on_button_up() -> void:
 	# Check if the mouse is still over the button when released

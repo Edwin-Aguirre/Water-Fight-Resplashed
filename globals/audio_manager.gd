@@ -24,6 +24,8 @@ const DIE = preload("uid://qcek51iq7f6w")
 const MOUNT_EXPLOSION = preload("uid://baxkfgrms0dc4")
 const FLAG = preload("uid://c3esxvl06peks")
 const FLAG_CAPTURE = preload("uid://bxsito67qys4l")
+const BUTTON_CLICK = preload("uid://brp7i45p8bmm")
+const BUTTON_HOVER = preload("uid://dd0orbxdu63qo")
 
 # =========================
 # Audio Players
