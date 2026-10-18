@@ -25,6 +25,7 @@ func _ready() -> void:
 # =========================
 func take_damage() -> void:
 	show_hearts()
+	AudioManager.play_sfx(AudioManager.HURT)
 
 	if health <= 0:
 		return

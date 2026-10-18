@@ -139,6 +139,7 @@ func _on_body_entered(_body: Node) -> void:
 	# Create splash
 	# =========================
 	var splash_scene = splash.instantiate()
+	AudioManager.play_sfx(AudioManager.SPLASH)
 	
 	splash_scene.thrower = thrower
 	splash_scene.thrower_team = thrower_team

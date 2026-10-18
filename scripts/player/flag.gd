@@ -277,6 +277,7 @@ func _on_pickup_area_body_entered(body: Node3D) -> void:
 		return
 
 	player.network_carrying_flag = team_id
+	AudioManager.play_sfx(AudioManager.FLAG)
 
 
 # =========================
@@ -481,6 +482,7 @@ func complete_capture() -> void:
 		return
 
 	var player: Player = capture_player
+	AudioManager.play_sfx(AudioManager.FLAG_CAPTURE)
 
 	# Make sure the player is still valid.
 	if not is_instance_valid(player):

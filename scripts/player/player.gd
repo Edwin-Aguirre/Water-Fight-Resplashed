@@ -946,6 +946,7 @@ func die(killer: Player = null):
 			camera_pivot.start_spectating()
 
 	var particles = player_character.get_node("ParticleExplosion")
+	AudioManager.play_sfx(AudioManager.DIE)
 
 	await get_tree().create_timer(1.5).timeout
 

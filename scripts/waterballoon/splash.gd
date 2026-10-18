@@ -172,6 +172,7 @@ func _on_body_entered(body: Node3D) -> void:
 func remove_mount(player: Node3D) -> void:
 	if player.is_on_mount:
 		player.stop_mount()
+		AudioManager.play_sfx(AudioManager.MOUNT_EXPLOSION)
 
 
 func find_killer_by_icon(icon_index: int) -> Player:

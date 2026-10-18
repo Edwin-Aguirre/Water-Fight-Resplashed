@@ -62,3 +62,4 @@ func spawn_powerup(powerup_index: int) -> void:
 
 func destroy_object() -> void:
 	Fusion.rpc(destroy)
+	AudioManager.play_sfx(AudioManager.DESTROY)

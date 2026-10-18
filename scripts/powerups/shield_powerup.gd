@@ -10,6 +10,7 @@ func apply():
 	var tween = create_tween()
 	tween.tween_property(shield, "scale", Vector3(1.5, 1.5, 1.5), 0.2) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	AudioManager.play_sfx(AudioManager.SHIELD)
 
 
 func remove():

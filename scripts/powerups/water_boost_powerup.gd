@@ -4,6 +4,7 @@ extends PowerUpEffect
 
 func apply():
 	player.splash_size_bonus += extra_amount
+	AudioManager.play_sfx(AudioManager.WATERBOTTLE)
 
 func remove():
 	pass

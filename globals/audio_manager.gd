@@ -8,6 +8,23 @@ const LEVEL4 = preload("uid://dxn538stro8ge")
 const LEVEL5 = preload("uid://bvyb2tbxjadoy")
 const LEVEL6 = preload("uid://lmxy8ycl2pn2")
 
+const DESTROY = preload("uid://dua2ee2cc7mtn")
+const DUMBELL = preload("uid://ch0hp538ds3qb")
+const HEART = preload("uid://cb2v658fif5lj")
+const SHIELD = preload("uid://cxm72h314mao6")
+const SHOES = preload("uid://ph0v24hkt7i3")
+const WATERBALLOON = preload("uid://c6gikadm1yqpb")
+const WATERBOTTLE = preload("uid://dn3t84eepnbe1")
+const SPLASH = preload("uid://d3tejsliwcrmv")
+const CAR = preload("uid://cm4jrgf6sxxym")
+const SNAIL = preload("uid://vllbhgpue6le")
+const SHOPPINGCART = preload("uid://0ha1dl1mh61e")
+const HURT = preload("uid://cptxobew5eqro")
+const DIE = preload("uid://qcek51iq7f6w")
+const MOUNT_EXPLOSION = preload("uid://baxkfgrms0dc4")
+const FLAG = preload("uid://c3esxvl06peks")
+const FLAG_CAPTURE = preload("uid://bxsito67qys4l")
+
 # =========================
 # Audio Players
 # =========================
@@ -221,6 +238,7 @@ func play_sfx(stream: AudioStream) -> void:
 
 	for player in sfx_players:
 		if not player.playing:
+			player.pitch_scale = randf_range(0.9, 1.1)
 			player.stream = stream
 			player.play()
 			return

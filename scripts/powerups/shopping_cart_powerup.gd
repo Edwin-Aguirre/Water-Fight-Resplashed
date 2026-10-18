@@ -4,6 +4,7 @@ func apply():
 	var mount_node = player.player_character.get_node("Mount")
 	
 	player.start_mount()
+	AudioManager.play_sfx(AudioManager.SHOPPINGCART)
 	
 	player.move_speed = player.base_move_speed * 1.5
 	player.acceleration = player.base_acceleration * 1.5

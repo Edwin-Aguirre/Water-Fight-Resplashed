@@ -4,6 +4,7 @@ extends PowerUpEffect
 
 func apply():
 	player.extra_projectiles += extra_amount
+	AudioManager.play_sfx(AudioManager.WATERBALLOON)
 
 func remove():
 	pass
