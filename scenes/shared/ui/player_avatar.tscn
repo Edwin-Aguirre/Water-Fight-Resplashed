@@ -251,7 +251,7 @@ shadow_offset = Vector2(0, 2)
 anti_aliasing_size = 0.5
 
 [sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_y5fdd"]
-property_count = 3
+property_count = 4
 properties/0/path = NodePath(".:network_icon")
 properties/0/max_array_capacity = 0
 properties/0/interface_tag = ""
@@ -261,6 +261,9 @@ properties/1/interface_tag = ""
 properties/2/path = NodePath(":is_host")
 properties/2/max_array_capacity = 0
 properties/2/interface_tag = ""
+properties/3/path = NodePath(".:is_bot")
+properties/3/max_array_capacity = 0
+properties/3/interface_tag = ""
 
 [node name="PlayerAvatar" type="MarginContainer" unique_id=1817188205]
 offset_right = 190.0

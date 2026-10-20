@@ -50,6 +50,7 @@ func _ready() -> void:
 	host_label.hide()
 
 	Fusion.player_left.connect(_on_player_left)
+	fusion_replicator.authority_changed.connect(_on_authority_changed)
 
 	if fusion_replicator.has_authority():
 		is_host = Fusion.is_master_client()
@@ -61,10 +62,17 @@ func _ready() -> void:
 
 	if Fusion.is_in_room():
 		nickname_label.show()
+		UIPopTween.pop_in(self)
 
 	left_button.pressed.connect(_on_left_button_pressed)
 	right_button.pressed.connect(_on_right_button_pressed)
 
+func _on_authority_changed(_has_authority: bool) -> void:
+	update_buttons()
+
+@rpc("any_peer", "call_local", "reliable")
+func play_leave_animation() -> void:
+	UIPopTween.pop_out(self)
 
 func update_buttons() -> void:
 	if fusion_replicator.has_authority():
@@ -81,6 +89,7 @@ func update_icon() -> void:
 	
 	preview_hat.current_frame = network_icon
 	preview_backpack.current_frame = network_icon
+	UIPopTween.pop_in(player_icon)
 
 func update_host_label() -> void:
 	if is_host and not fusion_replicator.has_authority():
@@ -90,6 +99,17 @@ func update_host_label() -> void:
 
 
 func _on_player_left(_peer_id: int, _is_inactive: bool = false) -> void:
+	await get_tree().process_frame
+
+	# The new host should claim existing bots.
+	if Fusion.is_master_client() and is_bot:
+		if not fusion_replicator.has_authority():
+			fusion_replicator.want_authority(true)
+
+	# Update the buttons based on actual authority.
+	update_buttons()
+
+	# Update the host label for this player's own avatar.
 	if fusion_replicator.has_authority():
 		is_host = Fusion.is_master_client()
 
@@ -102,10 +122,7 @@ func _on_left_button_pressed() -> void:
 
 	network_icon = new_icon
 
-	if is_bot:
-		BotData.bots[bot_data_index]["selected_index"] = new_icon
-	else:
-		PlayerData.selected_index = new_icon
+	_save_selected_icon(new_icon)
 
 	_update_lobby_start_button()
 
@@ -118,10 +135,7 @@ func _on_right_button_pressed() -> void:
 
 	network_icon = new_icon
 
-	if is_bot:
-		BotData.bots[bot_data_index]["selected_index"] = new_icon
-	else:
-		PlayerData.selected_index = new_icon
+	_save_selected_icon(new_icon)
 
 	_update_lobby_start_button()
 
@@ -131,3 +145,57 @@ func _update_lobby_start_button() -> void:
 
 	if lobby != null and lobby.has_method("update_start_game_button"):
 		lobby.update_start_game_button()
+
+
+func _save_selected_icon(new_icon: int) -> void:
+	if not is_bot:
+		PlayerData.selected_index = new_icon
+		return
+
+	# Check whether this bot's current data index is valid.
+	var index := bot_data_index
+
+	if (
+		index < 0
+		or index >= BotData.bots.size()
+		or BotData.bots[index].get("nickname", "") != network_name
+	):
+		# Rebuild the local bot data if the index is missing or outdated.
+		_rebuild_bot_data()
+		index = bot_data_index
+
+	if index >= 0 and index < BotData.bots.size():
+		BotData.bots[index]["selected_index"] = new_icon
+	else:
+		push_warning(
+			"Could not find BotData entry for: " + network_name
+		)
+
+
+func _rebuild_bot_data() -> void:
+	var bot_avatars: Array = []
+
+	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
+		if not is_instance_valid(avatar):
+			continue
+
+		if avatar.is_queued_for_deletion() or not avatar.is_bot:
+			continue
+
+		bot_avatars.append(avatar)
+
+	# Keep bot indices in a consistent order.
+	bot_avatars.sort_custom(
+		func(a, b):
+			return a.network_name < b.network_name
+	)
+
+	BotData.bots.clear()
+
+	for avatar in bot_avatars:
+		avatar.bot_data_index = BotData.bots.size()
+
+		BotData.bots.append({
+			"nickname": avatar.network_name,
+			"selected_index": avatar.network_icon
+		})

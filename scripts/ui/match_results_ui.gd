@@ -36,18 +36,7 @@ func show_result(
 
 	_update_winner_preview(winner_icon_index)
 
-	show()
-
-	scale = Vector2.ZERO
-
-	var tween := create_tween()
-
-	tween.tween_property(
-		self,
-		"scale",
-		Vector2.ONE,
-		0.4
-	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	UIPopTween.pop_in(self)
 
 
 func _update_winner_preview(icon_index: int) -> void:

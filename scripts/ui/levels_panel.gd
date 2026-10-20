@@ -115,6 +115,7 @@ func _update_selected_button() -> void:
 			button.disabled = false
 			button.modulate.a = 1.0
 			button._on_mouse_entered()
+			UIPopTween.pop_in(button)
 		else:
 			button.disabled = true
 			button.modulate.a = 0.5

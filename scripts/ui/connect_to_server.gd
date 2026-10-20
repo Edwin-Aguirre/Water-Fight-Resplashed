@@ -37,6 +37,7 @@ var default_status_font_size: int = 25
 static var _error: String
 
 var selected_game_mode: int = 0
+var _returning_to_create_player := false
 
 
 func _ready() -> void:
@@ -220,7 +221,18 @@ func _on_remove_bot_pressed() -> void:
 
 	var bot_avatar = bot_avatars[bot_avatars.size() - 1]
 
-	player_avatar_spawner.despawn(bot_avatar)
+	# Send the exit animation to every client through Fusion.
+	Fusion.rpc(bot_avatar.play_leave_animation)
+
+	# Allow time for the animation and network delivery.
+	await get_tree().create_timer(
+		UIPopTween.POP_OUT_DURATION
+	).timeout
+
+	# Despawn only after the animation has had time to play.
+	if is_instance_valid(bot_avatar):
+		player_avatar_spawner.despawn(bot_avatar)
+
 	BotData.bots.pop_back()
 
 	var bot_count: int = room.custom_properties.get("bot_count", 0)
@@ -261,8 +273,9 @@ func _on_connected_to_server():
 func _on_room_joined():
 	BotData.bots.clear()
 	
-	create_player_panel.hide()
-	lobby_panel.show()
+	# Animate the transition from the connection panel to the lobby.
+	UIPopTween.pop_out(create_player_panel)
+	UIPopTween.pop_in(lobby_panel)
 	
 	my_avatar = player_avatar_spawner.spawn()
 
@@ -702,16 +715,35 @@ func _on_disconnect_from_server():
 		starter_player_avatar.network_icon = my_avatar.network_icon
 	
 	if is_instance_valid(my_avatar):
-		player_avatar_spawner.despawn(my_avatar)
+		# Tell every client to animate my avatar leaving.
+		my_avatar.rpc("play_leave_animation")
+
+		# Wait for the animation to finish.
+		await get_tree().create_timer(
+			UIPopTween.POP_OUT_DURATION
+		).timeout
+
+		if is_instance_valid(my_avatar):
+			player_avatar_spawner.despawn(my_avatar)
 	
-	if is_instance_valid(create_player_panel):
-		create_player_panel.show()
+	# Return to the connection panel with the same UI animation.
+	if is_instance_valid(create_player_panel) and not create_player_panel.visible:
+		UIPopTween.pop_in(create_player_panel)
 	
-	if is_instance_valid(lobby_panel):
-		lobby_panel.hide()
+	if is_instance_valid(lobby_panel) and lobby_panel.visible:
+		UIPopTween.pop_out(lobby_panel)
 	
-	await get_tree().create_timer(0.15).timeout
-	
+	# Wait until both panel animations have finished.
+	await get_tree().create_timer(
+		max(
+			UIPopTween.POP_IN_DURATION,
+			UIPopTween.POP_OUT_DURATION
+		) + 0.05
+	).timeout
+
+	# Mark this as an intentional disconnect.
+	_returning_to_create_player = true
+
 	Fusion.disconnect_from_photon()
 
 
@@ -721,8 +753,9 @@ func _select_level(level: PackedScene):
 
 
 func _on_change_level():
-	lobby_panel.hide()
-	levels_panel.show()
+	# Animate the transition from the lobby to level selection.
+	UIPopTween.pop_out(lobby_panel)
+	UIPopTween.pop_in(levels_panel)
 	levels_panel._update_selected_button()
 	AudioManager.pause_music(AudioManager.LOBBY)
 
@@ -747,8 +780,9 @@ func _on_load_level():
 
 
 func _on_back_to_lobby():
-	lobby_panel.show()
-	levels_panel.hide()
+	# Animate the transition back to the lobby.
+	UIPopTween.pop_out(levels_panel)
+	UIPopTween.pop_in(lobby_panel)
 	
 	AudioManager.stop_level_music()
 	AudioManager.resume_music(AudioManager.LOBBY)
@@ -763,11 +797,14 @@ func _on_connection_failed(error: String) -> void:
 
 func _on_connection_status_changed(status: int) -> void:
 	if status == Fusion.STATUS_DISCONNECTED:
-		get_tree().reload_current_scene()
-	else:
-		_error = ""
-		_reset_status_font()
+		if not _returning_to_create_player:
+			get_tree().reload_current_scene()
+			return
 
+		_returning_to_create_player = false
+
+	_error = ""
+	_reset_status_font()
 	_update_status()
 
 
