@@ -115,6 +115,7 @@ _surfaces = [{
 
 [node name="Level 6" type="Node3D" unique_id=299431403]
 script = ExtResource("1_cfbu6")
+metadata/LevelName = "Moody Metro"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1436779543]
 

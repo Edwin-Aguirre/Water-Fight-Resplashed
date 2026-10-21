@@ -68,6 +68,7 @@ glow_intensity = 1.0
 
 [node name="Level 3" type="Node3D" unique_id=1684458348]
 script = ExtResource("1_josfm")
+metadata/LevelName = "Forgotten Forest"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=81418506]
 

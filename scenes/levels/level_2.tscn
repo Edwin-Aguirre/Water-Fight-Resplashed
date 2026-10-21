@@ -255,6 +255,7 @@ _data = {
 
 [node name="Level 2" type="Node3D" unique_id=1514324687]
 script = ExtResource("1_gw1l3")
+metadata/LevelName = "Bustling Beach"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1360687198]
 

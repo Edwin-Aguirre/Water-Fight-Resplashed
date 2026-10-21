@@ -65,6 +65,7 @@ ssil_enabled = true
 
 [node name="Level 1" type="Node3D" unique_id=1120261711]
 script = ExtResource("1_wtwp4")
+metadata/LevelName = "Peaceful Park"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1111960924]
 

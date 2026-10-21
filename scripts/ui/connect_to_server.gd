@@ -14,9 +14,12 @@ const LEVEL_6 = preload("uid://cp3jqnc23niwx")
 @onready var player_avatar_spawner: FusionSpawner = %PlayerAvatarSpawner
 @onready var host_buttons: HBoxContainer = %HostButtons
 @onready var room_label: Label = %RoomLabel
+@onready var level_label: Label = %LevelLabel
+@onready var gamemode_label: Label = %GamemodeLabel
 @onready var levels_panel: Panel = %LevelsPanel
 @onready var starter_player_avatar: MarginContainer = %PlayerAvatar
 @onready var status_label: Label = %StatusLabel
+@onready var host_status_label: Label = %HostStatusLabel
 
 @onready var level_1_button: Button = %Level1Button
 @onready var level_2_button: Button = %Level2Button
@@ -70,7 +73,13 @@ func _ready() -> void:
 	
 	start_game_button.disabled = true
 	AudioManager.play_music(AudioManager.LOBBY)
+	_select_level(level_to_load)
+	_update_gamemode_label(selected_game_mode)
+	Fusion.register_broadcast_receiver(self)
 
+func _exit_tree() -> void:
+	if Fusion:
+		Fusion.unregister_broadcast_receiver(self)
 
 func _setup_game_mode_option_button() -> void:
 	game_mode_option_button.clear()
@@ -94,31 +103,49 @@ func _setup_game_mode_option_button() -> void:
 func _on_game_mode_selected(index: int) -> void:
 	if not Fusion.is_master_client():
 		return
-	
-	selected_game_mode = index
-	
+
+	# Update the host's label immediately.
+	_update_gamemode_label(index)
+
 	print("Selected Game Mode: ", _get_game_mode_name())
-	
+
 	var room = Fusion.get_room()
-	
+
 	if room == null:
 		return
-	
+
+	# Save the selected game mode for everyone in the room.
 	room.set_properties({
 		"game_mode": selected_game_mode
 	})
-	
+
+	# Broadcast the change to all clients.
+	Fusion.rpc(_rpc_update_gamemode_label, selected_game_mode)
+
 	update_start_game_button()
 
+
+func _update_gamemode_label(index: int) -> void:
+	selected_game_mode = index
+
+	gamemode_label.text = "Gamemode: %s" % _get_game_mode_name()
+
+	if index >= 0 and index < game_mode_option_button.get_item_count():
+		game_mode_option_button.select(index)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_update_gamemode_label(index: int) -> void:
+	_update_gamemode_label(index)
 
 func _get_game_mode_name() -> String:
 	match selected_game_mode:
 		0:
-			return "FFA"
+			return "Free For All"
 		1:
 			return "Team Deathmatch"
 		2:
-			return "Capture the Flag"
+			return "Capture The Flag"
 	
 	return "Unknown"
 
@@ -257,11 +284,32 @@ func _notification(what: int) -> void:
 
 
 func _connect_and_join_room():
+	var nickname := nickname_input.text.strip_edges()
+	var room_name := room_input.text.strip_edges()
+
+	# Check that the nickname isn't empty.
+	if nickname.is_empty():
+		status_label.text = "Please enter a nickname."
+		status_label.show()
+		nickname_input.grab_focus()
+		return
+
+	# Check that the room name isn't empty.
+	if room_name.is_empty():
+		status_label.text = "Please enter a room name."
+		status_label.show()
+		room_input.grab_focus()
+		return
+
+	# Keep your existing connection logic.
 	if Fusion.is_connected_to_photon():
 		Fusion.disconnect_from_photon()
 
-	PlayerData.nickname = nickname_input.text
-	user_id = nickname_input.text
+	nickname_input.text = nickname
+	room_input.text = room_name
+
+	PlayerData.nickname = nickname
+	user_id = nickname
 	Fusion.connect_to_photon(user_id)
 
 
@@ -270,49 +318,74 @@ func _on_connected_to_server():
 	Fusion.join_or_create_room(room_input.text, {"max_players": 6})
 
 
-func _on_room_joined():
+func _on_room_joined() -> void:
 	BotData.bots.clear()
-	
+
 	# Animate the transition from the connection panel to the lobby.
 	UIPopTween.pop_out(create_player_panel)
 	UIPopTween.pop_in(lobby_panel)
-	
+
 	my_avatar = player_avatar_spawner.spawn()
 
 	my_avatar.network_name = PlayerData.nickname
 	my_avatar.network_icon = PlayerData.selected_index
 
 	room_label.text = "Room: " + room_input.text
-	
-	if Fusion.is_master_client():
-		var room = Fusion.get_room()
 
-		if room != null:
+	var room = Fusion.get_room()
+
+	if room != null:
+		# Only the host initializes missing room properties.
+		if Fusion.is_master_client():
+			var default_properties: Dictionary = {}
+
 			if not room.custom_properties.has("bot_count"):
-				room.set_properties({
-					"bot_count": 0
-				})
+				default_properties["bot_count"] = 0
 
 			if not room.custom_properties.has("game_mode"):
-				room.set_properties({
-					"game_mode": 0
-				})
+				default_properties["game_mode"] = 0
 
-			selected_game_mode = room.custom_properties.get("game_mode", 0)
-			game_mode_option_button.select(selected_game_mode)
+			if not room.custom_properties.has("selected_level_name"):
+				default_properties["selected_level_name"] = \
+					level_label.text.trim_prefix("Level: ")
 
+			# Save any missing default properties.
+			if not default_properties.is_empty():
+				room.set_properties(default_properties)
+
+		var saved_game_mode: int = int(
+			room.custom_properties.get("game_mode", 0)
+		)
+
+		_update_gamemode_label(saved_game_mode)
+
+		var display_name: String = str(
+			room.custom_properties.get("selected_level_name", "")
+		)
+
+		# Fall back to the locally selected level if no
+		# level name has been saved in the room yet.
+		if display_name.is_empty():
+			display_name = level_label.text.trim_prefix("Level: ")
+
+		level_label.text = "Level: %s" % display_name
+
+	if Fusion.is_master_client():
 		host_buttons.show()
+		host_status_label.hide()
 		game_mode_option_button.disabled = false
 	else:
 		host_buttons.hide()
+		host_status_label.show()
 		game_mode_option_button.disabled = true
-	
+
 	update_start_game_button()
 
 
 func _on_player_left(_peer_id: int, _is_inactive: bool = false) -> void:
 	if Fusion.is_master_client():
 		host_buttons.show()
+		host_status_label.hide()
 		game_mode_option_button.disabled = false
 	
 	update_start_game_button()
@@ -747,9 +820,43 @@ func _on_disconnect_from_server():
 	Fusion.disconnect_from_photon()
 
 
-func _select_level(level: PackedScene):
-	level_to_load = level
-	print("Selected level:", level.resource_path)
+func _select_level(selected_scene: PackedScene) -> void:
+	# Only the host can change the level while in a room.
+	if Fusion.is_in_room() and not Fusion.is_master_client():
+		return
+
+	level_to_load = selected_scene
+
+	var scene_state = selected_scene.get_state()
+	var display_name = "Unknown Level"
+
+	var property_count = scene_state.get_node_property_count(0)
+
+	for i in property_count:
+		var prop_name = scene_state.get_node_property_name(0, i)
+
+		if prop_name == "metadata/LevelName":
+			display_name = str(
+				scene_state.get_node_property_value(0, i)
+			)
+			break
+
+	# Update the host and broadcast the selection.
+	level_label.text = "Level: %s" % display_name
+
+	var room = Fusion.get_room()
+
+	if room != null and Fusion.is_master_client():
+		room.set_properties({
+			"selected_level_name": display_name
+		})
+
+		Fusion.rpc(_rpc_update_level_label, display_name)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_update_level_label(display_name: String) -> void:
+	level_label.text = "Level: %s" % display_name
 
 
 func _on_change_level():
@@ -758,6 +865,7 @@ func _on_change_level():
 	UIPopTween.pop_in(levels_panel)
 	levels_panel._update_selected_button()
 	AudioManager.pause_music(AudioManager.LOBBY)
+	_select_level(level_to_load)
 
 
 func _on_load_level():

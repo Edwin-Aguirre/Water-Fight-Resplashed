@@ -247,6 +247,12 @@ shadow_size = 1
 shadow_offset = Vector2(0, 2)
 anti_aliasing_size = 0.5
 
+[sub_resource type="LabelSettings" id="LabelSettings_wfw4p"]
+font = ExtResource("3_cusp7")
+font_size = 32
+outline_size = 24
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
 [sub_resource type="Theme" id="Theme_l7iwj"]
 TooltipLabel/colors/font_color = Color(0.875, 0.875, 0.875, 1)
 TooltipLabel/colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
@@ -354,6 +360,12 @@ TooltipLabel/constants/shadow_offset_x = 1
 TooltipLabel/constants/shadow_offset_y = 1
 TooltipLabel/font_sizes/font_size = 25
 TooltipPanel/styles/panel = SubResource("StyleBoxFlat_by8lx")
+
+[sub_resource type="LabelSettings" id="LabelSettings_wi5tg"]
+font = ExtResource("3_cusp7")
+font_size = 25
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hg73"]
 content_margin_left = 4.0
@@ -558,7 +570,7 @@ theme_override_fonts/font = ExtResource("3_cusp7")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_by8lx")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4y7ey")
-placeholder_text = "Can be left empty..."
+placeholder_text = "Enter room name..."
 max_length = 10
 
 [node name="StatusArea" type="Control" parent="Background/CreatePlayerPanel/CreateRoom/VBoxContainer" unique_id=699866188]
@@ -673,17 +685,51 @@ offset_bottom = 100.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uhx4n")
 
-[node name="RoomLabel" type="Label" parent="Background/LobbyPanel/Header" unique_id=420768521]
-unique_name_in_owner = true
-texture_filter = 1
+[node name="MarginContainer" type="MarginContainer" parent="Background/LobbyPanel/Header" unique_id=84212504]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/LobbyPanel/Header/MarginContainer" unique_id=753896593]
+layout_mode = 2
+theme_override_constants/separation = 51
+alignment = 1
+
+[node name="RoomLabel" type="Label" parent="Background/LobbyPanel/Header/MarginContainer/HBoxContainer" unique_id=420768521]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
 text = "Room"
-label_settings = SubResource("LabelSettings_e7oa4")
+label_settings = SubResource("LabelSettings_wfw4p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Background/LobbyPanel/Header/MarginContainer/HBoxContainer" unique_id=2051101366]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Level"
+label_settings = SubResource("LabelSettings_wfw4p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GamemodeLabel" type="Label" parent="Background/LobbyPanel/Header/MarginContainer/HBoxContainer" unique_id=903162303]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Gamemode"
+label_settings = SubResource("LabelSettings_wfw4p")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -831,7 +877,7 @@ offset_top = -85.0
 offset_right = 184.0
 offset_bottom = -25.0
 grow_vertical = 0
-theme_override_constants/separation = 100
+theme_override_constants/separation = 175
 
 [node name="LeaveButton" type="Button" parent="Background/LobbyPanel/BackButton" unique_id=2003479577]
 custom_minimum_size = Vector2(0, 60)
@@ -846,6 +892,17 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
 text = " Leave Room "
 script = ExtResource("5_by8lx")
+
+[node name="HostStatusLabel" type="Label" parent="Background/LobbyPanel/BackButton" unique_id=525843481]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Waiting for host to start the match..."
+label_settings = SubResource("LabelSettings_wi5tg")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="LevelsPanel" type="Panel" parent="Background" unique_id=1522123027]
 unique_name_in_owner = true
