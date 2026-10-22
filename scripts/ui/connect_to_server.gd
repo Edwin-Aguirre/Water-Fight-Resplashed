@@ -45,58 +45,53 @@ var _returning_to_create_player := false
 
 func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
-	
+
 	add_to_group("Lobby")
-	
+
 	Fusion.connected_to_photon.connect(_on_connected_to_server)
 	Fusion.room_joined.connect(_on_room_joined)
 	Fusion.player_left.connect(_on_player_left)
 	Fusion.connection_failed.connect(_on_connection_failed)
 	Fusion.connection_status_changed.connect(_on_connection_status_changed)
-	
-	level_1_button.pressed.connect(_select_level.bind(LEVEL_1))
-	level_2_button.pressed.connect(_select_level.bind(LEVEL_2))
-	level_3_button.pressed.connect(_select_level.bind(LEVEL_3))
-	level_4_button.pressed.connect(_select_level.bind(LEVEL_4))
-	level_5_button.pressed.connect(_select_level.bind(LEVEL_5))
-	level_6_button.pressed.connect(_select_level.bind(LEVEL_6))
-	
+
 	add_bot_button.pressed.connect(_on_add_bot_pressed)
 	remove_bot_button.pressed.connect(_on_remove_bot_pressed)
 	start_game_button.pressed.connect(_on_load_level)
-	
+
 	_setup_game_mode_option_button()
-	
+
 	status_label.label_settings = status_label.label_settings.duplicate()
 	default_status_font_size = status_label.label_settings.font_size
 	nickname_input.text = PlayerData.nickname
-	
+
 	start_game_button.disabled = true
 	AudioManager.play_music(AudioManager.LOBBY)
 	_select_level(level_to_load)
 	_update_gamemode_label(selected_game_mode)
 	Fusion.register_broadcast_receiver(self)
 
+
 func _exit_tree() -> void:
 	if Fusion:
 		Fusion.unregister_broadcast_receiver(self)
 
+
 func _setup_game_mode_option_button() -> void:
 	game_mode_option_button.clear()
-	
+
 	game_mode_option_button.add_item("Gamemode: FFA", 0)
 	game_mode_option_button.add_item("Gamemode: TDM", 1)
 	game_mode_option_button.add_item("Gamemode: CTF", 2)
-	
+
 	var popup: PopupMenu = game_mode_option_button.get_popup()
 
 	popup.set_item_tooltip(0, "Free For All\nEvery player fights for themselves.")
 	popup.set_item_tooltip(1, "Team Death Match\nTeams fight against each other.")
 	popup.set_item_tooltip(2, "Capture The Flag\nCapture the enemy team's flag and return it to your base.")
-	
+
 	game_mode_option_button.select(0)
 	selected_game_mode = 0
-	
+
 	game_mode_option_button.item_selected.connect(_on_game_mode_selected)
 
 
@@ -106,8 +101,6 @@ func _on_game_mode_selected(index: int) -> void:
 
 	# Update the host's label immediately.
 	_update_gamemode_label(index)
-
-	print("Selected Game Mode: ", _get_game_mode_name())
 
 	var room = Fusion.get_room()
 
@@ -138,6 +131,7 @@ func _update_gamemode_label(index: int) -> void:
 func _rpc_update_gamemode_label(index: int) -> void:
 	_update_gamemode_label(index)
 
+
 func _get_game_mode_name() -> String:
 	match selected_game_mode:
 		0:
@@ -146,7 +140,7 @@ func _get_game_mode_name() -> String:
 			return "Team Deathmatch"
 		2:
 			return "Capture The Flag"
-	
+
 	return "Unknown"
 
 
@@ -159,7 +153,7 @@ func _get_next_available_bot_index() -> int:
 
 	for bot in BotData.bots:
 		if bot.has("selected_index"):
-			used_indices.append(bot["selected_index"])
+			used_indices.append(int(bot["selected_index"]))
 
 	for i in range(PlayerData.player_options.size()):
 		if not used_indices.has(i):
@@ -177,23 +171,20 @@ func _on_add_bot_pressed() -> void:
 	if room == null:
 		return
 
-	var bot_count: int = room.custom_properties.get("bot_count", 0)
+	var bot_count: int = int(room.custom_properties.get("bot_count", 0))
 	var human_count: int = room.players.size()
 
 	if human_count + bot_count >= 6:
-		print("Lobby is full. Cannot add another bot.")
 		return
 
 	var selected_index := _get_next_available_bot_index()
 
 	if selected_index == -1:
-		print("No available bot index.")
 		return
 
 	var bot_avatar = player_avatar_spawner.spawn()
 
 	if bot_avatar == null:
-		push_error("Failed to spawn bot avatar")
 		return
 
 	bot_count += 1
@@ -211,19 +202,14 @@ func _on_add_bot_pressed() -> void:
 	bot_avatar.network_name = BotData.bots[bot_data_index]["nickname"]
 	bot_avatar.network_icon = selected_index
 
+	# Keep the complete bot list in room properties so a new host can restore it.
 	room.set_properties({
-		"bot_count": bot_count
+		"bot_count": bot_count,
+		"bot_data": JSON.stringify(BotData.bots)
 	})
 
 	room.open = human_count + bot_count < 6
 
-	print(
-		"Bot spawned! Name: ",
-		bot_avatar.network_name,
-		" | Selected index: ",
-		selected_index
-	)
-	
 	update_start_game_button()
 
 
@@ -236,14 +222,13 @@ func _on_remove_bot_pressed() -> void:
 	if room == null:
 		return
 
-	var bot_avatars = []
+	var bot_avatars: Array = []
 
 	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
 		if avatar.is_bot:
 			bot_avatars.append(avatar)
 
 	if bot_avatars.is_empty():
-		print("No bots to remove.")
 		return
 
 	var bot_avatar = bot_avatars[bot_avatars.size() - 1]
@@ -260,19 +245,21 @@ func _on_remove_bot_pressed() -> void:
 	if is_instance_valid(bot_avatar):
 		player_avatar_spawner.despawn(bot_avatar)
 
-	BotData.bots.pop_back()
+	if not BotData.bots.is_empty():
+		BotData.bots.pop_back()
+	else:
+		push_warning("A bot avatar was removed, but BotData.bots was already empty.")
 
-	var bot_count: int = room.custom_properties.get("bot_count", 0)
+	var bot_count: int = int(room.custom_properties.get("bot_count", 0))
 	bot_count = max(bot_count - 1, 0)
 
 	room.set_properties({
-		"bot_count": bot_count
+		"bot_count": bot_count,
+		"bot_data": JSON.stringify(BotData.bots)
 	})
 
-	room.open = true
+	room.open = room.players.size() + bot_count < 6
 
-	print("Bot removed! Total bots: ", bot_count)
-	
 	await get_tree().process_frame
 	update_start_game_button()
 
@@ -283,7 +270,7 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 
 
-func _connect_and_join_room():
+func _connect_and_join_room() -> void:
 	var nickname := nickname_input.text.strip_edges()
 	var room_name := room_input.text.strip_edges()
 
@@ -301,7 +288,6 @@ func _connect_and_join_room():
 		room_input.grab_focus()
 		return
 
-	# Keep your existing connection logic.
 	if Fusion.is_connected_to_photon():
 		Fusion.disconnect_from_photon()
 
@@ -313,19 +299,21 @@ func _connect_and_join_room():
 	Fusion.connect_to_photon(user_id)
 
 
-func _on_connected_to_server():
+func _on_connected_to_server() -> void:
 	await get_tree().process_frame
 	Fusion.join_or_create_room(room_input.text, {"max_players": 6})
 
 
 func _on_room_joined() -> void:
-	BotData.bots.clear()
-
 	# Animate the transition from the connection panel to the lobby.
 	UIPopTween.pop_out(create_player_panel)
 	UIPopTween.pop_in(lobby_panel)
 
 	my_avatar = player_avatar_spawner.spawn()
+
+	if my_avatar == null:
+		push_error("Failed to spawn the local player avatar.")
+		return
 
 	my_avatar.network_name = PlayerData.nickname
 	my_avatar.network_icon = PlayerData.selected_index
@@ -335,12 +323,15 @@ func _on_room_joined() -> void:
 	var room = Fusion.get_room()
 
 	if room != null:
-		# Only the host initializes missing room properties.
+		# Only the master client initializes missing room properties.
 		if Fusion.is_master_client():
 			var default_properties: Dictionary = {}
 
 			if not room.custom_properties.has("bot_count"):
 				default_properties["bot_count"] = 0
+
+			if not room.custom_properties.has("bot_data"):
+				default_properties["bot_data"] = "[]"
 
 			if not room.custom_properties.has("game_mode"):
 				default_properties["game_mode"] = 0
@@ -349,9 +340,11 @@ func _on_room_joined() -> void:
 				default_properties["selected_level_name"] = \
 					level_label.text.trim_prefix("Level: ")
 
-			# Save any missing default properties.
 			if not default_properties.is_empty():
 				room.set_properties(default_properties)
+
+		# Load bot data only after missing defaults have been initialized.
+		_load_bot_data_from_room()
 
 		var saved_game_mode: int = int(
 			room.custom_properties.get("game_mode", 0)
@@ -363,8 +356,6 @@ func _on_room_joined() -> void:
 			room.custom_properties.get("selected_level_name", "")
 		)
 
-		# Fall back to the locally selected level if no
-		# level name has been saved in the room yet.
 		if display_name.is_empty():
 			display_name = level_label.text.trim_prefix("Level: ")
 
@@ -387,28 +378,85 @@ func _on_player_left(_peer_id: int, _is_inactive: bool = false) -> void:
 		host_buttons.show()
 		host_status_label.hide()
 		game_mode_option_button.disabled = false
+
+	# Host migration and room player-list updates may finish after this signal.
+	call_deferred("_refresh_room_after_player_left")
+	update_start_game_button()
+
+
+func _refresh_room_after_player_left() -> void:
+	# Wait for Photon to finish updating the player list and master-client status.
+	await get_tree().process_frame
+
+	if not Fusion.is_in_room():
+		return
+
+	if not Fusion.is_master_client():
+		return
+
+	var room = Fusion.get_room()
+
+	if room == null:
+		return
+
+	# A newly promoted host may have stale/empty local bot data.
+	_load_bot_data_from_room()
+
+	host_buttons.show()
+	host_status_label.hide()
+	game_mode_option_button.disabled = false
+
+	var human_count: int = room.players.size()
+	var bot_count: int = int(
+		room.custom_properties.get("bot_count", 0)
+	)
+
+	# Reopen the room if a slot is available after the player has left.
+	room.open = human_count + bot_count < 6
 	
 	update_start_game_button()
+
+
+func _load_bot_data_from_room() -> void:
+	var room = Fusion.get_room()
+
+	if room == null:
+		return
+
+	var saved_data: String = str(
+		room.custom_properties.get("bot_data", "[]")
+	)
+
+	var parsed_data: Variant = JSON.parse_string(saved_data)
+
+	if not (parsed_data is Array):
+		push_error("Failed to load bot data from room properties. Data: " + saved_data)
+		return
+
+	BotData.bots.clear()
+
+	for entry in parsed_data:
+		if entry is Dictionary:
+			BotData.bots.append(entry)
 
 
 func update_start_game_button() -> void:
 	if not Fusion.is_master_client():
 		start_game_button.disabled = true
 		return
-	
-	# Wait until the current frame finishes.
-	# This gives Fusion time to finish spawning/despawning avatars.
+
+	# Defer one frame so Fusion can finish spawning/despawning avatars.
 	call_deferred("_update_start_game_button_deferred")
 
 
 func _update_start_game_button_deferred() -> void:
 	if not is_instance_valid(start_game_button):
 		return
-	
+
 	if not Fusion.is_master_client():
 		start_game_button.disabled = true
 		return
-	
+
 	# FFA can always start.
 	if selected_game_mode == 0:
 		start_game_button.disabled = false
@@ -427,83 +475,56 @@ func _update_start_game_button_deferred() -> void:
 
 func are_teams_valid() -> bool:
 	var team_counts := {}
-	
+
 	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
 		if not is_instance_valid(avatar):
 			continue
-		
+
 		# Do not count the starter/template avatar.
 		if avatar == starter_player_avatar:
 			continue
-		
+
 		# Ignore avatars that are being removed.
 		if avatar.is_queued_for_deletion():
 			continue
-		
+
 		var team_id: int = avatar.network_icon
-		
+
 		if not team_counts.has(team_id):
 			team_counts[team_id] = 0
-		
+
 		team_counts[team_id] += 1
-	
+
 	var team_count := team_counts.size()
-	
-	print("================================")
-	print("TEAM CHECK")
-	print("Game Mode: ", _get_game_mode_name())
-	print("Number of Teams: ", team_count)
-	
-	for team_id in team_counts:
-		print(
-			"Team Color Index: ",
-			team_id,
-			" | Players: ",
-			team_counts[team_id]
-		)
-	
-	print("================================")
-	
-	# ========================================================
-	# CTF
-	# ========================================================
-	
+
+	# CTF requires exactly TWO teams, sized 2v2 or 3v3.
 	if selected_game_mode == 2:
-		# CTF requires exactly TWO teams.
 		if team_count != 2:
 			return false
-		
-		# CTF only allows 2v2 or 3v3.
+
 		var team_sizes: Array[int] = []
-		
+
 		for team_id in team_counts:
 			team_sizes.append(team_counts[team_id])
-		
+
 		team_sizes.sort()
-		
+
 		if team_sizes != [2, 2] and team_sizes != [3, 3]:
 			return false
-	
-	# ========================================================
-	# TDM
-	# ========================================================
-	
+
+	# TDM allows either two or three teams.
 	elif selected_game_mode == 1:
-		# TDM allows either 2 or 3 teams.
 		if team_count < 2:
 			return false
-		
+
 		if team_count > 3:
 			return false
-	
-	# ========================================================
-	# CHECK TEAM SIZES
-	# ========================================================
-	
+
+	# Every team must have at least two players.
 	for team_id in team_counts:
 		if team_counts[team_id] < 2:
 			return false
-	
+
 	return true
 
 
@@ -515,10 +536,7 @@ func create_team_spawn_assignments() -> void:
 
 	var team_ids: Array[int] = []
 
-	# ========================================================
-	# FIND ALL TEAMS
-	# ========================================================
-
+	# Find all teams.
 	for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
 		if not is_instance_valid(avatar):
 			continue
@@ -536,42 +554,18 @@ func create_team_spawn_assignments() -> void:
 
 	team_ids.sort()
 
-	print("================================")
-	print("CREATING TEAM SPAWN ASSIGNMENTS")
-	print("Teams: ", team_ids)
-
-	# ========================================================
-	# HUMAN SPAWN ASSIGNMENTS
-	#
-	# Dictionary:
-	# Fusion Player ID -> Spawn Index
-	# ========================================================
-
+	# Fusion Player ID -> Spawn Index.
 	var human_spawn_assignments: Dictionary = {}
 
-	# ========================================================
-	# BOT SPAWN ASSIGNMENTS
-	#
-	# Bot index -> Spawn Index
-	# ========================================================
-
+	# Bot index -> Spawn Index.
 	var bot_spawn_assignments: Dictionary = {}
 
-	# ========================================================
-	# FIND EACH TEAM
-	# ========================================================
-
 	for team_index in range(team_ids.size()):
-
 		var team_id: int = team_ids[team_index]
-
 		var team_humans: Array = []
 		var team_bots: Array = []
 
-		# ----------------------------------------------------
-		# Find avatars belonging to this team
-		# ----------------------------------------------------
-
+		# Find avatars belonging to this team.
 		for avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
 			if not is_instance_valid(avatar):
 				continue
@@ -590,66 +584,54 @@ func create_team_spawn_assignments() -> void:
 			else:
 				team_humans.append(avatar)
 
-		# ----------------------------------------------------
 		# Sort humans by their Fusion player ID.
-		#
-		# The room player order is deterministic.
-		# ----------------------------------------------------
-
 		team_humans.sort_custom(
 			func(a, b):
 				var a_id := get_avatar_player_id(a)
 				var b_id := get_avatar_player_id(b)
-
 				return a_id < b_id
 		)
 
-		# ----------------------------------------------------
-		# Sort bots by their bot_data_index.
-		# ----------------------------------------------------
-
+		# Sort bots by bot_data_index.
 		team_bots.sort_custom(
 			func(a, b):
 				return a.bot_data_index < b.bot_data_index
 		)
 
-		# ----------------------------------------------------
-		# Get spawn order for this team.
-		# ----------------------------------------------------
-
 		var team_spawn_order: Array[int] = []
-
-		var total_team_players := (
-			team_humans.size()
-			+ team_bots.size()
-		)
+		var total_team_players := team_humans.size() + team_bots.size()
 
 		if team_ids.size() == 2:
-
 			if total_team_players == 2:
-
 				if team_index == 0:
 					team_spawn_order = [0, 2]
 				else:
 					team_spawn_order = [3, 5]
-
 			elif total_team_players == 3:
-
 				if team_index == 0:
 					team_spawn_order = [0, 1, 2]
 				else:
 					team_spawn_order = [3, 4, 5]
+		elif total_team_players == 4:
+				# This branch keeps four-player teams from producing an empty order.
+				# Adjust only if your intended team rules use a different layout.
+				if team_index == 0:
+					team_spawn_order = [0, 1, 2, 3]
+				else:
+					team_spawn_order = [2, 3, 4, 5]
+		elif total_team_players == 1:
+			team_spawn_order = [0] if team_index == 0 else [3]
 
 		elif team_ids.size() == 3:
-
 			if total_team_players == 2:
-
 				if team_index == 0:
 					team_spawn_order = [0, 3]
 				elif team_index == 1:
 					team_spawn_order = [1, 4]
 				elif team_index == 2:
 					team_spawn_order = [2, 5]
+			elif total_team_players == 1:
+				team_spawn_order = [team_index]
 
 		if team_spawn_order.is_empty():
 			push_error(
@@ -661,12 +643,8 @@ func create_team_spawn_assignments() -> void:
 			)
 			continue
 
-		# ====================================================
-		# ASSIGN HUMAN PLAYERS
-		# ====================================================
-
+		# Assign human players.
 		for i in range(team_humans.size()):
-
 			if i >= team_spawn_order.size():
 				break
 
@@ -679,21 +657,8 @@ func create_team_spawn_assignments() -> void:
 
 			human_spawn_assignments[str(player_id)] = spawn_index
 
-			print(
-				"Human Player ID: ",
-				player_id,
-				" | Team: ",
-				team_id,
-				" | Spawn: ",
-				spawn_index
-			)
-
-		# ====================================================
-		# ASSIGN BOTS
-		# ====================================================
-
+		# Assign bots after humans in each team's spawn order.
 		for i in range(team_bots.size()):
-
 			var spawn_position := team_humans.size() + i
 
 			if spawn_position >= team_spawn_order.size():
@@ -705,37 +670,12 @@ func create_team_spawn_assignments() -> void:
 
 			bot_spawn_assignments[str(bot_index)] = spawn_index
 
-			print(
-				"Bot Index: ",
-				bot_index,
-				" | Team: ",
-				team_id,
-				" | Spawn: ",
-				spawn_index
-			)
-
-	# ========================================================
-	# SAVE TO ROOM
-	# ========================================================
-
+	# Save assignments to room properties.
 	room.set_properties({
-		"human_spawn_assignments": JSON.stringify(
-			human_spawn_assignments
-		),
-		"bot_spawn_assignments": JSON.stringify(
-			bot_spawn_assignments
-		),
+		"human_spawn_assignments": JSON.stringify(human_spawn_assignments),
+		"bot_spawn_assignments": JSON.stringify(bot_spawn_assignments),
 		"ctf_team_ids": JSON.stringify(team_ids)
 	})
-
-	print("================================")
-	print("HUMAN SPAWN ASSIGNMENTS:")
-	print(human_spawn_assignments)
-
-	print("BOT SPAWN ASSIGNMENTS:")
-	print(bot_spawn_assignments)
-
-	print("================================")
 
 
 func get_avatar_player_id(avatar) -> int:
@@ -745,15 +685,13 @@ func get_avatar_player_id(avatar) -> int:
 		return -1
 
 	for player in room.players:
-
 		var player_number: int = player.get("number", -1)
 
 		if player_number == -1:
 			continue
 
-		# The lobby avatars are created in the same order as
-		# the room players, so use the avatar's position.
-		var avatars := []
+		# Lobby avatars are created in the same order as room players.
+		var avatars: Array = []
 
 		for other_avatar in get_tree().get_nodes_in_group("PlayerAvatar"):
 			if not is_instance_valid(other_avatar):
@@ -783,10 +721,10 @@ func get_avatar_player_id(avatar) -> int:
 	return -1
 
 
-func _on_disconnect_from_server():
+func _on_disconnect_from_server() -> void:
 	if is_instance_valid(starter_player_avatar) and is_instance_valid(my_avatar):
 		starter_player_avatar.network_icon = my_avatar.network_icon
-	
+
 	if is_instance_valid(my_avatar):
 		# Tell every client to animate my avatar leaving.
 		my_avatar.rpc("play_leave_animation")
@@ -798,14 +736,14 @@ func _on_disconnect_from_server():
 
 		if is_instance_valid(my_avatar):
 			player_avatar_spawner.despawn(my_avatar)
-	
+
 	# Return to the connection panel with the same UI animation.
 	if is_instance_valid(create_player_panel) and not create_player_panel.visible:
 		UIPopTween.pop_in(create_player_panel)
-	
+
 	if is_instance_valid(lobby_panel) and lobby_panel.visible:
 		UIPopTween.pop_out(lobby_panel)
-	
+
 	# Wait until both panel animations have finished.
 	await get_tree().create_timer(
 		max(
@@ -814,9 +752,17 @@ func _on_disconnect_from_server():
 		) + 0.05
 	).timeout
 
+	# If the current host is leaving, reopen the room based on the
+	# expected capacity after this host disconnects. Do this immediately
+	# before disconnecting to reduce the chance of a rejoin race.
+	var room = Fusion.get_room()
+	if room != null and Fusion.is_master_client():
+		var humans_after_disconnect: int = max(room.players.size() - 1, 0)
+		var bot_count: int = int(room.custom_properties.get("bot_count", 0))
+		room.open = humans_after_disconnect + bot_count < 6
+
 	# Mark this as an intentional disconnect.
 	_returning_to_create_player = true
-
 	Fusion.disconnect_from_photon()
 
 
@@ -829,7 +775,6 @@ func _select_level(selected_scene: PackedScene) -> void:
 
 	var scene_state = selected_scene.get_state()
 	var display_name = "Unknown Level"
-
 	var property_count = scene_state.get_node_property_count(0)
 
 	for i in property_count:
@@ -859,7 +804,7 @@ func _rpc_update_level_label(display_name: String) -> void:
 	level_label.text = "Level: %s" % display_name
 
 
-func _on_change_level():
+func _on_change_level() -> void:
 	# Animate the transition from the lobby to level selection.
 	UIPopTween.pop_out(lobby_panel)
 	UIPopTween.pop_in(levels_panel)
@@ -868,30 +813,30 @@ func _on_change_level():
 	_select_level(level_to_load)
 
 
-func _on_load_level():
+func _on_load_level() -> void:
 	if not Fusion.is_master_client():
 		return
-	
+
 	if (selected_game_mode == 1 or selected_game_mode == 2) and not are_teams_valid():
-		print("Cannot start this team-based game mode. Teams are not valid.")
 		return
-	
-	print("Starting Game Mode: ", _get_game_mode_name())
-	
-	# Create the team spawn assignments before leaving the lobby.
+
+	# Ensure the current host has the latest saved bot data before changing scenes.
+	_load_bot_data_from_room()
+
+	# Create team spawn assignments before leaving the lobby.
 	if selected_game_mode == 1 or selected_game_mode == 2:
 		create_team_spawn_assignments()
-	
+
 	Fusion.load_scene(level_to_load)
 	Fusion.get_room().open = false
 	AudioManager.stop_level_music()
 
 
-func _on_back_to_lobby():
+func _on_back_to_lobby() -> void:
 	# Animate the transition back to the lobby.
 	UIPopTween.pop_out(levels_panel)
 	UIPopTween.pop_in(lobby_panel)
-	
+
 	AudioManager.stop_level_music()
 	AudioManager.resume_music(AudioManager.LOBBY)
 
@@ -946,11 +891,11 @@ func _get_connection_status_text(status: int) -> String:
 	return "Unknown"
 
 
-func _reset_status_font():
+func _reset_status_font() -> void:
 	status_label.label_settings.font_size = default_status_font_size
 
 
-func _fit_error_text():
+func _fit_error_text() -> void:
 	var settings := status_label.label_settings
 
 	if settings == null:
@@ -959,7 +904,6 @@ func _fit_error_text():
 	var max_size := 25
 	var min_size := 16
 	var current_size := max_size
-
 	var font := settings.font
 
 	while current_size >= min_size:
