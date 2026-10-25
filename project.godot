@@ -25,6 +25,8 @@ PlayerData="*uid://dohxrl4qxh8my"
 SignalHub="*uid://b0mhi0uvb51uo"
 BotData="*uid://c5kh04cisur20"
 AudioManager="*uid://d31pel71qdvmy"
+InputManager="*uid://bdvscpelnve0u"
+SettingsManager="*uid://dcxo134piyf40"
 
 [display]
 
@@ -50,6 +52,9 @@ Waterballoon=""
 Powerup=""
 ParachuteSpawner=""
 KillFeedUI=""
+SettingsWorldEnvironment=""
+SettingsBlur=""
+SettingsVignette=""
 
 [gui]
 

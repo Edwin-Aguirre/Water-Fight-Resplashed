@@ -73,6 +73,15 @@ func _ready() -> void:
 		player.bus = "SFX"
 		add_child(player)
 		sfx_players.append(player)
+	
+	_set_default_volumes()
+
+func _set_default_volumes() -> void:
+	for bus_name in ["Master", "Music", "SFX"]:
+		var bus_index := AudioServer.get_bus_index(bus_name)
+
+		if bus_index != -1:
+			AudioServer.set_bus_volume_linear(bus_index, 0.5)
 
 func toggle_mute() -> void:
 	is_muted = not is_muted

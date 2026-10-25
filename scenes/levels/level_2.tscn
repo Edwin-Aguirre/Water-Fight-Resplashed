@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dp4tucosk0dyq" path="res://scenes/shared/parachute/parachute_spawner.tscn" id="6_v8d84"]
 [ext_resource type="PackedScene" uid="uid://dxgreohq2mg7f" path="res://scenes/shared/ui/kill_feed_ui.tscn" id="7_wk7pi"]
 [ext_resource type="PackedScene" uid="uid://cjobix408kyt2" path="res://scenes/shared/waterballoon/waterballoon.tscn" id="8_gw1l3"]
+[ext_resource type="PackedScene" uid="uid://bl8uj2r8hw61p" path="res://scenes/shared/ui/settings.tscn" id="8_yqg3d"]
 [ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="9_p4se4"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="10_sibr7"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="11_lkn2k"]
@@ -259,7 +260,7 @@ metadata/LevelName = "Bustling Beach"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1360687198]
 
-[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=297122341]
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=297122341 groups=["SettingsVignette"]]
 material = SubResource("ShaderMaterial_7d3nu")
 anchors_preset = 15
 anchor_right = 1.0
@@ -267,7 +268,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=510991645]
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=510991645 groups=["SettingsBlur"]]
 material = SubResource("ShaderMaterial_r6ket")
 anchors_preset = 15
 anchor_right = 1.0
@@ -284,7 +285,10 @@ game_manager = NodePath("../../GameManager")
 
 [node name="KillFeedUI" parent="CanvasLayer" unique_id=817320237 instance=ExtResource("7_wk7pi")]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=312524486]
+[node name="Settings" parent="CanvasLayer" unique_id=166976205 instance=ExtResource("8_yqg3d")]
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=312524486 groups=["SettingsWorldEnvironment"]]
 environment = SubResource("Environment_wwjag")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=990376449]

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://5x3nqvsiubey" path="res://scenes/level_preview/level_4_preview.tscn" id="9_fbk4j"]
 [ext_resource type="PackedScene" uid="uid://brak675w7c6c4" path="res://scenes/level_preview/level_5_preview.tscn" id="10_eloen"]
 [ext_resource type="PackedScene" uid="uid://cmjsrv0q2bryw" path="res://scenes/level_preview/level_6_preview.tscn" id="12_ditmt"]
+[ext_resource type="PackedScene" uid="uid://bl8uj2r8hw61p" path="res://scenes/shared/ui/settings.tscn" id="15_wi5tg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4y7ey"]
 shader = ExtResource("3_wbwnr")
@@ -1455,6 +1456,10 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
 text = " Back to Room "
 script = ExtResource("5_by8lx")
+
+[node name="Settings" parent="Background" unique_id=166976205 instance=ExtResource("15_wi5tg")]
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="Background/CreatePlayerPanel/CreateRoom/VBoxContainer/ConnectButton" to="." method="_connect_and_join_room"]
 [connection signal="pressed" from="Background/LobbyPanel/HostButtons/ChangeLevelButton" to="." method="_on_change_level"]

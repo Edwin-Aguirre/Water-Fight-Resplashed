@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bsjkgavvsi1co" path="res://scenes/shared/ui/spectator_ui.tscn" id="6_n1pyt"]
 [ext_resource type="PackedScene" uid="uid://dxgreohq2mg7f" path="res://scenes/shared/ui/kill_feed_ui.tscn" id="7_2vq5a"]
 [ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="7_vm1kt"]
+[ext_resource type="PackedScene" uid="uid://bl8uj2r8hw61p" path="res://scenes/shared/ui/settings.tscn" id="8_ieqpx"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="8_wnnhf"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="9_ahsud"]
 [ext_resource type="PackedScene" uid="uid://dscvxa0lbufh2" path="res://scenes/shared/powerups/shopping_cart_powerup.tscn" id="10_iu1q5"]
@@ -119,7 +120,7 @@ metadata/LevelName = "Graceful Garden"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1718375294]
 
-[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=291368669]
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=291368669 groups=["SettingsVignette"]]
 material = SubResource("ShaderMaterial_idth2")
 anchors_preset = 15
 anchor_right = 1.0
@@ -127,7 +128,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=1373957310]
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=1373957310 groups=["SettingsBlur"]]
 material = SubResource("ShaderMaterial_gg75w")
 anchors_preset = 15
 anchor_right = 1.0
@@ -144,7 +145,10 @@ game_manager = NodePath("../../GameManager")
 
 [node name="KillFeedUI" parent="CanvasLayer" unique_id=817320237 instance=ExtResource("7_2vq5a")]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1072182672]
+[node name="Settings" parent="CanvasLayer" unique_id=166976205 instance=ExtResource("8_ieqpx")]
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1072182672 groups=["SettingsWorldEnvironment"]]
 environment = SubResource("Environment_t4lb3")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2109024620]
@@ -666,7 +670,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=504830221]
-transform = Transform3D(-0.0002929369, 0, -0.9999861, 0, 1, 0, 0.9999861, 0, -0.0002929369, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293686, 0, -0.999986, 0, 1, 0, 0.999986, 0, -0.00029293686, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -684,7 +688,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=958990629]
-transform = Transform3D(-0.0002929373, 0, -0.9999875, 0, 1, 0, 0.9999875, 0, -0.0002929373, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293724, 0, -0.99998736, 0, 1, 0, 0.99998736, 0, -0.00029293724, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")

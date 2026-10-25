@@ -1,0 +1,1156 @@
+[gd_scene format=3 uid="uid://bl8uj2r8hw61p"]
+
+[ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_ao6hw"]
+[ext_resource type="Script" uid="uid://bt8rh38qu8qtm" path="res://scripts/ui/settings.gd" id="1_w0wix"]
+[ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_0kdln"]
+[ext_resource type="Script" uid="uid://jbnxebduapcj" path="res://scripts/ui/button.gd" id="3_en8vr"]
+[ext_resource type="Texture2D" uid="uid://w56kaphiokiy" path="res://sprites/input_icons/keyboard/keyboard_w.png" id="5_3l22b"]
+[ext_resource type="Texture2D" uid="uid://dicjmmu2u54un" path="res://sprites/input_icons/keyboard/keyboard_a.png" id="6_dpgw7"]
+[ext_resource type="Script" uid="uid://dj7ao0uitlqps" path="res://scripts/ui/input_prompt.gd" id="6_o7fkr"]
+[ext_resource type="Texture2D" uid="uid://cconxa8u1300g" path="res://sprites/input_icons/keyboard/keyboard_s.png" id="7_o7fkr"]
+[ext_resource type="Texture2D" uid="uid://dp8w5n1c1xely" path="res://sprites/input_icons/controller/playstation_stick_l_up.png" id="7_plh61"]
+[ext_resource type="Texture2D" uid="uid://cme5cqjh6msp6" path="res://sprites/input_icons/keyboard/keyboard_d.png" id="8_plh61"]
+[ext_resource type="Texture2D" uid="uid://mydv1unodlqe" path="res://sprites/input_icons/controller/playstation_stick_l_left.png" id="9_cbbqq"]
+[ext_resource type="Texture2D" uid="uid://b04bjbls008dn" path="res://sprites/input_icons/keyboard/keyboard_space.png" id="9_cbhlg"]
+[ext_resource type="Texture2D" uid="uid://cjqogwwa5h5ro" path="res://sprites/input_icons/keyboard/keyboard_escape.png" id="11_o7fkr"]
+[ext_resource type="Texture2D" uid="uid://cy3oddhy6fgm7" path="res://sprites/input_icons/controller/playstation_stick_l_down.png" id="11_ro18p"]
+[ext_resource type="Texture2D" uid="uid://ciw24lgfi6hie" path="res://sprites/input_icons/controller/playstation_stick_l_right.png" id="13_pc43o"]
+[ext_resource type="Texture2D" uid="uid://jmrnh50qibrp" path="res://sprites/input_icons/controller/xbox_button_a.png" id="15_676mv"]
+[ext_resource type="Texture2D" uid="uid://p6h7o2005v67" path="res://sprites/input_icons/controller/playstation_button_cross.png" id="16_xhmjy"]
+[ext_resource type="Texture2D" uid="uid://da3t73n0ycys1" path="res://sprites/input_icons/controller/xbox_button_y.png" id="18_t2o5v"]
+[ext_resource type="Texture2D" uid="uid://dbq1tk2ap8pv1" path="res://sprites/input_icons/controller/playstation_button_triangle.png" id="19_7wqr1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w0wix"]
+shader = ExtResource("1_ao6hw")
+shader_parameter/blur_lod = 0.750000035625
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3su7n"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12941177, 0.11372549, 0.14509805, 0.60784316)
+border_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mw6lk"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_en8vr"]
+font = ExtResource("2_0kdln")
+font_size = 50
+outline_size = 26
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4s4k2"]
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 0.39215687)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.23529412, 0.23529412, 0.23529412, 0.60784316)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.01
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0wix"]
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.23529412, 0.23529412, 0.23529412, 0.60784316)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.01
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3l22b"]
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 0.39215687)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.01
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpgw7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_w0wix"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_en8vr"]
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 0.39215687)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.23529412, 0.23529412, 0.23529412, 0.60784316)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.01
+
+[sub_resource type="LabelSettings" id="LabelSettings_w0wix"]
+font = ExtResource("2_0kdln")
+font_size = 25
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbbqq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pc43o"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4895361, 1.0496454, 1.0967574, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="ImageTexture" id="ImageTexture_o7fkr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_plh61"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plh61"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cbhlg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.75, 0.75, 0.75, 0.75)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cbhlg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vmjxw"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="Theme_o7fkr"]
+VScrollBar/icons/decrement = SubResource("ImageTexture_o7fkr")
+VScrollBar/icons/decrement_highlight = SubResource("ImageTexture_o7fkr")
+VScrollBar/icons/decrement_pressed = SubResource("ImageTexture_o7fkr")
+VScrollBar/icons/increment = SubResource("ImageTexture_o7fkr")
+VScrollBar/icons/increment_highlight = SubResource("ImageTexture_o7fkr")
+VScrollBar/icons/increment_pressed = SubResource("ImageTexture_o7fkr")
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_plh61")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_plh61")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_cbhlg")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_cbhlg")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxFlat_vmjxw")
+
+[node name="Settings" type="Control" unique_id=166976205]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w0wix")
+
+[node name="Panel" type="Panel" parent="." unique_id=950061928]
+texture_filter = 1
+material = SubResource("ShaderMaterial_w0wix")
+custom_minimum_size = Vector2(700, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -250.0
+offset_right = 350.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3su7n")
+
+[node name="Header" type="Panel" parent="Panel" unique_id=1988177275]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mw6lk")
+
+[node name="Label" type="Label" parent="Panel/Header" unique_id=850582826]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Settings"
+label_settings = SubResource("LabelSettings_en8vr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TabsMarginContainer" type="MarginContainer" parent="Panel" unique_id=314426029]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+offset_bottom = -340.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+
+[node name="TabsHBoxContainer" type="HBoxContainer" parent="Panel/TabsMarginContainer" unique_id=260483706]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GameButton" type="Button" parent="Panel/TabsMarginContainer/TabsHBoxContainer" unique_id=334048000]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_0kdln")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_w0wix")
+text = "Game"
+script = ExtResource("3_en8vr")
+hover_scale = Vector2(1.05, 1.05)
+
+[node name="VideoButton" type="Button" parent="Panel/TabsMarginContainer/TabsHBoxContainer" unique_id=191656794]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_0kdln")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_w0wix")
+text = "Video"
+script = ExtResource("3_en8vr")
+hover_scale = Vector2(1.05, 1.05)
+
+[node name="AudioButton" type="Button" parent="Panel/TabsMarginContainer/TabsHBoxContainer" unique_id=682674221]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_0kdln")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_w0wix")
+text = "Audio"
+script = ExtResource("3_en8vr")
+hover_scale = Vector2(1.05, 1.05)
+
+[node name="ControlsButton" type="Button" parent="Panel/TabsMarginContainer/TabsHBoxContainer" unique_id=1168310906]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_0kdln")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_w0wix")
+text = "Controls"
+script = ExtResource("3_en8vr")
+hover_scale = Vector2(1.05, 1.05)
+
+[node name="CreditsButton" type="Button" parent="Panel/TabsMarginContainer/TabsHBoxContainer" unique_id=1326875634]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_0kdln")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_w0wix")
+text = "Credits"
+script = ExtResource("3_en8vr")
+hover_scale = Vector2(1.05, 1.05)
+
+[node name="ContentMarginContainer" type="MarginContainer" parent="Panel" unique_id=527421093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 163.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 20
+
+[node name="Game" type="MarginContainer" parent="Panel/ContentMarginContainer" unique_id=1928155135]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Game" unique_id=921839348]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Resolution" type="Panel" parent="Panel/ContentMarginContainer/Game/Content" unique_id=1780017902]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Game/Content/Resolution" unique_id=390875430]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Resolution" type="HBoxContainer" parent="Panel/ContentMarginContainer/Game/Content/Resolution/MarginContainer" unique_id=2100399825]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Game/Content/Resolution/MarginContainer/Resolution" unique_id=1174310473]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Resolution Scale"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="ResolutionSlider" type="HSlider" parent="Panel/ContentMarginContainer/Game/Content/Resolution/MarginContainer/Resolution" unique_id=1831249224]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+min_value = 0.5
+max_value = 1.0
+step = 0.1
+value = 1.0
+
+[node name="Screen" type="Panel" parent="Panel/ContentMarginContainer/Game/Content" unique_id=1153940181]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Game/Content/Screen" unique_id=1102084254]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Screen" type="HBoxContainer" parent="Panel/ContentMarginContainer/Game/Content/Screen/MarginContainer" unique_id=380790096]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Game/Content/Screen/MarginContainer/Screen" unique_id=1706932679]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fullscreen"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="ScreenCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Game/Content/Screen/MarginContainer/Screen" unique_id=140362965]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+
+[node name="VSync" type="Panel" parent="Panel/ContentMarginContainer/Game/Content" unique_id=1560244206]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Game/Content/VSync" unique_id=1122854577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="VSync" type="HBoxContainer" parent="Panel/ContentMarginContainer/Game/Content/VSync/MarginContainer" unique_id=1812615059]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Game/Content/VSync/MarginContainer/VSync" unique_id=452727969]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "V-Sync"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="VSyncCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Game/Content/VSync/MarginContainer/VSync" unique_id=1767429981]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+button_pressed = true
+
+[node name="XRay" type="Panel" parent="Panel/ContentMarginContainer/Game/Content" unique_id=719155980]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Game/Content/XRay" unique_id=1634966409]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="XRay" type="HBoxContainer" parent="Panel/ContentMarginContainer/Game/Content/XRay/MarginContainer" unique_id=52153696]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Game/Content/XRay/MarginContainer/XRay" unique_id=1354279208]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "X-ray"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="XRayCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Game/Content/XRay/MarginContainer/XRay" unique_id=47072813]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+button_pressed = true
+
+[node name="Video" type="MarginContainer" parent="Panel/ContentMarginContainer" unique_id=344313702]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Video" unique_id=765138644]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Vignette" type="Panel" parent="Panel/ContentMarginContainer/Video/Content" unique_id=299761294]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/Content/Vignette" unique_id=415128173]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Vignette" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/Content/Vignette/MarginContainer" unique_id=1406520971]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/Content/Vignette/MarginContainer/Vignette" unique_id=87014122]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Vignette"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="VignetteCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/Content/Vignette/MarginContainer/Vignette" unique_id=861493524]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+button_pressed = true
+
+[node name="Blur" type="Panel" parent="Panel/ContentMarginContainer/Video/Content" unique_id=1636100752]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/Content/Blur" unique_id=1648398722]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Blur" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/Content/Blur/MarginContainer" unique_id=1222554801]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/Content/Blur/MarginContainer/Blur" unique_id=724215507]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Blur"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="BlurSlider" type="HSlider" parent="Panel/ContentMarginContainer/Video/Content/Blur/MarginContainer/Blur" unique_id=1480170930]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+max_value = 8.0
+value = 2.0
+
+[node name="SSAO" type="Panel" parent="Panel/ContentMarginContainer/Video/Content" unique_id=487095886]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/Content/SSAO" unique_id=1505405956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="SSAO" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/Content/SSAO/MarginContainer" unique_id=628457260]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/Content/SSAO/MarginContainer/SSAO" unique_id=1703996465]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SSAO"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="SSAOCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/Content/SSAO/MarginContainer/SSAO" unique_id=1785765804]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+button_pressed = true
+
+[node name="SSIL" type="Panel" parent="Panel/ContentMarginContainer/Video/Content" unique_id=813982058]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/Content/SSIL" unique_id=1946806089]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="SSIL" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/Content/SSIL/MarginContainer" unique_id=947035130]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/Content/SSIL/MarginContainer/SSIL" unique_id=1788952899]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SSIL"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="SSILCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/Content/SSIL/MarginContainer/SSIL" unique_id=184414857]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+button_pressed = true
+
+[node name="Audio" type="MarginContainer" parent="Panel/ContentMarginContainer" unique_id=1272073372]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Audio" unique_id=1659182474]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Master" type="Panel" parent="Panel/ContentMarginContainer/Audio/Content" unique_id=1857313080]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Audio/Content/Master" unique_id=1638254808]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Master" type="HBoxContainer" parent="Panel/ContentMarginContainer/Audio/Content/Master/MarginContainer" unique_id=901205643]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Audio/Content/Master/MarginContainer/Master" unique_id=1947264372]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="MasterSlider" type="HSlider" parent="Panel/ContentMarginContainer/Audio/Content/Master/MarginContainer/Master" unique_id=2064934682]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Music" type="Panel" parent="Panel/ContentMarginContainer/Audio/Content" unique_id=1218613377]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Audio/Content/Music" unique_id=675002308]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Music" type="HBoxContainer" parent="Panel/ContentMarginContainer/Audio/Content/Music/MarginContainer" unique_id=2142270735]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Audio/Content/Music/MarginContainer/Music" unique_id=918001700]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="MusicSlider" type="HSlider" parent="Panel/ContentMarginContainer/Audio/Content/Music/MarginContainer/Music" unique_id=342980721]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="SFX" type="Panel" parent="Panel/ContentMarginContainer/Audio/Content" unique_id=474225159]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Audio/Content/SFX" unique_id=677759676]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="SFX" type="HBoxContainer" parent="Panel/ContentMarginContainer/Audio/Content/SFX/MarginContainer" unique_id=1525128761]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Audio/Content/SFX/MarginContainer/SFX" unique_id=940012126]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="SFXSlider" type="HSlider" parent="Panel/ContentMarginContainer/Audio/Content/SFX/MarginContainer/SFX" unique_id=674037883]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Controls" type="MarginContainer" parent="Panel/ContentMarginContainer" unique_id=678757044]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/ContentMarginContainer/Controls" unique_id=852389113]
+layout_mode = 2
+vertical_scroll_mode = 3
+scroll_hint_mode = 1
+
+[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer" unique_id=1926155129]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Up" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content" unique_id=1860199295]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Up" unique_id=1498057355]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Up/MarginContainer" unique_id=1370077395]
+layout_mode = 2
+theme_override_constants/separation = -10
+
+[node name="Up" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Up/MarginContainer/VBoxContainer" unique_id=1002592335]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Up/MarginContainer/VBoxContainer/Up" unique_id=191524890]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move Up"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Up/MarginContainer/VBoxContainer/Up" unique_id=1493971446]
+modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("5_3l22b")
+stretch_mode = 3
+script = ExtResource("6_o7fkr")
+keyboard_texture = ExtResource("5_3l22b")
+xbox_texture = ExtResource("7_plh61")
+playstation_texture = ExtResource("7_plh61")
+
+[node name="Left" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content" unique_id=1234506253]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Left" unique_id=614803465]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Left" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Left/MarginContainer" unique_id=1997119638]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Left/MarginContainer/Left" unique_id=44602788]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move Left"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Left/MarginContainer/Left" unique_id=671778324]
+modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("6_dpgw7")
+stretch_mode = 3
+script = ExtResource("6_o7fkr")
+keyboard_texture = ExtResource("6_dpgw7")
+xbox_texture = ExtResource("9_cbbqq")
+playstation_texture = ExtResource("9_cbbqq")
+
+[node name="Down" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content" unique_id=2031358196]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Down" unique_id=484227457]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Down" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Down/MarginContainer" unique_id=1574226908]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Down/MarginContainer/Down" unique_id=589528488]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move Down"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Down/MarginContainer/Down" unique_id=1484011412]
+modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("7_o7fkr")
+stretch_mode = 3
+script = ExtResource("6_o7fkr")
+keyboard_texture = ExtResource("7_o7fkr")
+xbox_texture = ExtResource("11_ro18p")
+playstation_texture = ExtResource("11_ro18p")
+
+[node name="Right" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content" unique_id=1585928617]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Right" unique_id=491783582]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Right" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Right/MarginContainer" unique_id=2129554484]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Right/MarginContainer/Right" unique_id=809777017]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Move Right"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Right/MarginContainer/Right" unique_id=748773784]
+modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("8_plh61")
+stretch_mode = 3
+script = ExtResource("6_o7fkr")
+keyboard_texture = ExtResource("8_plh61")
+xbox_texture = ExtResource("13_pc43o")
+playstation_texture = ExtResource("13_pc43o")
+
+[node name="Throw" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content" unique_id=1113985641]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Throw" unique_id=73246088]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Throw" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Throw/MarginContainer" unique_id=1722678119]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Throw/MarginContainer/Throw" unique_id=122203098]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Throw"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Throw/MarginContainer/Throw" unique_id=1586453789]
+modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("9_cbhlg")
+stretch_mode = 3
+script = ExtResource("6_o7fkr")
+keyboard_texture = ExtResource("9_cbhlg")
+xbox_texture = ExtResource("15_676mv")
+playstation_texture = ExtResource("16_xhmjy")
+
+[node name="Menu" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content" unique_id=295834962]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Menu" unique_id=535624790]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Menu" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Menu/MarginContainer" unique_id=1798211912]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Menu/MarginContainer/Menu" unique_id=1636222697]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Open Menu"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/Content/Menu/MarginContainer/Menu" unique_id=1776733914]
+modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("11_o7fkr")
+stretch_mode = 3
+script = ExtResource("6_o7fkr")
+keyboard_texture = ExtResource("11_o7fkr")
+xbox_texture = ExtResource("18_t2o5v")
+playstation_texture = ExtResource("19_7wqr1")
+
+[node name="Credits" type="MarginContainer" parent="Panel/ContentMarginContainer" unique_id=1968825151]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Credits" unique_id=973078407]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Panel" type="Panel" parent="Panel/ContentMarginContainer/Credits/Content" unique_id=1799264501]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Credits/Content/Panel" unique_id=1603993870]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="RichTextLabel" parent="Panel/ContentMarginContainer/Credits/Content/Panel/MarginContainer" unique_id=1969009245]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_o7fkr")
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/normal_font = ExtResource("2_0kdln")
+theme_override_font_sizes/normal_font_size = 25
+text = "Credits
+
+- Input prompts by Kenney
+- Music by Kevin MacLeod
+
+\"Airship Serenity\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+\"Blip Stream\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+\"Danger Storm\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+\"Desert of Lost Souls\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+\"Level Up\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+\"Pookatori and Friends\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0
+
+\"Salty Ditty\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+\"Video Dungeon Crawl\" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/"

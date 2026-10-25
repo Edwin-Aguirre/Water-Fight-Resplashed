@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="7_1nwmf"]
 [ext_resource type="PackedScene" uid="uid://dxgreohq2mg7f" path="res://scenes/shared/ui/kill_feed_ui.tscn" id="7_2qmps"]
 [ext_resource type="PackedScene" uid="uid://dscvxa0lbufh2" path="res://scenes/shared/powerups/shopping_cart_powerup.tscn" id="8_5f5xw"]
+[ext_resource type="PackedScene" uid="uid://bl8uj2r8hw61p" path="res://scenes/shared/ui/settings.tscn" id="8_gtyp3"]
 [ext_resource type="PackedScene" uid="uid://cgbfn3f1sm32k" path="res://scenes/shared/powerups/snail_powerup.tscn" id="9_o3ttr"]
 [ext_resource type="PackedScene" uid="uid://cmqs5eho6q1eu" path="res://scenes/shared/powerups/speed_powerup.tscn" id="10_kdsi4"]
 [ext_resource type="PackedScene" uid="uid://c8c3irtybml6n" path="res://scenes/shared/powerups/strength_powerup.tscn" id="11_kva3v"]
@@ -72,7 +73,7 @@ metadata/LevelName = "Forgotten Forest"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=81418506]
 
-[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=997135265]
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=997135265 groups=["SettingsVignette"]]
 material = SubResource("ShaderMaterial_aey3y")
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,7 +81,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=14320672]
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=14320672 groups=["SettingsBlur"]]
 material = SubResource("ShaderMaterial_k0dme")
 anchors_preset = 15
 anchor_right = 1.0
@@ -97,7 +98,10 @@ game_manager = NodePath("../../GameManager")
 
 [node name="KillFeedUI" parent="CanvasLayer" unique_id=817320237 instance=ExtResource("7_2qmps")]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=268728984]
+[node name="Settings" parent="CanvasLayer" unique_id=166976205 instance=ExtResource("8_gtyp3")]
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=268728984 groups=["SettingsWorldEnvironment"]]
 environment = SubResource("Environment_22mqa")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=624693361]
