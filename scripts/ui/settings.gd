@@ -3,13 +3,11 @@ extends Control
 # =========================
 # Settings Tabs
 # =========================
-@onready var game_button: Button = %GameButton
 @onready var video_button: Button = %VideoButton
 @onready var audio_button: Button = %AudioButton
 @onready var controls_button: Button = %ControlsButton
 @onready var credits_button: Button = %CreditsButton
 
-@onready var game_panel: MarginContainer = %Game
 @onready var video_panel: MarginContainer = %Video
 @onready var audio_panel: MarginContainer = %Audio
 @onready var controls_panel: MarginContainer = %Controls
@@ -72,7 +70,6 @@ func _ready() -> void:
 	SettingsManager.apply_scene_settings()
 	
 	# Connect tab buttons.
-	game_button.pressed.connect(_on_game_button_pressed)
 	video_button.pressed.connect(_on_video_button_pressed)
 	audio_button.pressed.connect(_on_audio_button_pressed)
 	controls_button.pressed.connect(_on_controls_button_pressed)
@@ -143,7 +140,7 @@ func _ready() -> void:
 		ssil_check_button.pressed.connect(_on_toggle_ssil)
 
 	# Show the default settings page.
-	_show_tab(game_panel)
+	_show_tab(video_panel)
 
 
 # =========================
@@ -165,10 +162,6 @@ func _toggle_settings() -> void:
 # =========================
 # Settings Tabs
 # =========================
-func _on_game_button_pressed() -> void:
-	_show_tab(game_panel)
-
-
 func _on_video_button_pressed() -> void:
 	_show_tab(video_panel)
 
@@ -186,7 +179,6 @@ func _on_credits_button_pressed() -> void:
 
 
 func _show_tab(selected_panel: Control) -> void:
-	game_panel.hide()
 	video_panel.hide()
 	audio_panel.hide()
 	controls_panel.hide()

@@ -316,6 +316,18 @@ content_margin_right = 4.0
 content_margin_bottom = 0.0
 color = Color(0.5, 0.5, 0.5, 1)
 
+[sub_resource type="ImageTexture" id="ImageTexture_wi5tg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wi5tg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8brka"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qoojq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uhx4n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_by8lx"]
+
 [sub_resource type="Theme" id="Theme_by8lx"]
 default_font = ExtResource("3_cusp7")
 PopupMenu/colors/font_accelerator_color = Color(0.7, 0.7, 0.7, 0.8)
@@ -353,7 +365,7 @@ PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxLine_foggg")
 PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_foggg")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_t6u66")
 PopupMenu/styles/separator = SubResource("StyleBoxLine_foggg")
-TooltipLabel/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+TooltipLabel/colors/font_color = Color(1, 1, 1, 1)
 TooltipLabel/colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 TooltipLabel/colors/font_shadow_color = Color(0, 0, 0, 0)
 TooltipLabel/constants/outline_size = 13
@@ -361,6 +373,17 @@ TooltipLabel/constants/shadow_offset_x = 1
 TooltipLabel/constants/shadow_offset_y = 1
 TooltipLabel/font_sizes/font_size = 25
 TooltipPanel/styles/panel = SubResource("StyleBoxFlat_by8lx")
+VScrollBar/icons/decrement = SubResource("ImageTexture_wi5tg")
+VScrollBar/icons/decrement_highlight = SubResource("ImageTexture_wi5tg")
+VScrollBar/icons/decrement_pressed = SubResource("ImageTexture_wi5tg")
+VScrollBar/icons/increment = SubResource("ImageTexture_wi5tg")
+VScrollBar/icons/increment_highlight = SubResource("ImageTexture_wi5tg")
+VScrollBar/icons/increment_pressed = SubResource("ImageTexture_wi5tg")
+VScrollBar/styles/grabber = SubResource("StyleBoxEmpty_wi5tg")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxEmpty_8brka")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_qoojq")
+VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_uhx4n")
+VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_by8lx")
 
 [sub_resource type="LabelSettings" id="LabelSettings_wi5tg"]
 font = ExtResource("3_cusp7")
