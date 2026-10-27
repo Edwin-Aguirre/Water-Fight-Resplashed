@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://c1lvstq3xqy0v"]
+
+[ext_resource type="Script" uid="uid://bkmlfji4bxvum" path="res://scripts/ui/game_menu.gd" id="1_b867i"]
+[ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_dcve1"]
+[ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_b867i"]
+[ext_resource type="Script" uid="uid://jbnxebduapcj" path="res://scripts/ui/button.gd" id="3_hbq6g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1l08k"]
+shader = ExtResource("1_dcve1")
+shader_parameter/blur_lod = 0.750000035625
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvkfo"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12941177, 0.11372549, 0.14509805, 0.60784316)
+border_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mpi7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_tujfa"]
+font = ExtResource("2_b867i")
+font_size = 50
+outline_size = 26
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hv2tg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.23529412, 0.23529412, 0.23529412, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6sohc"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[node name="GameMenu" type="Control" unique_id=881257456]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b867i")
+
+[node name="GamePanel" type="Panel" parent="." unique_id=1342700801]
+unique_name_in_owner = true
+texture_filter = 1
+material = SubResource("ShaderMaterial_1l08k")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -250.0
+offset_right = 200.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hvkfo")
+
+[node name="Header" type="Panel" parent="GamePanel" unique_id=1727744582]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5mpi7")
+
+[node name="Label" type="Label" parent="GamePanel/Header" unique_id=1652145916]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Menu"
+label_settings = SubResource("LabelSettings_tujfa")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="GamePanel" unique_id=661884773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GamePanel/MarginContainer" unique_id=847776134]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="BackToGameButton" type="Button" parent="GamePanel/MarginContainer/VBoxContainer" unique_id=1089172607]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_b867i")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_hv2tg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hv2tg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6sohc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_hv2tg")
+text = " Back to Game "
+script = ExtResource("3_hbq6g")
+
+[node name="SettingsButton" type="Button" parent="GamePanel/MarginContainer/VBoxContainer" unique_id=1574114162]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_b867i")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_hv2tg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hv2tg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6sohc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_hv2tg")
+text = " Settings "
+script = ExtResource("3_hbq6g")
+
+[node name="PowerupsButton" type="Button" parent="GamePanel/MarginContainer/VBoxContainer" unique_id=1945984803]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_b867i")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_hv2tg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hv2tg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6sohc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_hv2tg")
+text = " Powerups "
+script = ExtResource("3_hbq6g")
+
+[node name="LeaveGameButton" type="Button" parent="GamePanel/MarginContainer/VBoxContainer" unique_id=1848260625]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_b867i")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_hv2tg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hv2tg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6sohc")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_hv2tg")
+text = " Leave Game "
+script = ExtResource("3_hbq6g")

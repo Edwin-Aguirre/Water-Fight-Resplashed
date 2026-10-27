@@ -1,0 +1,50 @@
+extends Control
+
+@export var game_manager: GameManagerClass
+
+@onready var back_to_game_button: Button = %BackToGameButton
+@onready var settings_button: Button = %SettingsButton
+@onready var powerups_button: Button = %PowerupsButton
+@onready var leave_game_button: Button = %LeaveGameButton
+
+@onready var settings: Control = %Settings
+@onready var powerups: Control = %Powerups
+
+func _ready() -> void:
+	back_to_game_button.pressed.connect(_toggle_menu)
+	settings_button.pressed.connect(_toggle_settings)
+	powerups_button.pressed.connect(_toggle_powerups)
+	leave_game_button.pressed.connect(_leave_game)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.is_echo():
+		if event.keycode == KEY_ESCAPE:
+			_toggle_menu()
+
+func _toggle_menu() -> void:
+	if visible:
+		UIPopTween.pop_out(self)
+	else:
+		UIPopTween.pop_in(self)
+		UIPopTween.pop_out(settings)
+		UIPopTween.pop_out(powerups)
+
+func _toggle_settings() -> void:
+	if visible:
+		UIPopTween.pop_out(self)
+		UIPopTween.pop_in(settings)
+	else:
+		UIPopTween.pop_in(self)
+		UIPopTween.pop_out(settings)
+
+func _toggle_powerups() -> void:
+	if visible:
+		UIPopTween.pop_out(self)
+		UIPopTween.pop_in(powerups)
+	else:
+		UIPopTween.pop_in(self)
+		UIPopTween.pop_out(powerups)
+
+func _leave_game() -> void:
+	game_manager.return_to_lobby()
+	AudioManager.stop_level_music()

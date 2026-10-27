@@ -144,22 +144,6 @@ func _ready() -> void:
 
 
 # =========================
-# Open / Close Settings
-# =========================
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.is_echo():
-		if event.keycode == KEY_I:
-			_toggle_settings()
-
-
-func _toggle_settings() -> void:
-	if visible:
-		UIPopTween.pop_out(self)
-	else:
-		UIPopTween.pop_in(self)
-
-
-# =========================
 # Settings Tabs
 # =========================
 func _on_video_button_pressed() -> void:

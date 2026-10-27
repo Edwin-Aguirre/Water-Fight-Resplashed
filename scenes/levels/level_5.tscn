@@ -15,7 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://bl8uj2r8hw61p" path="res://scenes/shared/ui/settings.tscn" id="8_ieqpx"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="8_wnnhf"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="9_ahsud"]
+[ext_resource type="PackedScene" uid="uid://ciflgnvhms33e" path="res://scenes/shared/ui/powerups.tscn" id="9_ofbdg"]
 [ext_resource type="PackedScene" uid="uid://dscvxa0lbufh2" path="res://scenes/shared/powerups/shopping_cart_powerup.tscn" id="10_iu1q5"]
+[ext_resource type="PackedScene" uid="uid://c1lvstq3xqy0v" path="res://scenes/shared/ui/game_menu.tscn" id="10_wjfic"]
 [ext_resource type="PackedScene" uid="uid://cgbfn3f1sm32k" path="res://scenes/shared/powerups/snail_powerup.tscn" id="11_orjhg"]
 [ext_resource type="PackedScene" uid="uid://cmqs5eho6q1eu" path="res://scenes/shared/powerups/speed_powerup.tscn" id="12_3j2bn"]
 [ext_resource type="PackedScene" uid="uid://c8c3irtybml6n" path="res://scenes/shared/powerups/strength_powerup.tscn" id="13_lolfx"]
@@ -146,7 +148,16 @@ game_manager = NodePath("../../GameManager")
 [node name="KillFeedUI" parent="CanvasLayer" unique_id=817320237 instance=ExtResource("7_2vq5a")]
 
 [node name="Settings" parent="CanvasLayer" unique_id=166976205 instance=ExtResource("8_ieqpx")]
+unique_name_in_owner = true
 visible = false
+
+[node name="Powerups" parent="CanvasLayer" unique_id=1083546298 instance=ExtResource("9_ofbdg")]
+unique_name_in_owner = true
+visible = false
+
+[node name="GameMenu" parent="CanvasLayer" unique_id=881257456 node_paths=PackedStringArray("game_manager") instance=ExtResource("10_wjfic")]
+visible = false
+game_manager = NodePath("../../GameManager")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1072182672 groups=["SettingsWorldEnvironment"]]
 environment = SubResource("Environment_t4lb3")
@@ -670,7 +681,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=504830221]
-transform = Transform3D(-0.00029293686, 0, -0.999986, 0, 1, 0, 0.999986, 0, -0.00029293686, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293678, 0, -0.99998575, 0, 1, 0, 0.99998575, 0, -0.00029293678, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -688,7 +699,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=958990629]
-transform = Transform3D(-0.00029293724, 0, -0.99998736, 0, 1, 0, 0.99998736, 0, -0.00029293724, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293718, 0, -0.9999871, 0, 1, 0, 0.9999871, 0, -0.00029293718, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")

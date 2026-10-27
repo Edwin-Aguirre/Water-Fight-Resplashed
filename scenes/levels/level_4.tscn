@@ -14,7 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://dxgreohq2mg7f" path="res://scenes/shared/ui/kill_feed_ui.tscn" id="7_seltb"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="8_12cdj"]
 [ext_resource type="PackedScene" uid="uid://bl8uj2r8hw61p" path="res://scenes/shared/ui/settings.tscn" id="8_dorgx"]
+[ext_resource type="PackedScene" uid="uid://ciflgnvhms33e" path="res://scenes/shared/ui/powerups.tscn" id="9_4luak"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="9_r3huh"]
+[ext_resource type="PackedScene" uid="uid://c1lvstq3xqy0v" path="res://scenes/shared/ui/game_menu.tscn" id="10_6b6qc"]
 [ext_resource type="PackedScene" uid="uid://dscvxa0lbufh2" path="res://scenes/shared/powerups/shopping_cart_powerup.tscn" id="10_lc5pf"]
 [ext_resource type="PackedScene" uid="uid://cgbfn3f1sm32k" path="res://scenes/shared/powerups/snail_powerup.tscn" id="11_0n65g"]
 [ext_resource type="PackedScene" uid="uid://cmqs5eho6q1eu" path="res://scenes/shared/powerups/speed_powerup.tscn" id="12_uyomx"]
@@ -200,7 +202,16 @@ game_manager = NodePath("../../GameManager")
 [node name="KillFeedUI" parent="CanvasLayer" unique_id=817320237 instance=ExtResource("7_seltb")]
 
 [node name="Settings" parent="CanvasLayer" unique_id=166976205 instance=ExtResource("8_dorgx")]
+unique_name_in_owner = true
 visible = false
+
+[node name="Powerups" parent="CanvasLayer" unique_id=1083546298 instance=ExtResource("9_4luak")]
+unique_name_in_owner = true
+visible = false
+
+[node name="GameMenu" parent="CanvasLayer" unique_id=881257456 node_paths=PackedStringArray("game_manager") instance=ExtResource("10_6b6qc")]
+visible = false
+game_manager = NodePath("../../GameManager")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1041504993 groups=["SettingsWorldEnvironment"]]
 environment = SubResource("Environment_y0jd0")

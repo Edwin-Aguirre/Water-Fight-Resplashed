@@ -1,0 +1,831 @@
+[gd_scene format=3 uid="uid://ciflgnvhms33e"]
+
+[ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_c3s4j"]
+[ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_syh5k"]
+[ext_resource type="PackedScene" uid="uid://ca2qnjyb1p344" path="res://scenes/shared/powerups/waterballoon_powerup.tscn" id="3_c3s4j"]
+[ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="3_k2mrf"]
+[ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="4_syh5k"]
+[ext_resource type="PackedScene" uid="uid://c8c3irtybml6n" path="res://scenes/shared/powerups/strength_powerup.tscn" id="5_ik6fa"]
+[ext_resource type="PackedScene" uid="uid://c8gktsny40urc" path="res://scenes/shared/powerups/water_boost_powerup.tscn" id="6_jiy5n"]
+[ext_resource type="PackedScene" uid="uid://cmqs5eho6q1eu" path="res://scenes/shared/powerups/speed_powerup.tscn" id="7_lpa2m"]
+[ext_resource type="PackedScene" uid="uid://bhgpdrjv51xdd" path="res://scenes/shared/powerups/car_powerup.tscn" id="9_l1bnk"]
+[ext_resource type="PackedScene" uid="uid://dscvxa0lbufh2" path="res://scenes/shared/powerups/shopping_cart_powerup.tscn" id="10_6woro"]
+[ext_resource type="PackedScene" uid="uid://cgbfn3f1sm32k" path="res://scenes/shared/powerups/snail_powerup.tscn" id="11_jm6uo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jiy5n"]
+shader = ExtResource("1_c3s4j")
+shader_parameter/blur_lod = 0.750000035625
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lpa2m"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.12941177, 0.11372549, 0.14509805, 0.60784316)
+border_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yd5db"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_3qm7r"]
+font = ExtResource("2_syh5k")
+font_size = 50
+outline_size = 26
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6f5wl"]
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.23529412, 0.23529412, 0.23529412, 0.60784316)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.01
+
+[sub_resource type="LabelSettings" id="LabelSettings_k2mrf"]
+font = ExtResource("2_syh5k")
+font_size = 25
+outline_size = 13
+outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1bnk"]
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 0.39215687)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.23529412, 0.23529412, 0.23529412, 0.60784316)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.01
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_l1bnk"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart/Icon/SubViewport")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_67lyp"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_5mawj"]
+sky_material = SubResource("ProceduralSkyMaterial_67lyp")
+
+[sub_resource type="Environment" id="Environment_e4fmf"]
+background_mode = 1
+background_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+sky = SubResource("Sky_5mawj")
+ambient_light_source = 2
+ambient_light_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
+tonemap_mode = 2
+ssao_enabled = true
+ssil_enabled = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8yeso"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon/Icon/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_lpa2m"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes/Icon/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_c3s4j"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield/Icon/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ik6fa"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell/Icon/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jiy5n"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle/Icon/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_3qm7r"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car/Icon/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6f5wl"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart/Icon/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_k2mrf"]
+viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail/Icon/SubViewport")
+
+[node name="Powerups" type="Control" unique_id=1083546298]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=702587849]
+texture_filter = 1
+material = SubResource("ShaderMaterial_jiy5n")
+custom_minimum_size = Vector2(700, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -250.0
+offset_right = 350.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lpa2m")
+
+[node name="Header" type="Panel" parent="Panel" unique_id=2060327545]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_yd5db")
+
+[node name="Label" type="Label" parent="Panel/Header" unique_id=1070069295]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Powerups"
+label_settings = SubResource("LabelSettings_3qm7r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContentMarginContainer" type="MarginContainer" parent="Panel" unique_id=507188104]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 15
+
+[node name="Powerups" type="MarginContainer" parent="Panel/ContentMarginContainer" unique_id=586264253]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/ContentMarginContainer/Powerups" unique_id=866862490]
+layout_mode = 2
+vertical_scroll_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer" unique_id=1329053050]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_bottom = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer" unique_id=1471077006]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="MainHeader" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=1080157497]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_6f5wl")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/MainHeader" unique_id=2073342815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Main" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/MainHeader/MarginContainer" unique_id=310677039]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/MainHeader/MarginContainer/Main" unique_id=1869243630]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Main"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+
+[node name="Heart" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=568614121]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart" unique_id=620342561]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Heart" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer" unique_id=1920092379]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart" unique_id=2120540543]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_l1bnk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart/Icon" unique_id=2092684859]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart/Icon/SubViewport" unique_id=926875772]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart/Icon/SubViewport" unique_id=740805137]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart/Icon/SubViewport" unique_id=1635820020]
+environment = SubResource("Environment_e4fmf")
+
+[node name="HeartPowerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart/Icon/SubViewport" unique_id=1595051638 instance=ExtResource("3_k2mrf")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart" unique_id=1671559746]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gives 1 health"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Waterballoon" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=298237300]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon" unique_id=1128478253]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Waterballoon" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer" unique_id=738836044]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon" unique_id=305568470]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_8yeso")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon/Icon" unique_id=1543347170]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon/Icon/SubViewport" unique_id=175125000]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon/Icon/SubViewport" unique_id=505266693]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon/Icon/SubViewport" unique_id=892154699]
+environment = SubResource("Environment_e4fmf")
+
+[node name="WaterballoonPowerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon/Icon/SubViewport" unique_id=1638314381 instance=ExtResource("3_c3s4j")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon" unique_id=615532457]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gives extra water balloons, maxium held is 3"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shoes" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=1210394495]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes" unique_id=445262521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Shoes" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer" unique_id=85256410]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes" unique_id=2046002157]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_lpa2m")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes/Icon" unique_id=674691487]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes/Icon/SubViewport" unique_id=118340792]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes/Icon/SubViewport" unique_id=19059728]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes/Icon/SubViewport" unique_id=605506668]
+environment = SubResource("Environment_e4fmf")
+
+[node name="SpeedPowerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes/Icon/SubViewport" unique_id=1550173523 instance=ExtResource("7_lpa2m")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes" unique_id=972691229]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Increases speed for 5 seconds"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shield" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=1764123445]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield" unique_id=382389439]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Shield" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer" unique_id=231974272]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield" unique_id=1546561254]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_c3s4j")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield/Icon" unique_id=2112530235]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield/Icon/SubViewport" unique_id=414946266]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield/Icon/SubViewport" unique_id=680904346]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield/Icon/SubViewport" unique_id=1351457038]
+environment = SubResource("Environment_e4fmf")
+
+[node name="ShieldPowerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield/Icon/SubViewport" unique_id=1799311168 instance=ExtResource("4_syh5k")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield" unique_id=1636227222]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Blocks all attacks for 5 seconds"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dumbell" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=722167808]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell" unique_id=232476795]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Dumbell" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer" unique_id=2046653322]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell" unique_id=1735977310]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_ik6fa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell/Icon" unique_id=1160095088]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell/Icon/SubViewport" unique_id=391028324]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell/Icon/SubViewport" unique_id=1276028389]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell/Icon/SubViewport" unique_id=1575673125]
+environment = SubResource("Environment_e4fmf")
+
+[node name="StrengthPowerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell/Icon/SubViewport" unique_id=150813110 instance=ExtResource("5_ik6fa")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell" unique_id=1742791097]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Increases throwing distance, maximum held is 2"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Waterbottle" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=369285738]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle" unique_id=837562258]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Waterbottle" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer" unique_id=156154190]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle" unique_id=1490109857]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_jiy5n")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle/Icon" unique_id=46615722]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle/Icon/SubViewport" unique_id=792955998]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle/Icon/SubViewport" unique_id=1315378876]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle/Icon/SubViewport" unique_id=474746391]
+environment = SubResource("Environment_e4fmf")
+
+[node name="WaterBoostPowerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle/Icon/SubViewport" unique_id=345962371 instance=ExtResource("6_jiy5n")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle" unique_id=161668846]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Expands water explosion, maximum held is 2"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MountsHeader" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=1914474120]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_6f5wl")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/MountsHeader" unique_id=376767194]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Mounts" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/MountsHeader/MarginContainer" unique_id=1469085148]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/MountsHeader/MarginContainer/Mounts" unique_id=1112927460]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mounts"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+
+[node name="Car" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=1544250135]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car" unique_id=89006772]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Car" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer" unique_id=1753414827]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car" unique_id=1035859761]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_3qm7r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car/Icon" unique_id=1756545155]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car/Icon/SubViewport" unique_id=71739731]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car/Icon/SubViewport" unique_id=1819146718]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car/Icon/SubViewport" unique_id=437120956]
+environment = SubResource("Environment_e4fmf")
+
+[node name="CarPowerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car/Icon/SubViewport" unique_id=1437691509 instance=ExtResource("9_l1bnk")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car" unique_id=2142034216]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Increases speed by 2x"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShoppingCart" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=829622722]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart" unique_id=53610369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ShoppingCart" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer" unique_id=950580080]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart" unique_id=920654427]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_6f5wl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart/Icon" unique_id=1192081851]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart/Icon/SubViewport" unique_id=324160143]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart/Icon/SubViewport" unique_id=2000004426]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart/Icon/SubViewport" unique_id=1004907478]
+environment = SubResource("Environment_e4fmf")
+
+[node name="ShoppingCart_Powerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart/Icon/SubViewport" unique_id=1532312240 instance=ExtResource("10_6woro")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart" unique_id=2047381529]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Increases speed by 1.5x"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Snail" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=520819225]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail" unique_id=385913928]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Snail" type="HBoxContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer" unique_id=1627444436]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="Icon" type="TextureRect" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail" unique_id=223309212]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("ViewportTexture_k2mrf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail/Icon" unique_id=70871016]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 2
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail/Icon/SubViewport" unique_id=1418759590]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.75, 12)
+projection = 1
+size = 1.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail/Icon/SubViewport" unique_id=827149559]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail/Icon/SubViewport" unique_id=545924914]
+environment = SubResource("Environment_e4fmf")
+
+[node name="SnailPowerup" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail/Icon/SubViewport" unique_id=958658326 instance=ExtResource("11_jm6uo")]
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail" unique_id=627123845]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Decreases speed by 2x"
+label_settings = SubResource("LabelSettings_k2mrf")
+horizontal_alignment = 1
+vertical_alignment = 1

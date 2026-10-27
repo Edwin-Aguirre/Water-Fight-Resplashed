@@ -325,12 +325,13 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 100.0
-offset_bottom = -340.0
+offset_bottom = -315.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
+theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
 [node name="TabsHBoxContainer" type="HBoxContainer" parent="Panel/TabsMarginContainer" unique_id=260483706]
 layout_mode = 2
@@ -418,13 +419,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 163.0
+offset_top = 175.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 20
+theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_bottom = 15
 
 [node name="Video" type="MarginContainer" parent="Panel/ContentMarginContainer" unique_id=344313702]
 unique_name_in_owner = true

@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://bsjkgavvsi1co" path="res://scenes/shared/ui/spectator_ui.tscn" id="6_0qwwm"]
 [ext_resource type="PackedScene" uid="uid://dyr2p36uebkyl" path="res://scenes/level_1/animals/frog.tscn" id="6_iav0o"]
 [ext_resource type="PackedScene" uid="uid://dxgreohq2mg7f" path="res://scenes/shared/ui/kill_feed_ui.tscn" id="7_vmrhw"]
+[ext_resource type="PackedScene" uid="uid://ciflgnvhms33e" path="res://scenes/shared/ui/powerups.tscn" id="9_o8s4s"]
+[ext_resource type="PackedScene" uid="uid://c1lvstq3xqy0v" path="res://scenes/shared/ui/game_menu.tscn" id="9_wvtie"]
 [ext_resource type="PackedScene" uid="uid://burri045mbtsi" path="res://scenes/level_1/animals/squirrel.tscn" id="11_excbq"]
 [ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="12_7h2jl"]
 [ext_resource type="PackedScene" uid="uid://bdi3c8amgkfpn" path="res://scenes/level_1/objects/crate.tscn" id="13_dnkej"]
@@ -98,10 +100,18 @@ game_manager = NodePath("../../GameManager")
 [node name="KillFeedUI" parent="CanvasLayer" unique_id=817320237 instance=ExtResource("7_vmrhw")]
 
 [node name="Settings" parent="CanvasLayer" unique_id=166976205 instance=ExtResource("33_cfnpk")]
+unique_name_in_owner = true
 visible = false
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=965163645 groups=["SettingsWorldEnvironment"]]
+[node name="Powerups" parent="CanvasLayer" unique_id=1083546298 instance=ExtResource("9_o8s4s")]
 unique_name_in_owner = true
+visible = false
+
+[node name="GameMenu" parent="CanvasLayer" unique_id=881257456 node_paths=PackedStringArray("game_manager") instance=ExtResource("9_wvtie")]
+visible = false
+game_manager = NodePath("../../GameManager")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=965163645 groups=["SettingsWorldEnvironment"]]
 environment = SubResource("Environment_5xbjy")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=668819765]

@@ -27,21 +27,6 @@ func _ready() -> void:
 		SignalHub.emit_get_player(local_player)
 
 
-# ============================================================
-# TEMP FOR TESTING
-# ============================================================
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		get_tree().set_auto_accept_quit(true)
-
-		await despawn_player()
-
-		get_tree().change_scene_to_file(
-			"res://scenes/shared/ui/connect_to_server.tscn"
-		)
-
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		await despawn_player()
