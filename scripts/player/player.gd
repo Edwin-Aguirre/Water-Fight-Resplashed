@@ -56,7 +56,8 @@ var mount_idle_ready := false
 # =========================
 # Bot AI
 # =========================
-var is_bot: bool = false
+@export_group("Bot")
+@export var is_bot: bool = false
 
 var bot_direction := Vector2(0, 1)
 var bot_direction_timer := 0.0

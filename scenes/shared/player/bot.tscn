@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://deab81abqryk"]
+
+[ext_resource type="PackedScene" uid="uid://cy7fctg1ku030" path="res://scenes/shared/player/player.tscn" id="1_8tpjt"]
+
+[node name="Bot" unique_id=123254332 instance=ExtResource("1_8tpjt")]
+is_bot = true
+
+[node name="FusionReplicator" parent="." index="4" unique_id=1191609454]
+owner_mode = 3

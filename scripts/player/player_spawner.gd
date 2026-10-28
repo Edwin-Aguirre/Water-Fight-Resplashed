@@ -1,6 +1,7 @@
 extends Node3D
 
 const PLAYER = preload("uid://cy7fctg1ku030")
+const BOT = preload("uid://deab81abqryk")
 
 @onready var player_spawner: FusionSpawner = $PlayerSpawner
 @onready var player_spawn_points: Node3D = $PlayerSpawnPoints
@@ -16,6 +17,7 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(false)
 
 	player_spawner.add_spawnable_scene(PLAYER)
+	player_spawner.add_spawnable_scene(BOT)
 
 	var local_player = spawn_player()
 
@@ -313,7 +315,7 @@ func spawn_bots() -> void:
 
 		var bot_spawn_point = spawns[bot_spawn_index]
 
-		var bot = player_spawner.spawn(PLAYER)
+		var bot = player_spawner.spawn(BOT)
 
 		if bot == null:
 			push_error("Failed to spawn bot!")
@@ -410,7 +412,7 @@ func spawn_bots_at_team_spawns(spawns: Array) -> void:
 
 		var spawn_point = spawns[spawn_index]
 
-		var bot = player_spawner.spawn(PLAYER)
+		var bot = player_spawner.spawn(BOT)
 
 		if bot == null:
 			push_error("Failed to spawn bot!")
