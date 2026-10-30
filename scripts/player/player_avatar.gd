@@ -166,6 +166,14 @@ func _save_selected_icon(new_icon: int) -> void:
 
 	if index >= 0 and index < BotData.bots.size():
 		BotData.bots[index]["selected_index"] = new_icon
+
+	# Save updated bot colors to room properties.
+		var room = Fusion.get_room()
+
+		if room != null and Fusion.is_master_client():
+			room.set_properties({
+				"bot_data": JSON.stringify(BotData.bots)
+			})
 	else:
 		push_warning(
 			"Could not find BotData entry for: " + network_name
