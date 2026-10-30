@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="WaterFight!: Resplashed"
-run/main_scene="uid://cbyxomfxy25gc"
+run/main_scene="uid://d1iidk8i5l3w"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -32,6 +32,7 @@ const LEVEL_6 = preload("uid://cp3jqnc23niwx")
 @onready var remove_bot_button: Button = %RemoveBotButton
 @onready var game_mode_option_button: OptionButton = %GameModeOptionButton
 @onready var start_game_button: Button = %StartGameButton
+@onready var title_screen_button: Button = %TitleScreenButton
 
 var user_id: String
 var my_avatar: MarginContainer
@@ -57,6 +58,7 @@ func _ready() -> void:
 	add_bot_button.pressed.connect(_on_add_bot_pressed)
 	remove_bot_button.pressed.connect(_on_remove_bot_pressed)
 	start_game_button.pressed.connect(_on_load_level)
+	title_screen_button.pressed.connect(_on_title_screen_pressed)
 
 	_setup_game_mode_option_button()
 
@@ -69,6 +71,10 @@ func _ready() -> void:
 	_select_level(level_to_load)
 	_update_gamemode_label(selected_game_mode)
 	Fusion.register_broadcast_receiver(self)
+
+
+func _on_title_screen_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/shared/ui/title.tscn")
 
 
 func _exit_tree() -> void:

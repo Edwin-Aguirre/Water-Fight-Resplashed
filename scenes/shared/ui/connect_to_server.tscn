@@ -651,7 +651,8 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_toshf")
 theme_override_styles/focus = SubResource("StyleBoxFlat_47072")
 text = "Disconnect"
 
-[node name="MenuButton" type="Button" parent="Background/CreatePlayerPanel/CreateRoom/VBoxContainer" unique_id=1460535454]
+[node name="TitleScreenButton" type="Button" parent="Background/CreatePlayerPanel/CreateRoom/VBoxContainer" unique_id=1460535454]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
@@ -663,7 +664,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/focus = SubResource("StyleBoxFlat_47072")
-text = "Back to Menu"
+text = "Back to Title Screen"
 script = ExtResource("5_by8lx")
 hover_scale = Vector2(1.05, 1.05)
 

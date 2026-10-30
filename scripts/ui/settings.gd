@@ -49,6 +49,10 @@ var vignette: CanvasItem = null
 # =========================
 var player_mat = preload("uid://d370n55wbpqei")
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.is_echo():
+		if event.keycode == KEY_ESCAPE:
+			UIPopTween.pop_out(self)
 
 func _ready() -> void:
 	# Find level-specific nodes, if they exist.

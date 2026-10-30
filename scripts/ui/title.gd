@@ -1,0 +1,23 @@
+extends Node3D
+
+const CONNECT_TO_SERVER = preload("uid://cbyxomfxy25gc")
+
+@onready var play_game_button: Button = %PlayGameButton
+@onready var settings_button: Button = %SettingsButton
+@onready var quit_game_button: Button = %QuitGameButton
+@onready var settings: Control = $CanvasLayer/Settings
+
+func _ready() -> void:
+	play_game_button.pressed.connect(_on_play_game_button_pressed)
+	settings_button.pressed.connect(_on_settings_button_pressed)
+	quit_game_button.pressed.connect(_on_quit_game_button_pressed)
+	AudioManager.play_music(AudioManager.LOBBY)
+
+func _on_play_game_button_pressed() -> void:
+	get_tree().change_scene_to_packed(CONNECT_TO_SERVER)
+
+func _on_settings_button_pressed() -> void:
+	UIPopTween.pop_in(settings)
+
+func _on_quit_game_button_pressed() -> void:
+	get_tree().quit()
