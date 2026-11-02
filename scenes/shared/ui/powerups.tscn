@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://ciflgnvhms33e"]
 
+[ext_resource type="Script" uid="uid://b5bf1nttmj4qb" path="res://scripts/ui/powerups.gd" id="1_6woro"]
 [ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_c3s4j"]
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_syh5k"]
 [ext_resource type="PackedScene" uid="uid://ca2qnjyb1p344" path="res://scenes/shared/powerups/waterballoon_powerup.tscn" id="3_c3s4j"]
 [ext_resource type="PackedScene" uid="uid://ba7130s4g377y" path="res://scenes/shared/powerups/heart_powerup.tscn" id="3_k2mrf"]
+[ext_resource type="Script" uid="uid://cb04l8e2qcrbd" path="res://scripts/ui/ui_scroll.gd" id="4_6woro"]
 [ext_resource type="PackedScene" uid="uid://cncuoc0x0oint" path="res://scenes/shared/powerups/shield_powerup.tscn" id="4_syh5k"]
 [ext_resource type="PackedScene" uid="uid://c8c3irtybml6n" path="res://scenes/shared/powerups/strength_powerup.tscn" id="5_ik6fa"]
 [ext_resource type="PackedScene" uid="uid://c8gktsny40urc" path="res://scenes/shared/powerups/water_boost_powerup.tscn" id="6_jiy5n"]
@@ -142,6 +144,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_6woro")
 
 [node name="Panel" type="Panel" parent="." unique_id=702587849]
 texture_filter = 1
@@ -200,8 +203,10 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Panel/ContentMarginContainer/Powerups" unique_id=866862490]
+unique_name_in_owner = true
 layout_mode = 2
 vertical_scroll_mode = 3
+script = ExtResource("4_6woro")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer" unique_id=1329053050]
 layout_mode = 2
@@ -216,9 +221,11 @@ size_flags_vertical = 3
 theme_override_constants/separation = 20
 
 [node name="MainHeader" type="Panel" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content" unique_id=1080157497]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6f5wl")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/MainHeader" unique_id=2073342815]
@@ -247,6 +254,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart" unique_id=620342561]
@@ -309,6 +317,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon" unique_id=1128478253]
@@ -372,6 +381,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes" unique_id=445262521]
@@ -434,6 +444,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield" unique_id=382389439]
@@ -496,6 +507,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell" unique_id=232476795]
@@ -558,6 +570,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle" unique_id=837562258]
@@ -620,6 +633,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6f5wl")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/MountsHeader" unique_id=376767194]
@@ -648,6 +662,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car" unique_id=89006772]
@@ -710,6 +725,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart" unique_id=53610369]
@@ -772,6 +788,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_l1bnk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail" unique_id=385913928]

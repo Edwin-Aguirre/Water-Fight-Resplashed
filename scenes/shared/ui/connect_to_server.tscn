@@ -265,6 +265,69 @@ TooltipLabel/font_sizes/font_size = 25
 TooltipLabel/fonts/font = ExtResource("3_cusp7")
 TooltipPanel/styles/panel = SubResource("StyleBoxFlat_by8lx")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wi5tg"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eb2lb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8brka"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
 [sub_resource type="DPITexture" id="DPITexture_by8lx"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".75\" rx=\"2.333\"/><path fill=\"#1a1a1a\" d=\"m11.5 3.75-5.6 5.6-1.7-1.7-1.5 1.5 3.2 3.2 7.1-7.1z\"/></svg>
 "
@@ -385,6 +448,48 @@ VScrollBar/styles/grabber_pressed = SubResource("StyleBoxEmpty_qoojq")
 VScrollBar/styles/scroll = SubResource("StyleBoxEmpty_uhx4n")
 VScrollBar/styles/scroll_focus = SubResource("StyleBoxEmpty_by8lx")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qoojq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l7iwj"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
 [sub_resource type="LabelSettings" id="LabelSettings_wi5tg"]
 font = ExtResource("3_cusp7")
 font_size = 25
@@ -483,6 +588,69 @@ viewport_path = NodePath("Background/LevelsPanel/ContentLayout/CarouselArea/Card
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_by8lx"]
 viewport_path = NodePath("Background/LevelsPanel/ContentLayout/CarouselArea/CardWindow/CardStrip/Level6Button/SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j7pre"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fbk4j"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eloen"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [node name="ConnectToServer" type="Control" unique_id=1729232623]
 layout_mode = 3
@@ -803,6 +971,8 @@ custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
+focus_neighbor_left = NodePath("../../BackButton/LeaveButton")
+focus_neighbor_right = NodePath("../VBoxContainer/AddBotButton")
 theme = SubResource("Theme_l7iwj")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
@@ -812,6 +982,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bl2oa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wi5tg")
 text = " Start Game "
 script = ExtResource("5_by8lx")
 
@@ -824,6 +995,9 @@ theme_override_constants/separation = 5
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+focus_neighbor_left = NodePath("../../StartGameButton")
+focus_neighbor_right = NodePath("../../ChangeLevelButton")
+focus_neighbor_bottom = NodePath("../RemoveBotButton")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("3_cusp7")
@@ -832,6 +1006,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
+theme_override_styles/focus = SubResource("StyleBoxFlat_eb2lb")
 text = " Add Bot "
 script = ExtResource("5_by8lx")
 
@@ -839,6 +1014,8 @@ script = ExtResource("5_by8lx")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
+focus_neighbor_left = NodePath("../../StartGameButton")
+focus_neighbor_right = NodePath("../../ChangeLevelButton")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("3_cusp7")
@@ -847,14 +1024,18 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
+theme_override_styles/focus = SubResource("StyleBoxFlat_eb2lb")
 text = " Remove Bot "
 script = ExtResource("5_by8lx")
 
 [node name="ChangeLevelButton" type="Button" parent="Background/LobbyPanel/HostButtons" unique_id=1042127270]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
+focus_neighbor_left = NodePath("../VBoxContainer/AddBotButton")
+focus_neighbor_right = NodePath("../GameModeOptionButton")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("3_cusp7")
@@ -863,6 +1044,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bl2oa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_8brka")
 text = " Change Level "
 script = ExtResource("5_by8lx")
 
@@ -872,6 +1054,7 @@ custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_neighbor_left = NodePath("../ChangeLevelButton")
 theme = SubResource("Theme_by8lx")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
@@ -881,6 +1064,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bl2oa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_qoojq")
 alignment = 1
 selected = 0
 item_count = 3
@@ -907,6 +1091,7 @@ theme_override_constants/separation = 175
 [node name="LeaveButton" type="Button" parent="Background/LobbyPanel/BackButton" unique_id=2003479577]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+focus_neighbor_right = NodePath("../../HostButtons/StartGameButton")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("3_cusp7")
@@ -915,6 +1100,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
+theme_override_styles/focus = SubResource("StyleBoxFlat_l7iwj")
 text = " Leave Room "
 script = ExtResource("5_by8lx")
 
@@ -1007,6 +1193,7 @@ offset_right = 676.0
 offset_bottom = 275.00034
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_mode = 0
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
@@ -1071,6 +1258,7 @@ offset_right = 950.0
 offset_bottom = 275.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_mode = 0
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
@@ -1135,6 +1323,7 @@ offset_right = 1500.0
 offset_bottom = 275.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_mode = 0
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
@@ -1199,6 +1388,7 @@ offset_right = 1500.0
 offset_bottom = 275.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_mode = 0
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
@@ -1263,6 +1453,7 @@ offset_right = -50.0
 offset_bottom = 275.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_mode = 0
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
@@ -1327,6 +1518,7 @@ offset_right = 400.0
 offset_bottom = 275.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_mode = 0
 mouse_filter = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_8hg73")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_otupm")
@@ -1400,6 +1592,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bl2oa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_j7pre")
 text = "  <  "
 script = ExtResource("5_by8lx")
 
@@ -1421,6 +1614,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bl2oa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_j7pre")
 text = "  >  "
 script = ExtResource("5_by8lx")
 
@@ -1439,7 +1633,8 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="StartGameButton" type="Button" parent="Background/LevelsPanel/Buttons" unique_id=2014279129]
+[node name="StartFromLevelPanel" type="Button" parent="Background/LevelsPanel/Buttons" unique_id=2014279129]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -1452,24 +1647,17 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_e7oa4")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bl2oa")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_e7oa4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_fbk4j")
 text = " Start Game "
 script = ExtResource("5_by8lx")
 
-[node name="BackButton" type="HBoxContainer" parent="Background/LevelsPanel" unique_id=1699792721]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 30.0
-offset_top = -75.0
-offset_right = 178.0
-offset_bottom = -15.0
-grow_vertical = 0
-theme_override_constants/separation = 100
-
-[node name="BackButton" type="Button" parent="Background/LevelsPanel/BackButton" unique_id=1907288940]
+[node name="BackButton" type="Button" parent="Background/LevelsPanel" unique_id=1907288940]
 custom_minimum_size = Vector2(0, 60)
-layout_mode = 2
+layout_mode = 0
+offset_left = 30.0
+offset_top = 425.0
+offset_right = 207.0
+offset_bottom = 485.0
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("3_cusp7")
@@ -1478,6 +1666,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_t6u66")
 theme_override_styles/hover = SubResource("StyleBoxFlat_dv80n")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_t6u66")
+theme_override_styles/focus = SubResource("StyleBoxFlat_eloen")
 text = " Back to Room "
 script = ExtResource("5_by8lx")
 
@@ -1488,5 +1677,5 @@ layout_mode = 1
 [connection signal="pressed" from="Background/CreatePlayerPanel/CreateRoom/VBoxContainer/ConnectButton" to="." method="_connect_and_join_room"]
 [connection signal="pressed" from="Background/LobbyPanel/HostButtons/ChangeLevelButton" to="." method="_on_change_level"]
 [connection signal="pressed" from="Background/LobbyPanel/BackButton/LeaveButton" to="." method="_on_disconnect_from_server"]
-[connection signal="pressed" from="Background/LevelsPanel/Buttons/StartGameButton" to="." method="_on_load_level"]
-[connection signal="pressed" from="Background/LevelsPanel/BackButton/BackButton" to="." method="_on_back_to_lobby"]
+[connection signal="pressed" from="Background/LevelsPanel/Buttons/StartFromLevelPanel" to="." method="_on_load_level"]
+[connection signal="pressed" from="Background/LevelsPanel/BackButton" to="." method="_on_back_to_lobby"]

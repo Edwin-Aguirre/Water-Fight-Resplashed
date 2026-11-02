@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbq1tk2ap8pv1"
-path="res://.godot/imported/playstation_button_triangle.png-76b43689b54bacdcd70746ac80d87499.ctex"
+uid="uid://cunrwbdig4q5i"
+path="res://.godot/imported/playstation_trigger_r1.png-4c4efe61fa9978451ac6fcf65029d79e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/input_icons/controller/playstation_button_triangle.png"
-dest_files=["res://.godot/imported/playstation_button_triangle.png-76b43689b54bacdcd70746ac80d87499.ctex"]
+source_file="res://sprites/input_icons/controller/playstation_trigger_r1.png"
+dest_files=["res://.godot/imported/playstation_trigger_r1.png-4c4efe61fa9978451ac6fcf65029d79e.ctex"]
 
 [params]
 

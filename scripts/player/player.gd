@@ -683,7 +683,10 @@ func _handle_bot_reposition(delta: float) -> bool:
 # Input
 # =========================
 func _handle_input() -> void:
-	if not get_window().has_focus(): #Stops from moving both players for controllers
+	if not get_window().has_focus() or not InputManager.gameplay_input_enabled:
+		move_input = Vector2.ZERO
+		move_direction = Vector3.ZERO
+		velocity = Vector3.ZERO
 		return
 
 	move_input = Input.get_vector(

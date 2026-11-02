@@ -1,3 +1,4 @@
+
 extends Control
 
 # =========================
@@ -13,6 +14,11 @@ extends Control
 @onready var controls_panel: MarginContainer = %Controls
 @onready var credits_panel: MarginContainer = %Credits
 
+var current_tab_index: int = 0
+
+var tab_buttons: Array[Button] = []
+var tab_panels: Array[Control] = []
+
 
 # =========================
 # Video Settings
@@ -26,6 +32,7 @@ extends Control
 @onready var blur_slider: HSlider = %BlurSlider
 @onready var ssao_check_button: CheckButton = %SSAOCheckButton
 @onready var ssil_check_button: CheckButton = %SSILCheckButton
+@onready var video_scroll_container: ScrollContainer = %VideoScrollContainer
 
 
 # =========================
@@ -37,11 +44,26 @@ extends Control
 
 
 # =========================
+# Controls Settings
+# =========================
+@onready var controls_scroll_container: ScrollContainer = %ControlsScrollContainer
+@onready var menu_button: Panel = %Menu
+
+
+# =========================
+# Credits Settings
+# =========================
+@onready var credits_scroll_container: ScrollContainer = %CreditsScrollContainer
+
+
+# =========================
 # Optional Level-Specific Nodes
 # =========================
 var world_environment: WorldEnvironment = null
 var blur_mat: ShaderMaterial = null
 var vignette: CanvasItem = null
+
+var return_focus_button: Control = null
 
 
 # =========================
@@ -49,11 +71,50 @@ var vignette: CanvasItem = null
 # =========================
 var player_mat = preload("uid://d370n55wbpqei")
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.is_echo():
-		if event.keycode == KEY_ESCAPE:
-			UIPopTween.pop_out(self)
 
+# =========================
+# Input
+# =========================
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		close_settings()
+
+
+func _process(_delta: float) -> void:
+	if not is_visible_in_tree():
+		return
+
+	if Input.is_action_just_pressed("settings_tab_next"):
+		_change_tab(1)
+
+	elif Input.is_action_just_pressed("settings_tab_previous"):
+		_change_tab(-1)
+
+
+# =========================
+# Open / Close Settings
+# =========================
+func open_settings(return_button: Control) -> void:
+	return_focus_button = return_button
+
+	UIPopTween.pop_in(self)
+
+	_select_tab(0)
+
+
+func close_settings() -> void:
+	UIPopTween.pop_out(self)
+
+	InputManager.set_focus_target(return_focus_button)
+
+
+# =========================
+# Ready
+# =========================
 func _ready() -> void:
 	# Find level-specific nodes, if they exist.
 	world_environment = get_tree().get_first_node_in_group(
@@ -70,18 +131,34 @@ func _ready() -> void:
 
 	if blur_node != null:
 		blur_mat = blur_node.material as ShaderMaterial
-	
+
 	SettingsManager.apply_scene_settings()
-	
+
 	# Connect tab buttons.
 	video_button.pressed.connect(_on_video_button_pressed)
 	audio_button.pressed.connect(_on_audio_button_pressed)
 	controls_button.pressed.connect(_on_controls_button_pressed)
 	credits_button.pressed.connect(_on_credits_button_pressed)
 
+	# Initialize tab navigation arrays.
+	tab_buttons = [
+		video_button,
+		audio_button,
+		controls_button,
+		credits_button
+	]
+
+	tab_panels = [
+		video_panel,
+		audio_panel,
+		controls_panel,
+		credits_panel
+	]
+
 	# Connect general video settings.
 	screen_check_button.pressed.connect(_on_toggle_window_mode)
 	v_sync_check_button.pressed.connect(_on_toggle_vsync)
+
 	x_ray_check_button.button_pressed = SettingsManager.xray_enabled
 	x_ray_check_button.pressed.connect(_on_toggle_xray)
 
@@ -145,25 +222,69 @@ func _ready() -> void:
 
 	# Show the default settings page.
 	_show_tab(video_panel)
+	
+	# Fix controller clipping the last item
+	var video_inputs: Array[Control] = [
+		resolution_slider, screen_check_button, v_sync_check_button,
+		x_ray_check_button, vignette_check_button, blur_slider,
+		ssao_check_button, ssil_check_button
+	]
+	
+	for input in video_inputs:
+		input.focus_entered.connect(func():
+			video_scroll_container.ensure_control_visible(input.get_parent())
+		)
+
+	# Keep your unique menu button connection separate
+	menu_button.focus_entered.connect(func():
+		controls_scroll_container.ensure_control_visible(menu_button)
+	)
+
+
+# =========================
+# Tab Navigation
+# =========================
+func _change_tab(direction: int) -> void:
+	var next_index := wrapi(
+		current_tab_index + direction,
+		0,
+		tab_buttons.size()
+	)
+
+	_select_tab(next_index)
+
+
+func _select_tab(index: int) -> void:
+	current_tab_index = index
+
+	_show_tab(tab_panels[current_tab_index])
+	tab_buttons[current_tab_index].button_pressed = true
+	video_scroll_container.scroll_vertical = 0
+	controls_scroll_container.scroll_vertical = 0
+	credits_scroll_container.scroll_vertical = 0
+
+	InputManager.set_focus_target(
+		tab_buttons[current_tab_index]
+	)
 
 
 # =========================
 # Settings Tabs
 # =========================
 func _on_video_button_pressed() -> void:
-	_show_tab(video_panel)
+	_select_tab(0)
 
 
 func _on_audio_button_pressed() -> void:
-	_show_tab(audio_panel)
+	_select_tab(1)
 
 
 func _on_controls_button_pressed() -> void:
-	_show_tab(controls_panel)
+	_select_tab(2)
 
 
 func _on_credits_button_pressed() -> void:
-	_show_tab(credits_panel)
+	_select_tab(3)
 
 
 func _show_tab(selected_panel: Control) -> void:

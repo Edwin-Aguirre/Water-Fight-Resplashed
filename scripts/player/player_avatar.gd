@@ -82,6 +82,8 @@ func update_buttons() -> void:
 		left_button.hide()
 		right_button.hide()
 
+	call_deferred("update_focus_neighbors")
+
 
 func update_icon() -> void:
 	if not is_node_ready():
@@ -207,3 +209,64 @@ func _rebuild_bot_data() -> void:
 			"nickname": avatar.network_name,
 			"selected_index": avatar.network_icon
 		})
+
+
+func update_focus_neighbors() -> void:
+	var parent_container := get_parent()
+
+	if not parent_container is HBoxContainer:
+		return
+
+	var avatars: Array = []
+
+	for child in parent_container.get_children():
+		if not child.is_in_group("PlayerAvatar"):
+			continue
+
+		if child.is_queued_for_deletion():
+			continue
+
+		if not child.is_visible_in_tree():
+			continue
+
+		if not child.left_button.visible or not child.right_button.visible:
+			continue
+
+		avatars.append(child)
+
+	for i in range(avatars.size()):
+		var avatar = avatars[i]
+		var left: Button = avatar.left_button
+		var right: Button = avatar.right_button
+
+		# Connect the two arrows on the same avatar.
+		left.focus_neighbor_right = left.get_path_to(right)
+		right.focus_neighbor_left = right.get_path_to(left)
+
+		# Default to staying on the current button at the ends.
+		left.focus_neighbor_left = NodePath(".")
+		right.focus_neighbor_right = NodePath(".")
+
+		# Connect this avatar to the next avatar.
+		if i + 1 < avatars.size():
+			var next_avatar = avatars[i + 1]
+
+			# Moving right goes to the next avatar's left arrow.
+			right.focus_neighbor_right = \
+				right.get_path_to(next_avatar.left_button)
+
+			# Moving left returns to this avatar's right arrow.
+			next_avatar.left_button.focus_neighbor_left = \
+				next_avatar.left_button.get_path_to(right)
+
+		# Connect this avatar to the previous avatar.
+		if i > 0:
+			var previous_avatar = avatars[i - 1]
+
+			# Moving left goes to the previous avatar's right arrow.
+			left.focus_neighbor_left = \
+				left.get_path_to(previous_avatar.right_button)
+
+			# Moving right returns to this avatar's left arrow.
+			previous_avatar.right_button.focus_neighbor_right = \
+				previous_avatar.right_button.get_path_to(left)

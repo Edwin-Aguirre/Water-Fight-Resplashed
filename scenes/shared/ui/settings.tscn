@@ -17,8 +17,13 @@
 [ext_resource type="Texture2D" uid="uid://ciw24lgfi6hie" path="res://sprites/input_icons/controller/playstation_stick_l_right.png" id="13_pc43o"]
 [ext_resource type="Texture2D" uid="uid://jmrnh50qibrp" path="res://sprites/input_icons/controller/xbox_button_a.png" id="15_676mv"]
 [ext_resource type="Texture2D" uid="uid://p6h7o2005v67" path="res://sprites/input_icons/controller/playstation_button_cross.png" id="16_xhmjy"]
-[ext_resource type="Texture2D" uid="uid://da3t73n0ycys1" path="res://sprites/input_icons/controller/xbox_button_y.png" id="18_t2o5v"]
-[ext_resource type="Texture2D" uid="uid://dbq1tk2ap8pv1" path="res://sprites/input_icons/controller/playstation_button_triangle.png" id="19_7wqr1"]
+[ext_resource type="Texture2D" uid="uid://bqaphx7vug37l" path="res://sprites/input_icons/controller/xbox_button_b.png" id="18_cbbqq"]
+[ext_resource type="Texture2D" uid="uid://dfwj03qoyu32w" path="res://sprites/input_icons/controller/xbox_lb.png" id="18_t2o5v"]
+[ext_resource type="Texture2D" uid="uid://2ucrble6xddx" path="res://sprites/input_icons/controller/playstation_trigger_l1.png" id="19_7wqr1"]
+[ext_resource type="Texture2D" uid="uid://qqmtn73lrn5" path="res://sprites/input_icons/controller/playstation_button_circle.png" id="19_ro18p"]
+[ext_resource type="Texture2D" uid="uid://0m6gjiin2osy" path="res://sprites/input_icons/controller/xbox_rb.png" id="20_kfsbr"]
+[ext_resource type="Script" uid="uid://cb04l8e2qcrbd" path="res://scripts/ui/ui_scroll.gd" id="20_ro18p"]
+[ext_resource type="Texture2D" uid="uid://cunrwbdig4q5i" path="res://sprites/input_icons/controller/playstation_trigger_r1.png" id="21_8yeso"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0wix"]
 shader = ExtResource("1_ao6hw")
@@ -127,6 +132,27 @@ shadow_size = 1
 shadow_offset = Vector2(0, 2)
 anti_aliasing_size = 0.5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_676mv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
 [sub_resource type="ButtonGroup" id="ButtonGroup_w0wix"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_w0wix"]
@@ -194,17 +220,152 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 corner_detail = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pc43o"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x8wpn"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.4895361, 1.0496454, 1.0967574, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-corner_detail = 6
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.7490196)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xhmjy"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2o5v"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7wqr1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kfsbr"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pcp26"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.7490196)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8yeso"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="ImageTexture" id="ImageTexture_o7fkr"]
 
@@ -342,6 +503,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../../ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Resolution/MarginContainer/Resolution/ResolutionSlider")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("2_0kdln")
@@ -350,6 +512,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+theme_override_styles/focus = SubResource("StyleBoxFlat_676mv")
 toggle_mode = true
 button_pressed = true
 button_group = SubResource("ButtonGroup_w0wix")
@@ -370,6 +533,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+theme_override_styles/focus = SubResource("StyleBoxFlat_676mv")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_w0wix")
 text = "Audio"
@@ -381,6 +545,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_bottom = NodePath("../../../ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Up")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("2_0kdln")
@@ -389,6 +554,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+theme_override_styles/focus = SubResource("StyleBoxFlat_676mv")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_w0wix")
 text = "Controls"
@@ -408,6 +574,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_4s4k2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_w0wix")
 theme_override_styles/hover = SubResource("StyleBoxFlat_3l22b")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_dpgw7")
+theme_override_styles/focus = SubResource("StyleBoxFlat_676mv")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_w0wix")
 text = "Credits"
@@ -431,29 +598,33 @@ theme_override_constants/margin_bottom = 15
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel/ContentMarginContainer/Video" unique_id=124971007]
+[node name="VideoScrollContainer" type="ScrollContainer" parent="Panel/ContentMarginContainer/Video" unique_id=124971007]
+unique_name_in_owner = true
 layout_mode = 2
+follow_focus = true
 vertical_scroll_mode = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer" unique_id=1906578545]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer" unique_id=1906578545]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/margin_bottom = 2
 
-[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer" unique_id=765138644]
+[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer" unique_id=765138644]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="DisplayHeader" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=687162890]
+[node name="DisplayHeader" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=687162890]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_vertical = 3
+focus_neighbor_top = NodePath("../../../../../../TabsMarginContainer/TabsHBoxContainer/VideoButton")
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w0wix")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/DisplayHeader" unique_id=876215368]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/DisplayHeader" unique_id=876215368]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -463,25 +634,25 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Display" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/DisplayHeader/MarginContainer" unique_id=149062067]
+[node name="Display" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/DisplayHeader/MarginContainer" unique_id=149062067]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/DisplayHeader/MarginContainer/Display" unique_id=1079517422]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/DisplayHeader/MarginContainer/Display" unique_id=1079517422]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Display"
 label_settings = SubResource("LabelSettings_w0wix")
 horizontal_alignment = 1
 
-[node name="Resolution" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=1780017902]
+[node name="Resolution" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=1780017902]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Resolution" unique_id=390875430]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Resolution" unique_id=390875430]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -491,12 +662,12 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Resolution" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Resolution/MarginContainer" unique_id=2100399825]
+[node name="Resolution" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Resolution/MarginContainer" unique_id=2100399825]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Resolution/MarginContainer/Resolution" unique_id=1174310473]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Resolution/MarginContainer/Resolution" unique_id=1174310473]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Changes the internal resolution used to render the 3D scene. 
@@ -506,25 +677,26 @@ theme = SubResource("Theme_pc43o")
 text = "Resolution Scale"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="ResolutionSlider" type="HSlider" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Resolution/MarginContainer/Resolution" unique_id=1831249224]
+[node name="ResolutionSlider" type="HSlider" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Resolution/MarginContainer/Resolution" unique_id=1831249224]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+focus_neighbor_top = NodePath("../../../../DisplayHeader")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_x8wpn")
 min_value = 0.5
 max_value = 1.0
 step = 0.1
 value = 1.0
 
-[node name="Screen" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=1153940181]
+[node name="Screen" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=1153940181]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Screen" unique_id=1102084254]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Screen" unique_id=1102084254]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -534,12 +706,12 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Screen" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Screen/MarginContainer" unique_id=380790096]
+[node name="Screen" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Screen/MarginContainer" unique_id=380790096]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Screen/MarginContainer/Screen" unique_id=1706932679]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Screen/MarginContainer/Screen" unique_id=1706932679]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Toggles between fullscreen and windowed mode."
@@ -548,19 +720,19 @@ theme = SubResource("Theme_pc43o")
 text = "Fullscreen"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="ScreenCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Screen/MarginContainer/Screen" unique_id=140362965]
+[node name="ScreenCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Screen/MarginContainer/Screen" unique_id=140362965]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_styles/focus = SubResource("StyleBoxFlat_xhmjy")
 theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
 
-[node name="VSync" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=1560244206]
+[node name="VSync" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=1560244206]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/VSync" unique_id=1122854577]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/VSync" unique_id=1122854577]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -570,12 +742,12 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="VSync" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/VSync/MarginContainer" unique_id=1812615059]
+[node name="VSync" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/VSync/MarginContainer" unique_id=1812615059]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/VSync/MarginContainer/VSync" unique_id=452727969]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/VSync/MarginContainer/VSync" unique_id=452727969]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Helps prevent screen tearing by synchronizing frame output with your display. 
@@ -585,20 +757,20 @@ theme = SubResource("Theme_pc43o")
 text = "V-Sync"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="VSyncCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/VSync/MarginContainer/VSync" unique_id=1767429981]
+[node name="VSyncCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/VSync/MarginContainer/VSync" unique_id=1767429981]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_styles/focus = SubResource("StyleBoxFlat_t2o5v")
 theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
 button_pressed = true
 
-[node name="VisualEffectsHeader" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=1083204264]
+[node name="VisualEffectsHeader" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=1083204264]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_w0wix")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/VisualEffectsHeader" unique_id=928150429]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/VisualEffectsHeader" unique_id=928150429]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -608,25 +780,25 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="VisualEffects" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/VisualEffectsHeader/MarginContainer" unique_id=1953733488]
+[node name="VisualEffects" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/VisualEffectsHeader/MarginContainer" unique_id=1953733488]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/VisualEffectsHeader/MarginContainer/VisualEffects" unique_id=996866458]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/VisualEffectsHeader/MarginContainer/VisualEffects" unique_id=996866458]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Visual Effects"
 label_settings = SubResource("LabelSettings_w0wix")
 horizontal_alignment = 1
 
-[node name="XRay" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=719155980]
+[node name="XRay" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=719155980]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/XRay" unique_id=1634966409]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/XRay" unique_id=1634966409]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -636,11 +808,11 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="XRay" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/XRay/MarginContainer" unique_id=52153696]
+[node name="XRay" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/XRay/MarginContainer" unique_id=52153696]
 layout_mode = 2
 size_flags_vertical = 6
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/XRay/MarginContainer/XRay" unique_id=1354279208]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/XRay/MarginContainer/XRay" unique_id=1354279208]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Allows players to remain visible through walls and other obstacles."
@@ -649,20 +821,20 @@ theme = SubResource("Theme_pc43o")
 text = "X-Ray"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="XRayCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/XRay/MarginContainer/XRay" unique_id=47072813]
+[node name="XRayCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/XRay/MarginContainer/XRay" unique_id=47072813]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_styles/focus = SubResource("StyleBoxFlat_7wqr1")
 theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
 button_pressed = true
 
-[node name="Vignette" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=299761294]
+[node name="Vignette" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=299761294]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Vignette" unique_id=415128173]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Vignette" unique_id=415128173]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -672,12 +844,12 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Vignette" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Vignette/MarginContainer" unique_id=1406520971]
+[node name="Vignette" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Vignette/MarginContainer" unique_id=1406520971]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Vignette/MarginContainer/Vignette" unique_id=87014122]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Vignette/MarginContainer/Vignette" unique_id=87014122]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Toggles the darkened edges around the screen to draw attention toward the center."
@@ -686,20 +858,20 @@ theme = SubResource("Theme_pc43o")
 text = "Vignette"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="VignetteCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Vignette/MarginContainer/Vignette" unique_id=861493524]
+[node name="VignetteCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Vignette/MarginContainer/Vignette" unique_id=861493524]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_styles/focus = SubResource("StyleBoxFlat_kfsbr")
 theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
 button_pressed = true
 
-[node name="Blur" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=1636100752]
+[node name="Blur" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=1636100752]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Blur" unique_id=1648398722]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Blur" unique_id=1648398722]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -709,12 +881,12 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Blur" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Blur/MarginContainer" unique_id=1222554801]
+[node name="Blur" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Blur/MarginContainer" unique_id=1222554801]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Blur/MarginContainer/Blur" unique_id=724215507]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Blur/MarginContainer/Blur" unique_id=724215507]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Adjusts the strength of the screen blur effect."
@@ -723,23 +895,23 @@ theme = SubResource("Theme_pc43o")
 text = "Blur"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="BlurSlider" type="HSlider" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/Blur/MarginContainer/Blur" unique_id=1480170930]
+[node name="BlurSlider" type="HSlider" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/Blur/MarginContainer/Blur" unique_id=1480170930]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pcp26")
 max_value = 8.0
 value = 2.0
 
-[node name="SSAO" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=487095886]
+[node name="SSAO" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=487095886]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/SSAO" unique_id=1505405956]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/SSAO" unique_id=1505405956]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -749,12 +921,12 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="SSAO" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/SSAO/MarginContainer" unique_id=628457260]
+[node name="SSAO" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/SSAO/MarginContainer" unique_id=628457260]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/SSAO/MarginContainer/SSAO" unique_id=1703996465]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/SSAO/MarginContainer/SSAO" unique_id=1703996465]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Screen Space Ambient Occlusion
@@ -765,20 +937,20 @@ theme = SubResource("Theme_pc43o")
 text = "SSAO"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="SSAOCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/SSAO/MarginContainer/SSAO" unique_id=1785765804]
+[node name="SSAOCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/SSAO/MarginContainer/SSAO" unique_id=1785765804]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_styles/focus = SubResource("StyleBoxFlat_8yeso")
 theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
 button_pressed = true
 
-[node name="SSIL" type="Panel" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content" unique_id=813982058]
+[node name="SSIL" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=813982058]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/SSIL" unique_id=1946806089]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/SSIL" unique_id=1946806089]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -788,12 +960,12 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="SSIL" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/SSIL/MarginContainer" unique_id=947035130]
+[node name="SSIL" type="HBoxContainer" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/SSIL/MarginContainer" unique_id=947035130]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/SSIL/MarginContainer/SSIL" unique_id=1788952899]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/SSIL/MarginContainer/SSIL" unique_id=1788952899]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Screen Space Indirect Lighting
@@ -804,10 +976,10 @@ theme = SubResource("Theme_pc43o")
 text = "SSIL"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="SSILCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/ScrollContainer/MarginContainer/Content/SSIL/MarginContainer/SSIL" unique_id=184414857]
+[node name="SSILCheckButton" type="CheckButton" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content/SSIL/MarginContainer/SSIL" unique_id=184414857]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
+theme_override_styles/focus = SubResource("StyleBoxFlat_8yeso")
 theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
 button_pressed = true
 
@@ -854,8 +1026,9 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+focus_neighbor_top = NodePath("../../../../../../../TabsMarginContainer/TabsHBoxContainer/AudioButton")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_x8wpn")
 max_value = 1.0
 step = 0.01
 value = 1.0
@@ -896,7 +1069,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_x8wpn")
 max_value = 1.0
 step = 0.01
 value = 1.0
@@ -938,7 +1111,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_cbbqq")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pc43o")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_x8wpn")
 max_value = 1.0
 step = 0.01
 value = 1.0
@@ -948,29 +1121,32 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel/ContentMarginContainer/Controls" unique_id=852389113]
+[node name="ControlsScrollContainer" type="ScrollContainer" parent="Panel/ContentMarginContainer/Controls" unique_id=852389113]
+unique_name_in_owner = true
 layout_mode = 2
 vertical_scroll_mode = 3
+script = ExtResource("20_ro18p")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer" unique_id=1206526582]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer" unique_id=1206526582]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/margin_bottom = 2
 
-[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer" unique_id=1926155129]
+[node name="Content" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer" unique_id=1926155129]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="MovementHeader" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=1953851855]
+[node name="MovementHeader" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=1953851855]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_vertical = 3
+focus_neighbor_top = NodePath("../../../../../../TabsMarginContainer/TabsHBoxContainer/ControlsButton")
 theme_override_styles/panel = SubResource("StyleBoxFlat_w0wix")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/MovementHeader" unique_id=1712452168]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/MovementHeader" unique_id=1712452168]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -982,29 +1158,30 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/MovementHeader/MarginContainer" unique_id=1297207333]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/MovementHeader/MarginContainer" unique_id=1297207333]
 layout_mode = 2
 theme_override_constants/separation = -10
 
-[node name="Movement" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/MovementHeader/MarginContainer/VBoxContainer" unique_id=563953843]
+[node name="Movement" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/MovementHeader/MarginContainer/VBoxContainer" unique_id=563953843]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/MovementHeader/MarginContainer/VBoxContainer/Movement" unique_id=721945058]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/MovementHeader/MarginContainer/VBoxContainer/Movement" unique_id=721945058]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Movement"
 label_settings = SubResource("LabelSettings_w0wix")
 horizontal_alignment = 1
 
-[node name="Up" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=1860199295]
+[node name="Up" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=1860199295]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Up" unique_id=1498057355]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Up" unique_id=1498057355]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1016,22 +1193,22 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Up/MarginContainer" unique_id=1370077395]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Up/MarginContainer" unique_id=1370077395]
 layout_mode = 2
 theme_override_constants/separation = -10
 
-[node name="Up" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Up/MarginContainer/VBoxContainer" unique_id=1002592335]
+[node name="Up" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Up/MarginContainer/VBoxContainer" unique_id=1002592335]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Up/MarginContainer/VBoxContainer/Up" unique_id=191524890]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Up/MarginContainer/VBoxContainer/Up" unique_id=191524890]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Move Up"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Up/MarginContainer/VBoxContainer/Up" unique_id=1493971446]
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Up/MarginContainer/VBoxContainer/Up" unique_id=1493971446]
 modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
@@ -1043,12 +1220,13 @@ keyboard_texture = ExtResource("5_3l22b")
 xbox_texture = ExtResource("7_plh61")
 playstation_texture = ExtResource("7_plh61")
 
-[node name="Left" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=1234506253]
+[node name="Left" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=1234506253]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Left" unique_id=614803465]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Left" unique_id=614803465]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1058,18 +1236,18 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Left" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Left/MarginContainer" unique_id=1997119638]
+[node name="Left" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Left/MarginContainer" unique_id=1997119638]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Left/MarginContainer/Left" unique_id=44602788]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Left/MarginContainer/Left" unique_id=44602788]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Move Left"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Left/MarginContainer/Left" unique_id=671778324]
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Left/MarginContainer/Left" unique_id=671778324]
 modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
@@ -1081,12 +1259,13 @@ keyboard_texture = ExtResource("6_dpgw7")
 xbox_texture = ExtResource("9_cbbqq")
 playstation_texture = ExtResource("9_cbbqq")
 
-[node name="Down" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=2031358196]
+[node name="Down" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=2031358196]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Down" unique_id=484227457]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Down" unique_id=484227457]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1096,18 +1275,18 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Down" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Down/MarginContainer" unique_id=1574226908]
+[node name="Down" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Down/MarginContainer" unique_id=1574226908]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Down/MarginContainer/Down" unique_id=589528488]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Down/MarginContainer/Down" unique_id=589528488]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Move Down"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Down/MarginContainer/Down" unique_id=1484011412]
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Down/MarginContainer/Down" unique_id=1484011412]
 modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
@@ -1119,12 +1298,13 @@ keyboard_texture = ExtResource("7_o7fkr")
 xbox_texture = ExtResource("11_ro18p")
 playstation_texture = ExtResource("11_ro18p")
 
-[node name="Right" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=1585928617]
+[node name="Right" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=1585928617]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Right" unique_id=491783582]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Right" unique_id=491783582]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1134,18 +1314,18 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Right" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Right/MarginContainer" unique_id=2129554484]
+[node name="Right" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Right/MarginContainer" unique_id=2129554484]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Right/MarginContainer/Right" unique_id=809777017]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Right/MarginContainer/Right" unique_id=809777017]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Move Right"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Right/MarginContainer/Right" unique_id=748773784]
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Right/MarginContainer/Right" unique_id=748773784]
 modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
@@ -1157,13 +1337,13 @@ keyboard_texture = ExtResource("8_plh61")
 xbox_texture = ExtResource("13_pc43o")
 playstation_texture = ExtResource("13_pc43o")
 
-[node name="CombatHeader" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=247065701]
+[node name="CombatHeader" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=247065701]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_w0wix")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/CombatHeader" unique_id=1372851038]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/CombatHeader" unique_id=1372851038]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1175,28 +1355,29 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/CombatHeader/MarginContainer" unique_id=755049428]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/CombatHeader/MarginContainer" unique_id=755049428]
 layout_mode = 2
 theme_override_constants/separation = -10
 
-[node name="Combat" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/CombatHeader/MarginContainer/VBoxContainer" unique_id=249562379]
+[node name="Combat" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/CombatHeader/MarginContainer/VBoxContainer" unique_id=249562379]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/CombatHeader/MarginContainer/VBoxContainer/Combat" unique_id=1090046778]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/CombatHeader/MarginContainer/VBoxContainer/Combat" unique_id=1090046778]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Combat"
 label_settings = SubResource("LabelSettings_w0wix")
 horizontal_alignment = 1
 
-[node name="Throw" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=1113985641]
+[node name="Throw" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=1113985641]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Throw" unique_id=73246088]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Throw" unique_id=73246088]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1206,18 +1387,18 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Throw" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Throw/MarginContainer" unique_id=1722678119]
+[node name="Throw" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Throw/MarginContainer" unique_id=1722678119]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Throw/MarginContainer/Throw" unique_id=122203098]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Throw/MarginContainer/Throw" unique_id=122203098]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Throw"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Throw/MarginContainer/Throw" unique_id=1586453789]
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Throw/MarginContainer/Throw" unique_id=1586453789]
 modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
@@ -1229,13 +1410,13 @@ keyboard_texture = ExtResource("9_cbhlg")
 xbox_texture = ExtResource("15_676mv")
 playstation_texture = ExtResource("16_xhmjy")
 
-[node name="UIHeader" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=921144369]
+[node name="UIHeader" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=921144369]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_w0wix")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/UIHeader" unique_id=1006642442]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/UIHeader" unique_id=1006642442]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1247,28 +1428,29 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/UIHeader/MarginContainer" unique_id=818677812]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/UIHeader/MarginContainer" unique_id=818677812]
 layout_mode = 2
 theme_override_constants/separation = -10
 
-[node name="UI" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/UIHeader/MarginContainer/VBoxContainer" unique_id=1001788914]
+[node name="UI" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/UIHeader/MarginContainer/VBoxContainer" unique_id=1001788914]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/UIHeader/MarginContainer/VBoxContainer/UI" unique_id=550781779]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/UIHeader/MarginContainer/VBoxContainer/UI" unique_id=550781779]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "UI"
 label_settings = SubResource("LabelSettings_w0wix")
 horizontal_alignment = 1
 
-[node name="Menu" type="Panel" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content" unique_id=295834962]
+[node name="LeftTab" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=295834962]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+focus_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Menu" unique_id=535624790]
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/LeftTab" unique_id=535624790]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1278,18 +1460,18 @@ grow_vertical = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_right = 10
 
-[node name="Menu" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Menu/MarginContainer" unique_id=1798211912]
+[node name="Menu" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/LeftTab/MarginContainer" unique_id=1798211912]
 layout_mode = 2
 size_flags_vertical = 6
 theme_override_constants/separation = 300
 
-[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Menu/MarginContainer/Menu" unique_id=1636222697]
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/LeftTab/MarginContainer/Menu" unique_id=1636222697]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Open Menu"
+text = "Left Tab"
 label_settings = SubResource("LabelSettings_w0wix")
 
-[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ScrollContainer/MarginContainer/Content/Menu/MarginContainer/Menu" unique_id=1776733914]
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/LeftTab/MarginContainer/Menu" unique_id=1776733914]
 modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
@@ -1300,6 +1482,85 @@ script = ExtResource("6_o7fkr")
 keyboard_texture = ExtResource("11_o7fkr")
 xbox_texture = ExtResource("18_t2o5v")
 playstation_texture = ExtResource("19_7wqr1")
+
+[node name="RightTab" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=2079506420]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/RightTab" unique_id=439657560]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Menu" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/RightTab/MarginContainer" unique_id=1444361777]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/RightTab/MarginContainer/Menu" unique_id=445068873]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Right Tab"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/RightTab/MarginContainer/Menu" unique_id=1322714003]
+modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("11_o7fkr")
+stretch_mode = 3
+script = ExtResource("6_o7fkr")
+keyboard_texture = ExtResource("11_o7fkr")
+xbox_texture = ExtResource("20_kfsbr")
+playstation_texture = ExtResource("21_8yeso")
+
+[node name="Menu" type="Panel" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content" unique_id=767963549]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Menu" unique_id=166657373]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Menu" type="HBoxContainer" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Menu/MarginContainer" unique_id=1945349408]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 300
+
+[node name="Label" type="Label" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Menu/MarginContainer/Menu" unique_id=419756298]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Open Menu"
+label_settings = SubResource("LabelSettings_w0wix")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/ContentMarginContainer/Controls/ControlsScrollContainer/MarginContainer/Content/Menu/MarginContainer/Menu" unique_id=1937947756]
+modulate = Color(0.3529412, 0.77254903, 0.80784315, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("11_o7fkr")
+stretch_mode = 3
+script = ExtResource("6_o7fkr")
+keyboard_texture = ExtResource("11_o7fkr")
+xbox_texture = ExtResource("18_cbbqq")
+playstation_texture = ExtResource("19_ro18p")
 
 [node name="Credits" type="MarginContainer" parent="Panel/ContentMarginContainer" unique_id=1968825151]
 unique_name_in_owner = true
@@ -1316,26 +1577,33 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_en8vr")
 
-[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Credits/Content/Panel" unique_id=1603993870]
+[node name="CreditsScrollContainer" type="ScrollContainer" parent="Panel/ContentMarginContainer/Credits/Content/Panel" unique_id=663504945]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+script = ExtResource("20_ro18p")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/ContentMarginContainer/Credits/Content/Panel/CreditsScrollContainer" unique_id=1603993870]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="Label" type="RichTextLabel" parent="Panel/ContentMarginContainer/Credits/Content/Panel/MarginContainer" unique_id=1969009245]
+[node name="CreditsLabel" type="Label" parent="Panel/ContentMarginContainer/Credits/Content/Panel/CreditsScrollContainer/MarginContainer" unique_id=1181154694]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = SubResource("Theme_o7fkr")
 theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
 theme_override_constants/outline_size = 13
-theme_override_fonts/normal_font = ExtResource("2_0kdln")
-theme_override_font_sizes/normal_font_size = 25
 text = "Credits
 
 Input prompts by Kenney
@@ -1372,4 +1640,7 @@ http://creativecommons.org/licenses/by/4.0/
 \"Video Dungeon Crawl\" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/"
+label_settings = SubResource("LabelSettings_w0wix")
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

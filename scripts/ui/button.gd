@@ -14,6 +14,8 @@ func _ready() -> void:
 	mouse_exited.connect(_on_mouse_exited)
 	button_down.connect(_on_button_down)
 	button_up.connect(_on_button_up)
+	focus_entered.connect(_on_mouse_entered)
+	focus_exited.connect(_on_mouse_exited)
 
 func _start_tween(target_scale: Vector2, duration: float) -> void:
 	# Kill the active tween to prevent jittering

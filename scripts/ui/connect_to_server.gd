@@ -33,6 +33,8 @@ const LEVEL_6 = preload("uid://cp3jqnc23niwx")
 @onready var game_mode_option_button: OptionButton = %GameModeOptionButton
 @onready var start_game_button: Button = %StartGameButton
 @onready var title_screen_button: Button = %TitleScreenButton
+@onready var start_from_level_panel: Button = %StartFromLevelPanel
+@onready var change_level_button: Button = %ChangeLevelButton
 
 var user_id: String
 var my_avatar: MarginContainer
@@ -45,6 +47,7 @@ var _returning_to_create_player := false
 
 
 func _ready() -> void:
+	InputManager.set_focus_target(nickname_input)
 	get_tree().set_auto_accept_quit(false)
 
 	add_to_group("Lobby")
@@ -311,6 +314,7 @@ func _on_connected_to_server() -> void:
 
 
 func _on_room_joined() -> void:
+	InputManager.set_focus_target(start_game_button)
 	# Animate the transition from the connection panel to the lobby.
 	UIPopTween.pop_out(create_player_panel)
 	UIPopTween.pop_in(lobby_panel)
@@ -746,6 +750,7 @@ func _on_disconnect_from_server() -> void:
 	# Return to the connection panel with the same UI animation.
 	if is_instance_valid(create_player_panel) and not create_player_panel.visible:
 		UIPopTween.pop_in(create_player_panel)
+		InputManager.set_focus_target(nickname_input)
 
 	if is_instance_valid(lobby_panel) and lobby_panel.visible:
 		UIPopTween.pop_out(lobby_panel)
@@ -812,6 +817,7 @@ func _rpc_update_level_label(display_name: String) -> void:
 
 func _on_change_level() -> void:
 	# Animate the transition from the lobby to level selection.
+	InputManager.set_focus_target(start_from_level_panel)
 	UIPopTween.pop_out(lobby_panel)
 	UIPopTween.pop_in(levels_panel)
 	levels_panel._update_selected_button()
@@ -842,6 +848,7 @@ func _on_back_to_lobby() -> void:
 	# Animate the transition back to the lobby.
 	UIPopTween.pop_out(levels_panel)
 	UIPopTween.pop_in(lobby_panel)
+	InputManager.set_focus_target(change_level_button)
 
 	AudioManager.stop_level_music()
 	AudioManager.resume_music(AudioManager.LOBBY)

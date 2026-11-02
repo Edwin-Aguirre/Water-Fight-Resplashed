@@ -8,6 +8,7 @@ const CONNECT_TO_SERVER = preload("uid://cbyxomfxy25gc")
 @onready var settings: Control = $CanvasLayer/Settings
 
 func _ready() -> void:
+	InputManager.set_focus_target(play_game_button)
 	play_game_button.pressed.connect(_on_play_game_button_pressed)
 	settings_button.pressed.connect(_on_settings_button_pressed)
 	quit_game_button.pressed.connect(_on_quit_game_button_pressed)
@@ -17,6 +18,7 @@ func _on_play_game_button_pressed() -> void:
 	get_tree().change_scene_to_packed(CONNECT_TO_SERVER)
 
 func _on_settings_button_pressed() -> void:
+	settings.call("open_settings", settings_button)
 	UIPopTween.pop_in(settings)
 
 func _on_quit_game_button_pressed() -> void:

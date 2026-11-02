@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da3t73n0ycys1"
-path="res://.godot/imported/xbox_button_y.png-80dca3c2b046596e36dba77c0929748a.ctex"
+uid="uid://dfwj03qoyu32w"
+path="res://.godot/imported/xbox_lb.png-f58ccae4101ee8408fd2e0a48889d509.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/input_icons/controller/xbox_button_y.png"
-dest_files=["res://.godot/imported/xbox_button_y.png-80dca3c2b046596e36dba77c0929748a.ctex"]
+source_file="res://sprites/input_icons/controller/xbox_lb.png"
+dest_files=["res://.godot/imported/xbox_lb.png-f58ccae4101ee8408fd2e0a48889d509.ctex"]
 
 [params]
 
