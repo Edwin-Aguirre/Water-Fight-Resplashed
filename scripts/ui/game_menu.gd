@@ -22,6 +22,13 @@ func _input(event: InputEvent) -> void:
 			_toggle_menu()
 
 func _toggle_menu() -> void:
+	# Don't open the pause menu after the match ends.
+	if not visible:
+		var results_ui := get_tree().get_first_node_in_group("MatchResultsUI")
+
+		if results_ui != null and results_ui.is_visible_in_tree():
+			return
+
 	if visible:
 		InputManager.gameplay_input_enabled = true
 		UIPopTween.pop_out(self)

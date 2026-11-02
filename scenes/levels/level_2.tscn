@@ -280,7 +280,7 @@ grow_vertical = 2
 
 [node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_yxkvy")]
 
-[node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") instance=ExtResource("5_tn15g")]
+[node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") groups=["MatchResultsUI"] instance=ExtResource("5_tn15g")]
 game_manager = NodePath("../../GameManager")
 
 [node name="SpectatorUI" parent="CanvasLayer" unique_id=1479238137 instance=ExtResource("6_oftal")]

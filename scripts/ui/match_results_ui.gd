@@ -37,6 +37,7 @@ func show_result(
 	_update_winner_preview(winner_icon_index)
 
 	UIPopTween.pop_in(self)
+	InputManager.set_focus_target.call_deferred(return_lobby_button)
 
 
 func _update_winner_preview(icon_index: int) -> void:

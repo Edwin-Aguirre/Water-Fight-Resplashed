@@ -140,7 +140,7 @@ grow_vertical = 2
 
 [node name="PowerupPanel" parent="CanvasLayer" unique_id=1151924662 instance=ExtResource("4_e0v1o")]
 
-[node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") instance=ExtResource("5_gg75w")]
+[node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") groups=["MatchResultsUI"] instance=ExtResource("5_gg75w")]
 game_manager = NodePath("../../GameManager")
 
 [node name="SpectatorUI" parent="CanvasLayer" unique_id=1479238137 instance=ExtResource("6_n1pyt")]
@@ -681,7 +681,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=504830221]
-transform = Transform3D(-0.00029293678, 0, -0.99998575, 0, 1, 0, 0.99998575, 0, -0.00029293678, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293675, 0, -0.99998564, 0, 1, 0, 0.99998564, 0, -0.00029293675, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
@@ -699,7 +699,7 @@ script = ExtResource("21_vm1kt")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=958990629]
-transform = Transform3D(-0.00029293718, 0, -0.9999871, 0, 1, 0, 0.9999871, 0, -0.00029293718, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293715, 0, -0.999987, 0, 1, 0, 0.999987, 0, -0.00029293715, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("21_vm1kt")
