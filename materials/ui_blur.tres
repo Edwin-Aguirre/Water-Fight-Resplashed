@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://djteqhwjcqqq4"]
+
+[ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_nlnta"]
+
+[resource]
+shader = ExtResource("1_nlnta")
+shader_parameter/blur_lod = 0.750000035625

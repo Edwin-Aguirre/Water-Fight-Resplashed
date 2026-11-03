@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bfnnrt7vmx85r"]
+
+[ext_resource type="Script" uid="uid://qulvvi8i7eak" path="res://scripts/ui/on_screen_keyboard.gd" id="1_vji4v"]
+
+[node name="OnScreenKeyboard" type="CanvasLayer" unique_id=1893003377]
+script = ExtResource("1_vji4v")

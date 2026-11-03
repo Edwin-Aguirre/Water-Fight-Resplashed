@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ur1yjey1vlav" path="res://scripts/ui/connect_to_server.gd" id="1_x8rim"]
 [ext_resource type="Material" uid="uid://betfcqg5ji5go" path="res://materials/background.tres" id="2_wbwnr"]
+[ext_resource type="Material" uid="uid://djteqhwjcqqq4" path="res://materials/ui_blur.tres" id="3_8brka"]
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="3_cusp7"]
-[ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="3_wbwnr"]
 [ext_resource type="PackedScene" uid="uid://dmfk38yrkebit" path="res://scenes/shared/ui/player_avatar.tscn" id="4_c4uj4"]
 [ext_resource type="Script" uid="uid://jbnxebduapcj" path="res://scripts/ui/button.gd" id="5_by8lx"]
 [ext_resource type="PackedScene" uid="uid://i2s8ifgxkkv7" path="res://scenes/level_preview/level_1_preview.tscn" id="6_gymf6"]
@@ -15,10 +15,13 @@
 [ext_resource type="PackedScene" uid="uid://brak675w7c6c4" path="res://scenes/level_preview/level_5_preview.tscn" id="10_eloen"]
 [ext_resource type="PackedScene" uid="uid://cmjsrv0q2bryw" path="res://scenes/level_preview/level_6_preview.tscn" id="12_ditmt"]
 [ext_resource type="PackedScene" uid="uid://bl8uj2r8hw61p" path="res://scenes/shared/ui/settings.tscn" id="15_wi5tg"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4y7ey"]
-shader = ExtResource("3_wbwnr")
-shader_parameter/blur_lod = 0.750000035625
+[ext_resource type="PackedScene" uid="uid://bfnnrt7vmx85r" path="res://scenes/shared/ui/on_screen_keyboard.tscn" id="16_8brka"]
+[ext_resource type="Texture2D" uid="uid://da3t73n0ycys1" path="res://sprites/input_icons/controller/xbox_button_y.png" id="17_eloen"]
+[ext_resource type="Texture2D" uid="uid://dbq1tk2ap8pv1" path="res://sprites/input_icons/controller/playstation_button_triangle.png" id="18_eb2lb"]
+[ext_resource type="Texture2D" uid="uid://b8hgd2f2wpj43" path="res://sprites/input_icons/controller/xbox_button_x.png" id="19_j7pre"]
+[ext_resource type="Texture2D" uid="uid://cvobljdt1i8rv" path="res://sprites/input_icons/controller/playstation_button_square.png" id="20_vibpx"]
+[ext_resource type="Texture2D" uid="uid://bqaphx7vug37l" path="res://sprites/input_icons/controller/xbox_button_b.png" id="21_g5vwt"]
+[ext_resource type="Texture2D" uid="uid://qqmtn73lrn5" path="res://sprites/input_icons/controller/playstation_button_circle.png" id="22_jwmcd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uabw"]
 content_margin_left = 0.0
@@ -652,6 +655,64 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vibpx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g5vwt"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3882353, 0.3647059, 0.3529412, 0.39215687)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 20
+shadow_size = 1
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.01
+
+[sub_resource type="Theme" id="Theme_8brka"]
+default_font = ExtResource("3_cusp7")
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 13
+Button/font_sizes/font_size = 25
+Button/styles/disabled = SubResource("StyleBoxFlat_vibpx")
+Button/styles/focus = SubResource("StyleBoxFlat_47072")
+Button/styles/hover = SubResource("StyleBoxFlat_g5vwt")
+Button/styles/normal = SubResource("StyleBoxFlat_by8lx")
+Button/styles/pressed = SubResource("StyleBoxFlat_by8lx")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_6uabw")
+
 [node name="ConnectToServer" type="Control" unique_id=1729232623]
 layout_mode = 3
 anchors_preset = 15
@@ -673,7 +734,7 @@ grow_vertical = 2
 [node name="CreatePlayerPanel" type="Panel" parent="Background" unique_id=371159372]
 unique_name_in_owner = true
 texture_filter = 1
-material = SubResource("ShaderMaterial_4y7ey")
+material = ExtResource("3_8brka")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -771,7 +832,7 @@ layout_mode = 2
 
 [node name="StatusLabel" type="Label" parent="Background/CreatePlayerPanel/CreateRoom/VBoxContainer/StatusArea" unique_id=711868469]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 30)
+custom_minimum_size = Vector2(286, 50)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -855,7 +916,7 @@ theme_override_constants/margin_top = 132
 unique_name_in_owner = true
 visible = false
 texture_filter = 1
-material = SubResource("ShaderMaterial_4y7ey")
+material = ExtResource("3_8brka")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1119,7 +1180,7 @@ vertical_alignment = 1
 unique_name_in_owner = true
 visible = false
 texture_filter = 1
-material = SubResource("ShaderMaterial_4y7ey")
+material = ExtResource("3_8brka")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1673,6 +1734,20 @@ script = ExtResource("5_by8lx")
 [node name="Settings" parent="Background" unique_id=166976205 instance=ExtResource("15_wi5tg")]
 visible = false
 layout_mode = 1
+
+[node name="OnScreenKeyboard" parent="Background" unique_id=1893003377 instance=ExtResource("16_8brka")]
+unique_name_in_owner = true
+key_separation = 8
+row_separation = 8
+keyboard_theme = SubResource("Theme_8brka")
+done_xbox_texture = ExtResource("17_eloen")
+done_playstation_texture = ExtResource("18_eb2lb")
+space_xbox_texture = ExtResource("19_j7pre")
+space_playstation_texture = ExtResource("20_vibpx")
+backspace_xbox_texture = ExtResource("21_g5vwt")
+backspace_playstation_texture = ExtResource("22_jwmcd")
+shortcut_icon_size = 32.0
+shortcut_font_size = 25
 
 [connection signal="pressed" from="Background/CreatePlayerPanel/CreateRoom/VBoxContainer/ConnectButton" to="." method="_connect_and_join_room"]
 [connection signal="pressed" from="Background/LobbyPanel/HostButtons/ChangeLevelButton" to="." method="_on_change_level"]

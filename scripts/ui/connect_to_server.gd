@@ -20,6 +20,7 @@ const LEVEL_6 = preload("uid://cp3jqnc23niwx")
 @onready var starter_player_avatar: MarginContainer = %PlayerAvatar
 @onready var status_label: Label = %StatusLabel
 @onready var host_status_label: Label = %HostStatusLabel
+@onready var on_screen_keyboard: OnScreenKeyboard = %OnScreenKeyboard
 
 @onready var level_1_button: Button = %Level1Button
 @onready var level_2_button: Button = %Level2Button
@@ -48,6 +49,8 @@ var _returning_to_create_player := false
 
 func _ready() -> void:
 	InputManager.set_focus_target(nickname_input)
+	on_screen_keyboard.register_line_edit(nickname_input)
+	on_screen_keyboard.register_line_edit(room_input)
 	get_tree().set_auto_accept_quit(false)
 
 	add_to_group("Lobby")
@@ -68,6 +71,8 @@ func _ready() -> void:
 	status_label.label_settings = status_label.label_settings.duplicate()
 	default_status_font_size = status_label.label_settings.font_size
 	nickname_input.text = PlayerData.nickname
+	nickname_input.caret_column = nickname_input.text.length()
+	room_input.caret_column = room_input.text.length()
 
 	start_game_button.disabled = true
 	AudioManager.play_music(AudioManager.LOBBY)
@@ -762,6 +767,9 @@ func _on_disconnect_from_server() -> void:
 			UIPopTween.POP_OUT_DURATION
 		) + 0.05
 	).timeout
+
+	nickname_input.caret_column = nickname_input.text.length()
+	room_input.caret_column = room_input.text.length()
 
 	# If the current host is leaving, reopen the room based on the
 	# expected capacity after this host disconnects. Do this immediately
