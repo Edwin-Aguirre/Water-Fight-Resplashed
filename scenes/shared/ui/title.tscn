@@ -685,10 +685,10 @@ mesh = SubResource("ArrayMesh_wvjy0")
 mesh = SubResource("ArrayMesh_8rdiu")
 
 [node name="RedKoi2" parent="LevelBackground/Level5Preview/Koi" parent_id_path=PackedInt32Array(862918946, 153481074) index="1" unique_id=1168215749]
-transform = Transform3D(-0.00029293608, 0, -0.9999833, 0, 1, 0, 0.9999833, 0, -0.00029293608, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293605, 0, -0.99998325, 0, 1, 0, 0.99998325, 0, -0.00029293605, -7.700153, 0, -9.184012)
 
 [node name="OrangeKoi2" parent="LevelBackground/Level5Preview/Koi" parent_id_path=PackedInt32Array(862918946, 153481074) index="3" unique_id=1401436616]
-transform = Transform3D(-0.00029293646, 0, -0.9999847, 0, 1, 0, 0.9999847, 0, -0.00029293646, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293646, 0, -0.9999846, 0, 1, 0, 0.9999846, 0, -0.00029293646, 0.30014706, 0, -9.18167)
 
 [node name="Level6Preview" parent="LevelBackground" unique_id=1807833722 instance=ExtResource("6_5u1w0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)

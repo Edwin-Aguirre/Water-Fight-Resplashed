@@ -19,25 +19,35 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	add_to_group("GameManager")
-	
+
 	Fusion.register_broadcast_receiver(self)
 	Fusion.player_left.connect(_on_player_left)
-	
+
 	print("=== GameManager Started ===")
-	
-	# Only the Master Client should determine the winner.
+
+	# CLIENTS: Wait only for their own player to spawn.
 	if not Fusion.is_master_client():
-		print("GameManager: This client is not the Master Client.")
+		print("GameManager: Waiting for local player...")
+
+		await _wait_for_local_player()
+
+		print("GameManager: Local player spawned.")
+
+		LoadingScreen.hide_loading_screen()
+
 		return
-	
+
+	# HOST: Wait for everyone to spawn.
 	print("GameManager: Waiting for all players to spawn...")
-	
+
 	await _wait_for_all_players()
-	
+
 	print("GameManager: All players have spawned.")
-	
+
+	LoadingScreen.hide_loading_screen()
+
 	var game_mode := get_game_mode()
-	
+
 	if game_mode == 0:
 		print("FFA Match Started!")
 	elif game_mode == 1:
@@ -46,10 +56,20 @@ func _ready() -> void:
 		print("Capture the Flag Match Started!")
 	else:
 		print("Unknown Game Mode: ", game_mode)
-	
+
 	match_started = true
-	
+
 	check_for_winner()
+
+
+func _wait_for_local_player() -> void:
+	while true:
+		var local_player := get_local_player()
+
+		if local_player != null:
+			return
+
+		await get_tree().process_frame
 
 
 func _on_player_left(player_id: int, is_inactive: bool) -> void:
@@ -381,16 +401,16 @@ func get_local_player() -> Player:
 
 
 func return_to_lobby() -> void:
-	print("Returning to Lobby...")
-	
+	LoadingScreen.show_loading_screen()
+
+	await get_tree().create_timer(1.5).timeout
+
 	var level = get_parent()
-	
+
 	if level.has_method("despawn_player"):
 		await level.despawn_player()
 	else:
 		push_error("GameManager: Level does not have despawn_player().")
 		return
-	
-	get_tree().change_scene_to_file(
-		"res://scenes/shared/ui/connect_to_server.tscn"
-	)
+
+	get_tree().change_scene_to_file("res://scenes/shared/ui/connect_to_server.tscn")

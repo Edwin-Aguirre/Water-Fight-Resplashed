@@ -27,6 +27,7 @@ BotData="*uid://c5kh04cisur20"
 AudioManager="*uid://d31pel71qdvmy"
 InputManager="*uid://bdvscpelnve0u"
 SettingsManager="*uid://dcxo134piyf40"
+LoadingScreen="*uid://del48yqcvoq6f"
 
 [display]
 

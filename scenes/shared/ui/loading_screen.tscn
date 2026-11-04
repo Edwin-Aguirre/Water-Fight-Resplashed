@@ -1,0 +1,199 @@
+[gd_scene format=4 uid="uid://del48yqcvoq6f"]
+
+[ext_resource type="Script" uid="uid://fcps2rvv3rtg" path="res://scripts/ui/loading_screen.gd" id="1_3ovni"]
+[ext_resource type="Shader" uid="uid://cg3yrefgeuooh" path="res://shaders/stripe.gdshader" id="1_fdm3x"]
+[ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_3ovni"]
+[ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="3_ejmf5"]
+[ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="4_x7ky6"]
+[ext_resource type="MeshLibrary" uid="uid://h65vvtwcv2cd" path="res://models/shared/environment/Splash.vox" id="5_8hus4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wcqjk"]
+shader = ExtResource("1_fdm3x")
+shader_parameter/block_size = 1.00000004424012
+shader_parameter/pixel_size = 5.00000019
+shader_parameter/wave_amplitude = 0.050000002375
+shader_parameter/wave_frequency = 1.5000000679901202
+shader_parameter/wave_speed = 1.5
+shader_parameter/color_a = Color(0.16470589, 0.23137255, 0.2901961, 1)
+shader_parameter/color_b = Color(0.20392157, 0.3882353, 0.4627451, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7waqd"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyqe3"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rynow"]
+_surfaces = [{
+"aabb": AABB(-0.3, 0, -0.3, 0.6, 0.1, 0.6),
+"attribute_data": PackedByteArray("WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/WsXO/1rFzv9axc7/"),
+"format": 34359738383,
+"material": SubResource("StandardMaterial3D_jyqe3"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 180,
+"vertex_data": PackedByteArray("mpmZvs3MzD3NzMy9mpmZPs3MzD3NzMy9mpmZPs3MzD3NzMw9mpmZPs3MzD3NzMw9mpmZvs3MzD3NzMw9mpmZvs3MzD3NzMy9zcxMvs3MzD3NzMw9zcxMPs3MzD3NzMw9zcxMPs3MzD3NzEw+zcxMPs3MzD3NzEw+zcxMvs3MzD3NzEw+zcxMvs3MzD3NzMw9zcxMvs3MzD3NzEy+zcxMPs3MzD3NzEy+zcxMPs3MzD3NzMy9zcxMPs3MzD3NzMy9zcxMvs3MzD3NzMy9zcxMvs3MzD3NzEy+zczMvc3MzD3NzEw+zczMPc3MzD3NzEw+zczMPc3MzD2amZk+zczMPc3MzD2amZk+zczMvc3MzD2amZk+zczMvc3MzD3NzEw+zczMvc3MzD2amZm+zczMPc3MzD2amZm+zczMPc3MzD3NzEy+zczMPc3MzD3NzEy+zczMvc3MzD3NzEy+zczMvc3MzD2amZm+mpmZPgAAAADNzMw9mpmZPgAAAADNzMy9mpmZvgAAAADNzMy9mpmZvgAAAADNzMy9mpmZvgAAAADNzMw9mpmZPgAAAADNzMw9zcxMPgAAAADNzEw+zcxMPgAAAADNzMw9zcxMvgAAAADNzMw9zcxMvgAAAADNzMw9zcxMvgAAAADNzEw+zcxMPgAAAADNzEw+zcxMPgAAAADNzMy9zcxMPgAAAADNzEy+zcxMvgAAAADNzEy+zcxMvgAAAADNzEy+zcxMvgAAAADNzMy9zcxMPgAAAADNzMy9zczMPQAAAACamZk+zczMPQAAAADNzEw+zczMvQAAAADNzEw+zczMvQAAAADNzEw+zczMvQAAAACamZk+zczMPQAAAACamZk+zczMPQAAAADNzEy+zczMPQAAAACamZm+zczMvQAAAACamZm+zczMvQAAAACamZm+zczMvQAAAADNzEy+zczMPQAAAADNzEy+mpmZvs3MzD3NzMy9mpmZvs3MzD3NzMw9mpmZvgAAAADNzMw9mpmZvgAAAADNzMw9mpmZvgAAAADNzMy9mpmZvs3MzD3NzMy9zcxMvs3MzD3NzMw9zcxMvs3MzD3NzEw+zcxMvgAAAADNzEw+zcxMvgAAAADNzEw+zcxMvgAAAADNzMw9zcxMvs3MzD3NzMw9zcxMvs3MzD3NzEy+zcxMvs3MzD3NzMy9zcxMvgAAAADNzMy9zcxMvgAAAADNzMy9zcxMvgAAAADNzEy+zcxMvs3MzD3NzEy+zczMvc3MzD3NzEw+zczMvc3MzD2amZk+zczMvQAAAACamZk+zczMvQAAAACamZk+zczMvQAAAADNzEw+zczMvc3MzD3NzEw+zczMvc3MzD2amZm+zczMvc3MzD3NzEy+zczMvQAAAADNzEy+zczMvQAAAADNzEy+zczMvQAAAACamZm+zczMvc3MzD2amZm+zczMPc3MzD3NzEw+zczMPQAAAADNzEw+zczMPQAAAACamZk+zczMPQAAAACamZk+zczMPc3MzD2amZk+zczMPc3MzD3NzEw+zczMPc3MzD2amZm+zczMPQAAAACamZm+zczMPQAAAADNzEy+zczMPQAAAADNzEy+zczMPc3MzD3NzEy+zczMPc3MzD2amZm+zcxMPs3MzD3NzMw9zcxMPgAAAADNzMw9zcxMPgAAAADNzEw+zcxMPgAAAADNzEw+zcxMPs3MzD3NzEw+zcxMPs3MzD3NzMw9zcxMPs3MzD3NzEy+zcxMPgAAAADNzEy+zcxMPgAAAADNzMy9zcxMPgAAAADNzMy9zcxMPs3MzD3NzMy9zcxMPs3MzD3NzEy+mpmZPs3MzD3NzMy9mpmZPgAAAADNzMy9mpmZPgAAAADNzMw9mpmZPgAAAADNzMw9mpmZPs3MzD3NzMw9mpmZPs3MzD3NzMy9zczMvQAAAACamZk+zczMvc3MzD2amZk+zczMPc3MzD2amZk+zczMPc3MzD2amZk+zczMPQAAAACamZk+zczMvQAAAACamZk+zcxMvgAAAADNzEw+zcxMvs3MzD3NzEw+zczMvc3MzD3NzEw+zczMvc3MzD3NzEw+zczMvQAAAADNzEw+zcxMvgAAAADNzEw+zczMPQAAAADNzEw+zczMPc3MzD3NzEw+zcxMPs3MzD3NzEw+zcxMPs3MzD3NzEw+zcxMPgAAAADNzEw+zczMPQAAAADNzEw+mpmZvgAAAADNzMw9mpmZvs3MzD3NzMw9zcxMvs3MzD3NzMw9zcxMvs3MzD3NzMw9zcxMvgAAAADNzMw9mpmZvgAAAADNzMw9zcxMPgAAAADNzMw9zcxMPs3MzD3NzMw9mpmZPs3MzD3NzMw9mpmZPs3MzD3NzMw9mpmZPgAAAADNzMw9zcxMPgAAAADNzMw9zcxMvs3MzD3NzMy9mpmZvs3MzD3NzMy9mpmZvgAAAADNzMy9mpmZvgAAAADNzMy9zcxMvgAAAADNzMy9zcxMvs3MzD3NzMy9mpmZPs3MzD3NzMy9zcxMPs3MzD3NzMy9zcxMPgAAAADNzMy9zcxMPgAAAADNzMy9mpmZPgAAAADNzMy9mpmZPs3MzD3NzMy9zczMvc3MzD3NzEy+zcxMvs3MzD3NzEy+zcxMvgAAAADNzEy+zcxMvgAAAADNzEy+zczMvQAAAADNzEy+zczMvc3MzD3NzEy+zcxMPs3MzD3NzEy+zczMPc3MzD3NzEy+zczMPQAAAADNzEy+zczMPQAAAADNzEy+zcxMPgAAAADNzEy+zcxMPs3MzD3NzEy+zczMPc3MzD2amZm+zczMvc3MzD2amZm+zczMvQAAAACamZm+zczMvQAAAACamZm+zczMPQAAAACamZm+zczMPc3MzD2amZm+/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA")
+}]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_r7qqw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_bqb0e"]
+sky_material = SubResource("ProceduralSkyMaterial_r7qqw")
+
+[sub_resource type="Environment" id="Environment_wcmeo"]
+background_mode = 1
+background_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
+sky = SubResource("Sky_bqb0e")
+ambient_light_source = 2
+ambient_light_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
+tonemap_mode = 2
+ssao_enabled = true
+ssil_enabled = true
+
+[sub_resource type="Animation" id="Animation_ie8rv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:offset_transform_position_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3224f"]
+resource_name = "logo"
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:offset_transform_position_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0.05), Vector2(0, 0), Vector2(0, -0.05), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wflem"]
+_data = {
+&"RESET": SubResource("Animation_ie8rv"),
+&"logo": SubResource("Animation_3224f")
+}
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=765504441]
+script = ExtResource("1_3ovni")
+swipe_direction = 2
+
+[node name="Background" type="ColorRect" parent="." unique_id=1669726164]
+material = SubResource("ShaderMaterial_wcqjk")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="TextureRect" parent="." unique_id=503187284]
+custom_minimum_size = Vector2(256, 256)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -256.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+texture = SubResource("ViewportTexture_7waqd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1549414446]
+own_world_3d = true
+transparent_bg = true
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=644989949]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9063078, -0.17860621, 0.38302225, 0, 0.9063078, 0.42261827, -0.4226183, -0.38302225, 0.8213938, 5.6, 6.5, 12)
+projection = 1
+current = true
+size = 10.0
+
+[node name="Label3D" type="Label3D" parent="SubViewport" unique_id=801870949]
+unique_name_in_owner = true
+cast_shadow = 1
+pixel_size = 0.1
+double_sided = false
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.8627451, 0.87058824, 0.81960785, 1)
+outline_modulate = Color(0.12941177, 0.11372549, 0.14509805, 1)
+text = "WaterFight!:
+Resplashed"
+font = ExtResource("2_3ovni")
+font_size = 16
+outline_size = 8
+
+[node name="Label3D2" type="Label3D" parent="SubViewport/Label3D" unique_id=273697966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+pixel_size = 0.1
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.8627451, 0.87058824, 0.81960785, 1)
+outline_modulate = Color(0.12941177, 0.11372549, 0.14509805, 1)
+text = "WaterFight!:
+Resplashed"
+font = ExtResource("2_3ovni")
+font_size = 16
+outline_size = 8
+
+[node name="Label3D" type="Label3D" parent="SubViewport/Label3D" unique_id=503946584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
+pixel_size = 0.1
+alpha_cut = 1
+texture_filter = 0
+modulate = Color(0.8627451, 0.87058824, 0.81960785, 1)
+outline_modulate = Color(0.12941177, 0.11372549, 0.14509805, 1)
+text = "WaterFight!:
+Resplashed"
+font = ExtResource("2_3ovni")
+font_size = 16
+outline_size = 8
+
+[node name="Splash" type="MeshInstance3D" parent="SubViewport" unique_id=2140486089]
+transform = Transform3D(10, 0, 0, 0, 5, 0, 0, 0, 10, 0, -2.3, 0)
+material_override = ExtResource("3_ejmf5")
+transparency = 0.5
+mesh = SubResource("ArrayMesh_rynow")
+script = ExtResource("4_x7ky6")
+frames = ExtResource("5_8hus4")
+metadata/_custom_type_script = "uid://3ok6uhdu8yf1"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewport" unique_id=1106660920]
+environment = SubResource("Environment_wcmeo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=62098848]
+transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_specular = 0.0
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.007
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1012680726]
+libraries/ = SubResource("AnimationLibrary_wflem")
+autoplay = &"logo"
+speed_scale = 0.5

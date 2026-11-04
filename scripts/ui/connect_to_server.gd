@@ -48,6 +48,7 @@ var _returning_to_create_player := false
 
 
 func _ready() -> void:
+	LoadingScreen.hide_loading_screen()
 	InputManager.set_focus_target(nickname_input)
 	on_screen_keyboard.register_line_edit(nickname_input)
 	on_screen_keyboard.register_line_edit(room_input)
@@ -82,6 +83,8 @@ func _ready() -> void:
 
 
 func _on_title_screen_pressed() -> void:
+	LoadingScreen.show_loading_screen()
+	await get_tree().create_timer(1.5).timeout
 	get_tree().change_scene_to_file("res://scenes/shared/ui/title.tscn")
 
 
@@ -833,6 +836,11 @@ func _on_change_level() -> void:
 	_select_level(level_to_load)
 
 
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_show_loading_screen() -> void:
+	LoadingScreen.show_loading_screen()
+
+
 func _on_load_level() -> void:
 	if not Fusion.is_master_client():
 		return
@@ -840,14 +848,22 @@ func _on_load_level() -> void:
 	if (selected_game_mode == 1 or selected_game_mode == 2) and not are_teams_valid():
 		return
 
-	# Ensure the current host has the latest saved bot data before changing scenes.
+	# Ensure the current host has the latest saved bot data.
 	_load_bot_data_from_room()
 
 	# Create team spawn assignments before leaving the lobby.
 	if selected_game_mode == 1 or selected_game_mode == 2:
 		create_team_spawn_assignments()
 
+	# Tell every player to display their loading screen.
+	Fusion.rpc(_rpc_show_loading_screen)
+
+	# Give the loading screen time to appear.
+	await get_tree().create_timer(1.5).timeout
+
+	# Load the selected level for everyone.
 	Fusion.load_scene(level_to_load)
+
 	Fusion.get_room().open = false
 	AudioManager.stop_level_music()
 
