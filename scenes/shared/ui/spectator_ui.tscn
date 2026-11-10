@@ -3,6 +3,7 @@
 [ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_0v2gs"]
 [ext_resource type="Script" uid="uid://ccvjwcfjkg2ob" path="res://scripts/ui/spectator_ui.gd" id="1_fag4j"]
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_fag4j"]
+[ext_resource type="Theme" uid="uid://d0crau72ry17h" path="res://themes/blue.tres" id="3_ch8ri"]
 [ext_resource type="Script" uid="uid://jbnxebduapcj" path="res://scripts/ui/button.gd" id="3_mts6x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ch8ri"]
@@ -22,120 +23,11 @@ corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 corner_detail = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jcxh"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
-
 [sub_resource type="LabelSettings" id="LabelSettings_36w6x"]
 font = ExtResource("2_fag4j")
 font_size = 50
 outline_size = 26
 outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_noacc"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_unp7i"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.34509805, 0.7490196, 0.7921569, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0bbyd"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qtdcm"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.75)
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dcqd"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 5
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
 
 [node name="SpectatorUI" type="Control" unique_id=1479238137 groups=["SpectatorUI"]]
 layout_mode = 3
@@ -168,7 +60,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 75.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_4jcxh")
+theme = ExtResource("3_ch8ri")
 
 [node name="Label" type="Label" parent="Panel/Header" unique_id=577408101]
 texture_filter = 1
@@ -204,15 +96,7 @@ custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
-theme_override_constants/outline_size = 13
-theme_override_fonts/font = ExtResource("2_fag4j")
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_noacc")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_unp7i")
-theme_override_styles/hover = SubResource("StyleBoxFlat_0bbyd")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_unp7i")
-theme_override_styles/focus = SubResource("StyleBoxFlat_qtdcm")
+theme = ExtResource("3_ch8ri")
 text = "  <  "
 script = ExtResource("3_mts6x")
 
@@ -231,14 +115,6 @@ custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
-theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
-theme_override_constants/outline_size = 13
-theme_override_fonts/font = ExtResource("2_fag4j")
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_noacc")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_unp7i")
-theme_override_styles/hover = SubResource("StyleBoxFlat_5dcqd")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_unp7i")
-theme_override_styles/focus = SubResource("StyleBoxFlat_qtdcm")
+theme = ExtResource("3_ch8ri")
 text = "  >  "
 script = ExtResource("3_mts6x")

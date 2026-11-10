@@ -109,6 +109,13 @@ func open_settings(return_button: Control) -> void:
 func close_settings() -> void:
 	UIPopTween.pop_out(self)
 
+	# Don't restore Settings focus if the match results are visible.
+	var results_ui = get_tree().get_first_node_in_group("MatchResultsUI")
+
+	if results_ui != null and results_ui.is_visible_in_tree():
+		InputManager.set_focus_target(results_ui.return_lobby_button)
+		return
+
 	InputManager.set_focus_target(return_focus_button)
 
 

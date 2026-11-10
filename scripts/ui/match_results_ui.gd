@@ -37,7 +37,20 @@ func show_result(
 	_update_winner_preview(winner_icon_index)
 
 	UIPopTween.pop_in(self)
-	InputManager.set_focus_target.call_deferred(return_lobby_button)
+	_focus_return_lobby_button.call_deferred()
+
+
+func _focus_return_lobby_button() -> void:
+	await get_tree().process_frame
+
+	if not is_visible_in_tree():
+		return
+
+	if return_lobby_button.disabled:
+		return
+
+	InputManager.set_focus_target(return_lobby_button)
+	return_lobby_button.grab_focus()
 
 
 func _update_winner_preview(icon_index: int) -> void:

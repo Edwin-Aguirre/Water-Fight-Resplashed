@@ -4,10 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://ralujlr2gysm" path="res://scenes/level_preview/level_2_preview.tscn" id="2_bctoh"]
 [ext_resource type="PackedScene" uid="uid://dfcoyvfhbrbb" path="res://scenes/level_preview/level_3_preview.tscn" id="3_87gmw"]
 [ext_resource type="PackedScene" uid="uid://5x3nqvsiubey" path="res://scenes/level_preview/level_4_preview.tscn" id="4_2umdj"]
+[ext_resource type="Theme" uid="uid://d0crau72ry17h" path="res://themes/blue.tres" id="4_iihm4"]
 [ext_resource type="PackedScene" uid="uid://bl8uj2r8hw61p" path="res://scenes/shared/ui/settings.tscn" id="5_5u1w0"]
 [ext_resource type="PackedScene" uid="uid://brak675w7c6c4" path="res://scenes/level_preview/level_5_preview.tscn" id="5_lssno"]
 [ext_resource type="PackedScene" uid="uid://cmjsrv0q2bryw" path="res://scenes/level_preview/level_6_preview.tscn" id="6_5u1w0"]
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="6_7somh"]
+[ext_resource type="Theme" uid="uid://dcwf56xy0mdum" path="res://themes/gray.tres" id="6_c87je"]
 [ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="7_5wr7n"]
 [ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="7_u6sfj"]
 [ext_resource type="Script" uid="uid://cj16mqkpa8c1t" path="res://scripts/ui/level_background.gd" id="8_2umdj"]
@@ -32,145 +34,6 @@ shader_parameter/blur = 2.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_j85aj"]
 viewport_path = NodePath("CanvasLayer/SubViewport")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5u1w0"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a17bw"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iihm4"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c87je"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3529412, 0.77254903, 0.80784315, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.27450982, 0.5803922, 0.65882355, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7gevq"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(1, 1, 1, 0.75)
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3mlt"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3882353, 0.3647059, 0.3529412, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-border_color = Color(0.23529412, 0.23529412, 0.23529412, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhqlw"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.3882353, 0.3647059, 0.3529412, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 3
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_size = 1
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyqe3"]
 vertex_color_use_as_albedo = true
@@ -455,15 +318,7 @@ custom_minimum_size = Vector2(150, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
-theme_override_constants/outline_size = 13
-theme_override_fonts/font = ExtResource("6_7somh")
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_5u1w0")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_a17bw")
-theme_override_styles/hover = SubResource("StyleBoxFlat_iihm4")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_c87je")
-theme_override_styles/focus = SubResource("StyleBoxFlat_7gevq")
+theme = ExtResource("4_iihm4")
 text = " Play Game "
 script = ExtResource("8_u6sfj")
 
@@ -473,15 +328,7 @@ custom_minimum_size = Vector2(150, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
-theme_override_constants/outline_size = 13
-theme_override_fonts/font = ExtResource("6_7somh")
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_5u1w0")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_a17bw")
-theme_override_styles/hover = SubResource("StyleBoxFlat_iihm4")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_c87je")
-theme_override_styles/focus = SubResource("StyleBoxFlat_7gevq")
+theme = ExtResource("4_iihm4")
 text = " Settings "
 script = ExtResource("8_u6sfj")
 
@@ -491,15 +338,7 @@ custom_minimum_size = Vector2(150, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
-theme_override_constants/outline_size = 13
-theme_override_fonts/font = ExtResource("6_7somh")
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_j3mlt")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_j3mlt")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mhqlw")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_j3mlt")
-theme_override_styles/focus = SubResource("StyleBoxFlat_7gevq")
+theme = ExtResource("6_c87je")
 text = " Quit Game "
 script = ExtResource("8_u6sfj")
 
@@ -685,10 +524,10 @@ mesh = SubResource("ArrayMesh_wvjy0")
 mesh = SubResource("ArrayMesh_8rdiu")
 
 [node name="RedKoi2" parent="LevelBackground/Level5Preview/Koi" parent_id_path=PackedInt32Array(862918946, 153481074) index="1" unique_id=1168215749]
-transform = Transform3D(-0.00029293605, 0, -0.99998325, 0, 1, 0, 0.99998325, 0, -0.00029293605, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.00029293602, 0, -0.99998313, 0, 1, 0, 0.99998313, 0, -0.00029293602, -7.700153, 0, -9.184012)
 
 [node name="OrangeKoi2" parent="LevelBackground/Level5Preview/Koi" parent_id_path=PackedInt32Array(862918946, 153481074) index="3" unique_id=1401436616]
-transform = Transform3D(-0.00029293646, 0, -0.9999846, 0, 1, 0, 0.9999846, 0, -0.00029293646, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.00029293643, 0, -0.9999845, 0, 1, 0, 0.9999845, 0, -0.00029293643, 0.30014706, 0, -9.18167)
 
 [node name="Level6Preview" parent="LevelBackground" unique_id=1807833722 instance=ExtResource("6_5u1w0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 0)

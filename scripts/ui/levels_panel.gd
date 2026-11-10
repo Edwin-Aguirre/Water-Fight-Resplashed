@@ -24,6 +24,25 @@ const SLIDE_DURATION: float = 0.3
 var selected_level: int = 0
 var is_animating: bool = false
 
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or is_animating:
+		return
+
+	if not event is InputEventJoypadButton:
+		return
+
+	if not event.pressed:
+		return
+
+	match event.button_index:
+		JOY_BUTTON_LEFT_SHOULDER:
+			_on_previous_pressed()
+			get_viewport().set_input_as_handled()
+
+		JOY_BUTTON_RIGHT_SHOULDER:
+			_on_next_pressed()
+			get_viewport().set_input_as_handled()
+
 func _ready() -> void:
 	previous_button.pressed.connect(_on_previous_pressed)
 	next_button.pressed.connect(_on_next_pressed)

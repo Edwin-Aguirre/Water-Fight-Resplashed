@@ -1,0 +1,108 @@
+[gd_resource type="Theme" format=3 uid="uid://dcwf56xy0mdum"]
+
+[ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="1_bx5iy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bx5iy"]
+bg_color = Color(0.36078432, 0.35686275, 0.3882353, 0.49803922)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.25490198, 0.23921569, 0.25882354, 0.49803922)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 0.49803922)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exwtx"]
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v2uyk"]
+bg_color = Color(0.36078432, 0.35686275, 0.3882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_maeco"]
+bg_color = Color(0.36078432, 0.35686275, 0.3882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.25490198, 0.23921569, 0.25882354, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3vi2g"]
+bg_color = Color(0.36078432, 0.35686275, 0.3882353, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
+
+[resource]
+default_font = ExtResource("1_bx5iy")
+default_font_size = 25
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 13
+Button/styles/disabled = SubResource("StyleBoxFlat_bx5iy")
+Button/styles/focus = SubResource("StyleBoxFlat_exwtx")
+Button/styles/hover = SubResource("StyleBoxFlat_v2uyk")
+Button/styles/normal = SubResource("StyleBoxFlat_maeco")
+Button/styles/pressed = SubResource("StyleBoxFlat_3vi2g")
+Panel/styles/panel = SubResource("StyleBoxFlat_maeco")
