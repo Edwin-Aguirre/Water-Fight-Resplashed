@@ -18,33 +18,34 @@ shadow_size = 2
 shadow_offset = Vector2(0, 2)
 anti_aliasing_size = 0.5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exwtx"]
-bg_color = Color(1, 1, 1, 0.75)
-draw_center = false
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5mqs"]
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 0.49803922)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 4
+border_color = Color(0.8, 0.8, 0.8, 0.49803922)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
+shadow_color = Color(0.20392157, 0.3882353, 0.4627451, 0.6)
+shadow_size = 2
+shadow_offset = Vector2(0, 2)
+anti_aliasing_size = 0.5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fupxm"]
-bg_color = Color(0.36078432, 0.35686275, 0.3882353, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dtv43"]
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 0.49803922)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 4
+border_color = Color(0.8, 0.8, 0.8, 0.49803922)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 0.6)
+shadow_color = Color(0.20392157, 0.3882353, 0.4627451, 0.6)
 shadow_size = 2
 shadow_offset = Vector2(0, 2)
 anti_aliasing_size = 0.5
@@ -69,29 +70,45 @@ shadow_size = 2
 shadow_offset = Vector2(0, 2)
 anti_aliasing_size = 0.01
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k67de"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6drw"]
 content_margin_left = 10.0
 content_margin_top = 10.0
 content_margin_right = 10.0
 content_margin_bottom = 10.0
-bg_color = Color(0.36078432, 0.35686275, 0.3882353, 0.60784316)
+bg_color = Color(0.3529412, 0.77254903, 0.80784315, 0.49803922)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 4
-border_color = Color(0.25490198, 0.23921569, 0.25882354, 0.49803922)
+border_color = Color(0.27450982, 0.5803922, 0.65882355, 0.49803922)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 0.6)
+shadow_color = Color(0.20392157, 0.3882353, 0.4627451, 0.6)
 shadow_size = 2
 shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.5
+anti_aliasing_size = 0.01
 
 [sub_resource type="DPITexture" id="DPITexture_t6drw"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#fff\" fill-opacity=\".75\" d=\"m1 3 2-2 5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z\"/></svg>
 "
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_exwtx"]
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_atesd"]
 bg_color = Color(0.12941177, 0.11372549, 0.14509805, 0.60784316)
@@ -126,11 +143,11 @@ Button/constants/h_separation = 4
 Button/constants/icon_max_width = 0
 Button/constants/outline_size = 13
 Button/styles/disabled = SubResource("StyleBoxFlat_bx5iy")
-Button/styles/focus = SubResource("StyleBoxFlat_exwtx")
-Button/styles/hover = SubResource("StyleBoxFlat_fupxm")
-Button/styles/hover_pressed = SubResource("StyleBoxFlat_fupxm")
+Button/styles/focus = SubResource("StyleBoxFlat_k5mqs")
+Button/styles/hover = SubResource("StyleBoxFlat_k5mqs")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_dtv43")
 Button/styles/normal = SubResource("StyleBoxFlat_s4uvm")
-Button/styles/pressed = SubResource("StyleBoxFlat_k67de")
+Button/styles/pressed = SubResource("StyleBoxFlat_t6drw")
 LineEdit/colors/caret_color = Color(0.95, 0.95, 0.95, 1)
 LineEdit/colors/clear_button_color = Color(0.875, 0.875, 0.875, 1)
 LineEdit/colors/clear_button_color_pressed = Color(1, 1, 1, 1)

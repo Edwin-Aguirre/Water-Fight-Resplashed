@@ -10,6 +10,7 @@ extends Control
 
 
 @onready var preview_character: Node3D = %PlayerCharacter
+@onready var animation_player: AnimationPlayer = preview_character.get_node("AnimationPlayer")
 @onready var preview_hat: MeshInstance3D = preview_character.get_node("Head/Hat")
 @onready var preview_backpack: MeshInstance3D = preview_character.get_node("Body/Backpack")
 
@@ -22,19 +23,26 @@ func show_result(
 	did_win: bool,
 	winner_name: String,
 	winner_icon_index: int,
-	is_team_match: bool = false
+	is_team_match: bool = false,
+	local_player_icon_index: int = -1
 ) -> void:
 	if did_win:
 		result_label.text = "YOU WIN!"
+		animation_player.play("win")
 	else:
 		result_label.text = "YOU LOSE!"
+		animation_player.play("lose")
 
 	if is_team_match:
 		winner_label.text = _get_team_name(winner_icon_index) + " Wins!"
 	else:
 		winner_label.text = winner_name + " Wins!"
 
-	_update_winner_preview(winner_icon_index)
+	# Display the local player's appearance, not the winner's.
+	if local_player_icon_index >= 0:
+		_update_winner_preview(local_player_icon_index)
+	else:
+		_update_winner_preview(winner_icon_index)
 
 	UIPopTween.pop_in(self)
 	_focus_return_lobby_button.call_deferred()

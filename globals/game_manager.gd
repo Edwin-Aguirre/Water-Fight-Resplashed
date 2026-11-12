@@ -385,7 +385,8 @@ func show_match_result_rpc(
 		did_win,
 		winner_name,
 		winner_icon_index,
-		is_team_match
+		is_team_match,
+		local_player.network_icon
 	)
 
 
