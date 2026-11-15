@@ -143,6 +143,38 @@ _data = {
 &"ring": SubResource("Animation_31ui2")
 }
 
+[sub_resource type="FusionReplicationConfig" id="FusionReplicationConfig_kcsm5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kcsm5"]
+diffuse_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+stencil_flags = 2
+
+[sub_resource type="Curve" id="Curve_k4nm8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_tksvm"]
+curve = SubResource("Curve_k4nm8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s8h25"]
+emission_shape_offset = Vector3(0, 0.5, 0)
+emission_shape_scale = Vector3(0.5, 0.5, 0.5)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 30.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+scale_curve = SubResource("CurveTexture_tksvm")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vqw4"]
+size = Vector3(0.1, 0.1, 0.1)
+
 [node name="Flag" type="Node3D" unique_id=1300122956 groups=["Powerup"]]
 script = ExtResource("1_px8ms")
 
@@ -255,5 +287,24 @@ autoplay = &"ring"
 speed_scale = 1.5
 
 [node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="." unique_id=1510850093]
+replication_config = SubResource("FusionReplicationConfig_kcsm5")
 process_priority = -2147483647
 process_physics_priority = -2147483647
+
+[node name="CaptureParticles" type="GPUParticles3D" parent="." unique_id=197257627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = SubResource("StandardMaterial3D_kcsm5")
+emitting = false
+amount = 64
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 120
+visibility_aabb = AABB(-2, -1, -2, 4, 4, 4)
+trail_lifetime = 3.8
+process_material = SubResource("ParticleProcessMaterial_s8h25")
+draw_pass_1 = SubResource("BoxMesh_8vqw4")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="." unique_id=2080522281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0008544922, 0.048339844, 0.0025634766)
+size = Vector3(5, 0.1, 5)

@@ -913,6 +913,16 @@ func _on_animation_finished(anim_name: String) -> void:
 		mount_started = false
 		mount_idle_ready = true
 
+@rpc("any_peer", "call_local", "reliable")
+func play_death_particles_rpc() -> void:
+	var death_particles: GPUParticles3D = player_character.get_node_or_null("ParticleExplosion")
+
+	if death_particles == null:
+		return
+
+	death_particles.restart()
+	death_particles.emitting = true
+
 # =========================
 # Death
 # =========================
@@ -949,13 +959,12 @@ func die(killer: Player = null):
 		if camera_pivot != null:
 			camera_pivot.start_spectating()
 
-	var particles = player_character.get_node("ParticleExplosion")
 	AudioManager.play_sfx(AudioManager.DIE)
 
 	await get_tree().create_timer(1.5).timeout
 
-	particles.emitting = true
-	particles.one_shot = true
+	if fusion_replicator.has_authority():
+		Fusion.rpc(play_death_particles_rpc)
 
 	if room != null and room.custom_properties.get("game_mode", 0) == 2:
 		respawn_for_ctf()
@@ -1158,6 +1167,13 @@ func update_ctf_flag() -> void:
 		)
 
 		return
+
+@rpc("any_peer", "call_local", "reliable")
+func play_ctf_capture_particles(flag_team_id: int) -> void:
+	for flag in get_tree().get_nodes_in_group("CTFFlag"):
+		if flag is Flag and flag.team_id == flag_team_id:
+			flag.play_capture_particles_local()
+			return
 
 @rpc("any_peer", "call_local", "reliable")
 func drop_ctf_flag() -> void:

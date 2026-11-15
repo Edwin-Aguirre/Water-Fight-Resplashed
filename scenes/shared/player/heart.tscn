@@ -5,16 +5,16 @@
 [ext_resource type="MeshLibrary" uid="uid://maisg03asx0x" path="res://models/shared/player/Heart Effect.vox" id="3_o0i54"]
 [ext_resource type="PackedScene" uid="uid://dpbsm5gy0quff" path="res://scenes/shared/objects/particle_explosion.tscn" id="4_ivrkg"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frdmh"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ijv5p"]
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_7h3gs"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_v76af"]
 _surfaces = [{
 "aabb": AABB(-0.3, 0, -0.2, 0.70000005, 0.7, 0.3),
 "attribute_data": PackedByteArray("skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/skNN/7JDTf+yQ03/"),
 "format": 34359738383,
-"material": SubResource("StandardMaterial3D_frdmh"),
+"material": SubResource("StandardMaterial3D_ijv5p"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 654,
@@ -69,6 +69,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_pyxky"]
 resource_name = "heart"
+length = 2.0
 step = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -89,7 +90,7 @@ tracks/1/path = NodePath("ParticleExplosion:emitting")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.8),
+"times": PackedFloat32Array(1),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -101,7 +102,7 @@ tracks/2/path = NodePath("Heart:visible")
 tracks/2/interp = 2
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.8),
+"times": PackedFloat32Array(1),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -118,7 +119,7 @@ _data = {
 [node name="Heart" type="MeshInstance3D" parent="." unique_id=725945995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0.05)
 material_override = ExtResource("1_8avwq")
-mesh = SubResource("ArrayMesh_7h3gs")
+mesh = SubResource("ArrayMesh_v76af")
 script = ExtResource("2_y0388")
 frames = ExtResource("3_o0i54")
 metadata/_custom_type_script = "uid://3ok6uhdu8yf1"

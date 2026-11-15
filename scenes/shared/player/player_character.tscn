@@ -1458,6 +1458,7 @@ autoplay = &"idle"
 [node name="ParticleExplosion" parent="." unique_id=745547237 instance=ExtResource("8_ryjgy")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.8004293, -3.4987874e-08)
 material_override = SubResource("StandardMaterial3D_ryjgy")
+one_shot = true
 script = null
 
 [node name="Mount" parent="." unique_id=1559538111 instance=ExtResource("9_wvac4")]

@@ -9,6 +9,7 @@ extends Node3D
 @onready var ring: MeshInstance3D = %Ring
 @onready var capture_ring: MeshInstance3D = %CaptureRing
 @onready var score_label: Label3D = %ScoreLabel
+@onready var capture_particles: GPUParticles3D = $CaptureParticles
 
 var can_pickup: bool = true
 var base_parent: Node
@@ -196,6 +197,10 @@ func update_appearance() -> void:
 
 	var material = ring.get_active_material(0).duplicate() as StandardMaterial3D
 	material.albedo_color = data["color"]
+	
+	var particle_color = capture_particles.material_override.duplicate() as StandardMaterial3D
+	capture_particles.material_override = particle_color
+	particle_color.albedo_color = data["color"]
 
 	ring.material_override = material
 	ring.hide()
@@ -473,16 +478,19 @@ func _on_capture_area_body_exited(body: Node3D) -> void:
 	capture_draining = true
 
 
+func play_capture_particles_local() -> void:
+	capture_particles.restart()
+	capture_particles.emitting = true
+
+
 # =========================
 # Complete Capture
 # =========================
-
 func complete_capture() -> void:
 	if capture_player == null:
 		return
 
 	var player: Player = capture_player
-	AudioManager.play_sfx(AudioManager.FLAG_CAPTURE)
 
 	# Make sure the player is still valid.
 	if not is_instance_valid(player):
@@ -499,14 +507,22 @@ func complete_capture() -> void:
 
 	var captured_flag_team := player.network_carrying_flag
 
-	# Reset the networked capture progress.
+	AudioManager.play_sfx(AudioManager.FLAG_CAPTURE)
+
+	# Play capture particles for everyone.
+	Fusion.rpc(
+		player.play_ctf_capture_particles,
+		team_id
+	)
+
+	# Reset capture progress.
 	player.network_capture_progress = 0.0
 
 	# Stop capturing.
 	capture_player = null
 	capture_draining = false
 
-	# Return the captured flag to its own base for everyone.
+	# Return the captured flag to its base for everyone.
 	Fusion.rpc(
 		player.return_ctf_flag_to_base,
 		captured_flag_team
