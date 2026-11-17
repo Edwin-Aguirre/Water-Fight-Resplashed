@@ -52,6 +52,10 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 
+func set_joy_light_color(color: Color) -> void:
+	Input.set_joy_light(0, color)
+
+
 func _detect_controller(device_id: int) -> void:
 	current_controller_id = device_id
 
@@ -132,3 +136,73 @@ func get_controller_name() -> String:
 		return ""
 
 	return Input.get_joy_name(current_controller_id)
+
+
+func vibrate_controller(
+	weak: float = 0.2,
+	strong: float = 0.2,
+	duration: float = 0.1
+) -> void:
+	# Check whether vibration is enabled.
+	if not SettingsManager.vibration_enabled:
+		return
+
+	# Only vibrate when using a controller.
+	if current_device == InputDevice.KEYBOARD_MOUSE:
+		return
+
+	if current_controller_id == -1:
+		return
+
+	if not Input.get_connected_joypads().has(current_controller_id):
+		return
+
+	Input.start_joy_vibration(
+		current_controller_id,
+		weak,
+		strong,
+		duration
+	)
+
+
+func vibrate_player(
+	player: Player,
+	weak: float = 0.2,
+	strong: float = 0.2,
+	duration: float = 0.1
+) -> void:
+	if player == null:
+		return
+
+	if player.is_bot or not player.fusion_replicator.has_authority():
+		return
+
+	# Don't allow vibration when disabled.
+	if not SettingsManager.vibration_enabled:
+		stop_controller_vibration()
+		return
+
+	# Use the currently detected controller.
+	if current_controller_id == -1:
+		return
+
+	var controllers := Input.get_connected_joypads()
+
+	if not controllers.has(current_controller_id):
+		return
+
+	Input.start_joy_vibration(
+		current_controller_id,
+		weak,
+		strong,
+		duration
+	)
+
+	print("Starting vibration on controller: ", current_controller_id)
+
+
+func stop_controller_vibration() -> void:
+	var controllers := Input.get_connected_joypads()
+
+	for controller_id in controllers:
+		Input.stop_joy_vibration(controller_id)

@@ -57,11 +57,15 @@ func _on_area_entered(area: Area3D) -> void:
 		return
 
 	if area.is_in_group("Splash"):
-		destroy_object()
+		destroy_object(area)
 
-func destroy_object() -> void:
+func destroy_object(splash: Area3D) -> void:
 	if triggered:
 		return
+
+	var splash_thrower: Player = splash.get("thrower") as Player
+
+	InputManager.vibrate_player(splash_thrower, 0.5, 0, 0.1)
 
 	Fusion.rpc(destroy)
 	AudioManager.play_sfx(AudioManager.DESTROY)

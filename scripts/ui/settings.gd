@@ -48,6 +48,7 @@ var tab_panels: Array[Control] = []
 # =========================
 @onready var controls_scroll_container: ScrollContainer = %ControlsScrollContainer
 @onready var menu_button: Panel = %Menu
+@onready var vibration_check_button: CheckButton = %VibrationCheckButton
 
 
 # =========================
@@ -191,6 +192,10 @@ func _ready() -> void:
 	_setup_audio_slider(music_slider, "Music")
 	_setup_audio_slider(sfx_slider, "SFX")
 
+	# Controller vibration setting.
+	vibration_check_button.button_pressed = SettingsManager.vibration_enabled
+	vibration_check_button.toggled.connect(_on_toggle_vibration)
+	
 	# Blur setting.
 	blur_slider.editable = blur_mat != null
 
@@ -379,6 +384,15 @@ func _on_toggle_ssil() -> void:
 	SettingsManager.set_ssil_enabled(
 		ssil_check_button.button_pressed
 	)
+
+
+# =========================
+# Controller Vibration
+# =========================
+func _on_toggle_vibration(enabled: bool) -> void:
+	SettingsManager.set_vibration_enabled(enabled)
+
+	print("Vibration Enabled: ", enabled)
 
 
 # =========================

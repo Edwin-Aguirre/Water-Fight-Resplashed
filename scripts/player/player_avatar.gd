@@ -92,6 +92,7 @@ func update_icon() -> void:
 	preview_hat.current_frame = network_icon
 	preview_backpack.current_frame = network_icon
 	UIPopTween.pop_in(player_icon)
+	update_local_joy_light()
 
 func update_host_label() -> void:
 	if is_host and not fusion_replicator.has_authority():
@@ -270,3 +271,11 @@ func update_focus_neighbors() -> void:
 			# Moving right returns to this avatar's left arrow.
 			previous_avatar.right_button.focus_neighbor_right = \
 				previous_avatar.right_button.get_path_to(left)
+
+
+func update_local_joy_light() -> void:
+	if not fusion_replicator.has_authority() or is_bot:
+		return
+
+	var color: Color = PlayerData.player_options[network_icon]["color"]
+	InputManager.set_joy_light_color(color)

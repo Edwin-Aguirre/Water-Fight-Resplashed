@@ -23,6 +23,7 @@ func _on_body_entered(body):
 			Vector3(0.01, 0.01, 0.01),
 			0.2
 		).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-
+		
+		InputManager.vibrate_player(body, 0.5, 0, 0.1)
 		await get_tree().create_timer(0.5).timeout
 		call_deferred("queue_free")

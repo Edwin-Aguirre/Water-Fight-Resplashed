@@ -255,12 +255,15 @@ func _on_pickup_area_body_entered(body: Node3D) -> void:
 		return
 
 	var player: Player = body
+	
+	InputManager.vibrate_player(player, 0.5, 0, 0.1)
 
 	# =========================
 	# Same Team
 	# =========================
 
 	if player.network_icon == team_id:
+		InputManager.stop_controller_vibration()
 		if is_dropped and player.fusion_replicator.has_authority():
 			Fusion.rpc(
 				player.return_ctf_flag_to_base,
@@ -491,6 +494,8 @@ func complete_capture() -> void:
 		return
 
 	var player: Player = capture_player
+	
+	InputManager.vibrate_player(capture_player, 0.5, 0.25, 0.1)
 
 	# Make sure the player is still valid.
 	if not is_instance_valid(player):

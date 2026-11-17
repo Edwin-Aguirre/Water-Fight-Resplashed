@@ -8,6 +8,7 @@ var blur_amount: float = 0.0
 var vignette_enabled: bool = true
 var ssao_enabled: bool = false
 var ssil_enabled: bool = false
+var vibration_enabled: bool = true
 
 
 # =========================
@@ -172,3 +173,12 @@ func set_ssil_enabled(enabled: bool) -> void:
 	if environment_node != null:
 		if environment_node.environment != null:
 			environment_node.environment.ssil_enabled = ssil_enabled
+
+# =========================
+# Controller Vibration
+# =========================
+func set_vibration_enabled(enabled: bool) -> void:
+	vibration_enabled = enabled
+
+	if not enabled:
+		InputManager.stop_controller_vibration()

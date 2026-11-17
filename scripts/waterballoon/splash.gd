@@ -17,6 +17,7 @@ func _ready() -> void:
 
 
 func _pop_in() -> void:
+	InputManager.vibrate_player(thrower, 0.5, 0, 0.1)
 	var final_scale := scale
 
 	scale = final_scale * 0.2
@@ -113,6 +114,8 @@ func _on_body_entered(body: Node3D) -> void:
 	if body in damaged_players:
 		return
 
+	InputManager.vibrate_player(body, 0.5, 0.25, 0.1)
+
 	damaged_players.append(body)
 
 	var player_health = body.get_node("PlayerCharacter/Head/Health")
@@ -137,6 +140,7 @@ func _on_body_entered(body: Node3D) -> void:
 				body.network_icon
 			)
 			remove_mount(body)
+			InputManager.stop_controller_vibration()
 			return
 
 	# =========================
