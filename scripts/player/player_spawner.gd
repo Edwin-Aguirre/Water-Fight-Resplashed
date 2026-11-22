@@ -9,6 +9,7 @@ const BOT = preload("uid://deab81abqryk")
 
 func _ready() -> void:
 	play_level_gameplay_music()
+
 	var lobbies = get_tree().get_nodes_in_group("Lobby")
 
 	for lobby in lobbies:
@@ -19,14 +20,18 @@ func _ready() -> void:
 	player_spawner.add_spawnable_scene(PLAYER)
 	player_spawner.add_spawnable_scene(BOT)
 
+	# Spawn the local human player first.
 	var local_player = spawn_player()
-
-	spawn_bots()
-	
-	setup_ctf_flags()
 
 	if local_player != null:
 		SignalHub.emit_get_player(local_player)
+
+	# Configure CTF flags.
+	setup_ctf_flags()
+
+	# The Master Client waits for all human players
+	# before spawning bots.
+	wait_for_human_players_then_spawn_bots()
 
 
 func _notification(what: int) -> void:
@@ -578,3 +583,74 @@ func play_level_gameplay_music() -> void:
 			AudioManager.play_music(AudioManager.LEVEL6)
 		_:
 			print("Gameplay music skipped for scene: ", scene_name)
+
+# ============================================================
+# WAIT FOR HUMAN PLAYERS
+# ============================================================
+
+func wait_for_human_players_then_spawn_bots() -> void:
+	if not Fusion.is_master_client():
+		return
+
+	var room = Fusion.get_room()
+
+	if room == null:
+		push_error("Cannot wait for players: Room is null!")
+		return
+
+	var bot_count: int = room.custom_properties.get(
+		"bot_count",
+		0
+	)
+
+	if bot_count <= 0:
+		return
+
+	var wait_elapsed := 0.0
+
+	while is_inside_tree():
+
+		room = Fusion.get_room()
+
+		if room == null:
+			push_error("Room disappeared while waiting for players!")
+			return
+
+		if not Fusion.is_master_client():
+			print("[BOT SPAWNING] Master Client changed. Aborting.")
+			return
+
+		var expected_players: int = room.players.size()
+
+		var spawned_players: int = get_spawned_human_player_count()
+
+		# All human players must exist locally before bots spawn.
+		if expected_players > 0 and spawned_players >= expected_players:
+			spawn_bots()
+			
+			return
+
+		# Print progress once per second.
+		if wait_elapsed >= 1.0:
+			wait_elapsed = 0.0
+
+		await get_tree().create_timer(0.25).timeout
+
+		wait_elapsed += 0.25
+
+func get_spawned_human_player_count() -> int:
+	var spawn_parent = player_spawner.get_parent()
+
+	if spawn_parent == null:
+		return 0
+
+	var human_count := 0
+
+	for child in spawn_parent.get_children():
+
+		# Count only the original Player scene.
+		# Bot scenes are inherited and have a different scene path.
+		if child.scene_file_path == PLAYER.resource_path:
+			human_count += 1
+
+	return human_count
