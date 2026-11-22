@@ -966,18 +966,51 @@ func die(killer: Player = null):
 
 	if fusion_replicator.has_authority():
 		Fusion.rpc(play_death_particles_rpc)
-
+	
+	drop_powerups()
+	
 	if room != null and room.custom_properties.get("game_mode", 0) == 2:
 		await power_up_manager.clear_all_powerups()
-		var powerup_ui = get_tree().get_first_node_in_group("PowerUpUI")
+		if not is_bot and fusion_replicator.has_authority():
+			var powerup_ui = get_tree().get_first_node_in_group("PowerUpUI")
 
-		if powerup_ui != null:
-			powerup_ui.reset_powerup_ui()
+			if powerup_ui != null:
+				powerup_ui.reset_powerup_ui()
+	
 		respawn_for_ctf()
 	else:
 		await get_tree().create_timer(0.5).timeout
 		Fusion.rpc(hide_after_death_rpc)
 
+func drop_powerups() -> void:
+	if not fusion_replicator.has_authority():
+		return
+
+	var powerup_spawner: FusionSpawner = get_tree().get_first_node_in_group("PowerupSpawner")
+
+	if powerup_spawner == null:
+		push_warning("PowerupSpawner not found.")
+		return
+
+	var drop_count = power_up_manager.active_pickup_scenes.size()
+	var drop_radius = 1.0
+
+	for i in range(drop_count):
+		var pickup_scene = power_up_manager.active_pickup_scenes[i]
+		var instance = powerup_spawner.spawn(pickup_scene)
+
+		if instance != null:
+			var angle = (TAU / drop_count) * i
+
+			var offset = Vector3(
+				cos(angle) * drop_radius,
+				0.0,
+				sin(angle) * drop_radius
+			)
+
+			instance.global_position = global_position + offset
+
+	power_up_manager.clear_tracked_drops()
 
 func respawn_for_ctf() -> void:
 	if not fusion_replicator.has_authority():

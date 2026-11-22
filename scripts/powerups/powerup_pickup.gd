@@ -8,7 +8,13 @@ func _on_body_entered(body):
 	if body is Player and body.has_node("PowerUpManager"):
 
 		var manager = body.get_node("PowerUpManager")
-		manager.apply_powerup(powerup, body)
+
+		if manager.can_apply_powerup(powerup):
+			manager.apply_powerup(powerup, body)
+
+			if powerup.duration == 0 and powerup.can_drop:
+				var pickup_scene = load(scene_file_path) as PackedScene
+				manager.active_pickup_scenes.append(pickup_scene)
 
 		if not body.is_bot:
 			Fusion.rpc_to(

@@ -9,6 +9,7 @@
 script = ExtResource("2_2sbyd")
 name = "ShieldPowerup"
 effect = ExtResource("2_6cqjm")
+can_drop = false
 metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2sbyd"]

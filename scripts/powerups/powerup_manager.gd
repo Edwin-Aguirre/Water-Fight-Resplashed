@@ -1,6 +1,7 @@
 extends Node
 
 var active_effects = []
+var active_pickup_scenes: Array[PackedScene] = []
 
 func apply_powerup(powerup: PowerUp, player):
 	var existing_effects = active_effects.filter(func(e):
@@ -39,3 +40,19 @@ func remove_effect(effect):
 func clear_all_powerups() -> void:
 	for effect in active_effects.duplicate():
 		await remove_effect(effect)
+
+func can_apply_powerup(powerup: PowerUp) -> bool:
+	var existing_effects = active_effects.filter(func(e):
+		return e.get_script() == powerup.effect
+	)
+
+	if not powerup.stackable and existing_effects.size() > 0:
+		return true
+
+	if not powerup.unlimited_stacks and existing_effects.size() >= powerup.max_stacks:
+		return false
+
+	return true
+
+func clear_tracked_drops() -> void:
+	active_pickup_scenes.clear()

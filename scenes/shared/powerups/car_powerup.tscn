@@ -11,6 +11,7 @@ name = "CarPowerup"
 duration = 0.0
 effect = ExtResource("2_6771s")
 unlimited_stacks = true
+can_drop = false
 metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7sawh"]
