@@ -7,4 +7,4 @@ func apply():
 	AudioManager.play_sfx(AudioManager.WATERBOTTLE)
 
 func remove():
-	pass
+	player.splash_size_bonus -= extra_amount

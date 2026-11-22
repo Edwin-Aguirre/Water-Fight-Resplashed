@@ -138,7 +138,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PowerupPanel" parent="CanvasLayer" unique_id=666536435 instance=ExtResource("4_3wtmn")]
+[node name="PowerupPanel" parent="CanvasLayer" unique_id=666536435 groups=["PowerUpUI"] instance=ExtResource("4_3wtmn")]
 
 [node name="MatchResultsUI" parent="CanvasLayer" unique_id=1126537818 node_paths=PackedStringArray("game_manager") groups=["MatchResultsUI"] instance=ExtResource("5_x5ghr")]
 game_manager = NodePath("../../GameManager")

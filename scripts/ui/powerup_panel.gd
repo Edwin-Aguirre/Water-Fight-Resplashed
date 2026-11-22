@@ -171,3 +171,35 @@ func update_waterbottle_icons() -> void:
 			waterbottle_icons[i].self_modulate.a = 1.0
 		else:
 			waterbottle_icons[i].self_modulate.a = 0.0
+
+func reset_powerup_ui() -> void:
+	# Stop active timers.
+	speed_timer.stop()
+	shield_timer.stop()
+
+	# Hide temporary powerup panels.
+	var temporary_panels = [
+		dumbell_panel,
+		waterbottle_panel,
+		shoes_panel,
+		shield_panel
+	]
+
+	for panel in temporary_panels:
+		hide_panel_smoothly(panel)
+
+	# Reset water balloons to the default count.
+	for i in range(waterballoon_icons.size()):
+		waterballoon_icons[i].self_modulate.a = 1.0 if i == 0 else 0.0
+
+	# Reset Strength icons.
+	for icon in dumbell_icons:
+		icon.self_modulate.a = 0.0
+
+	# Reset Water Boost icons.
+	for icon in waterbottle_icons:
+		icon.self_modulate.a = 0.0
+
+	# Reset timer shader animations.
+	shoes_material.set_shader_parameter("fade_progress", 0.0)
+	shield_material.set_shader_parameter("fade_progress", 0.0)

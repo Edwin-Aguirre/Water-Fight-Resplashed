@@ -59,6 +59,7 @@ SettingsWorldEnvironment=""
 SettingsBlur=""
 SettingsVignette=""
 MatchResultsUI=""
+PowerUpUI=""
 
 [gui]
 

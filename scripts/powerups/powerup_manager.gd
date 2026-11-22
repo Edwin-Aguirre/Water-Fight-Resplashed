@@ -30,6 +30,12 @@ func apply_powerup(powerup: PowerUp, player):
 
 func remove_effect(effect):
 	if effect in active_effects:
-		await effect.remove()
+		# Remove from tracking before awaiting cleanup.
 		active_effects.erase(effect)
+
+		await effect.remove()
 		effect.queue_free()
+
+func clear_all_powerups() -> void:
+	for effect in active_effects.duplicate():
+		await remove_effect(effect)

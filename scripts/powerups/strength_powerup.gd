@@ -8,4 +8,5 @@ func apply():
 	AudioManager.play_sfx(AudioManager.DUMBELL)
 
 func remove():
-	pass
+	player.throw_force_bonus -= extra_amount
+	player.arc_height_bonus -= extra_amount

@@ -38,6 +38,7 @@ var splash_size_bonus: Vector3 = Vector3.ZERO
 @onready var throw_point: Marker3D = $PlayerCharacter/RightArm/ThrowPoint
 @onready var fusion_replicator: FusionSharedReplicator = $FusionReplicator
 @onready var ctf_flag_holder: Node3D = $PlayerCharacter/Body/CTFFlagHolder
+@onready var power_up_manager: Node = $PowerUpManager
 
 # =========================
 # State
@@ -967,6 +968,11 @@ func die(killer: Player = null):
 		Fusion.rpc(play_death_particles_rpc)
 
 	if room != null and room.custom_properties.get("game_mode", 0) == 2:
+		await power_up_manager.clear_all_powerups()
+		var powerup_ui = get_tree().get_first_node_in_group("PowerUpUI")
+
+		if powerup_ui != null:
+			powerup_ui.reset_powerup_ui()
 		respawn_for_ctf()
 	else:
 		await get_tree().create_timer(0.5).timeout

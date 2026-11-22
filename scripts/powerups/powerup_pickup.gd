@@ -2,6 +2,8 @@ extends Area3D
 
 @export var powerup: PowerUp
 
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
 func _on_body_entered(body):
 	if body is Player and body.has_node("PowerUpManager"):
 
@@ -27,3 +29,7 @@ func _on_body_entered(body):
 		InputManager.vibrate_player(body, 0.5, 0, 0.1)
 		await get_tree().create_timer(0.5).timeout
 		call_deferred("queue_free")
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "drop":
+		animation_player.play("pickup")
