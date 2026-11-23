@@ -80,6 +80,14 @@ var bot_powerup_detection_range: float = 3.0
 var bot_danger_reaction_timer := 0.0
 var bot_danger_reaction_delay: float = 0.25
 
+var bot_ctf_update_timer := 0.0
+var bot_ctf_objective := ""
+var bot_ctf_target_flag: Flag = null
+var bot_ctf_target_position := Vector3.ZERO
+
+@export var bot_ctf_flag_detection_range: float = 6.0
+@export var bot_ctf_arrival_distance: float = 0.65
+
 # =========================
 # Bot Repositioning
 # =========================
@@ -104,8 +112,8 @@ var bot_powerup_throw_interval: float = 2.0
 @export var bot_reposition_duration: float = 0.8
 @export var bot_reposition_distance: float = 1.5
 @export var bot_stuck_time: float = 1.5
-@export var bot_min_attack_distance: float = 3.0
-@export var bot_attack_range: float = 4.0
+@export var bot_min_attack_distance: float = 1.5
+@export var bot_attack_range: float = 6.0
 
 # =========================
 # Networked Animation
@@ -297,7 +305,7 @@ func _handle_bot_movement() -> void:
 	if bot_target_update_timer <= 0.0:
 		_find_bot_target()
 		_find_bot_powerup()
-		bot_target_update_timer = 1.0
+		bot_target_update_timer = 0.5
 
 	# =========================
 	# Check Movement Progress
@@ -310,10 +318,32 @@ func _handle_bot_movement() -> void:
 		bot_progress_timer = 0.0
 		bot_last_position = global_position
 
-	# If the bot has barely moved for too long,
-	# reposition instead of continuing toward the same goal.
-	if bot_progress_timer >= bot_stuck_time:
+	# Check whether the bot is already inside its capture area.
+	var is_capturing_at_base := false
+
+	if bot_ctf_objective == "capture":
+		var capture_position := bot_ctf_target_position
+		capture_position.y = global_position.y
+
+		is_capturing_at_base = (
+			global_position.distance_to(capture_position)
+			<= bot_ctf_arrival_distance
+		)
+
+	# Don't treat standing in the capture area as being stuck.
+	if is_capturing_at_base:
+		bot_progress_timer = 0.0
+		bot_last_position = global_position
+
+	# Reposition only when genuinely stuck.
+	elif bot_progress_timer >= bot_stuck_time:
 		_start_bot_reposition()
+		return
+	
+	# =========================
+	# CTF Objectives
+	# =========================
+	if _handle_bot_ctf_objective(delta):
 		return
 
 	# =========================
@@ -499,10 +529,13 @@ func _handle_bot_movement() -> void:
 # =========================
 func _find_bot_target() -> void:
 	var players = get_tree().get_nodes_in_group("Player")
+
 	var closest_player: Player = null
 	var closest_distance := INF
 
-	# Check the current game mode.
+	var closest_flag_carrier: Player = null
+	var closest_carrier_distance := INF
+
 	var room = Fusion.get_room()
 	var game_mode: int = 0
 
@@ -516,20 +549,34 @@ func _find_bot_target() -> void:
 		if player.is_dead:
 			continue
 
-		# In Team Deathmatch, ignore teammates.
-		if game_mode == 1 and player.network_icon == network_icon:
+		# Ignore teammates in team-based modes.
+		if (game_mode == 1 or game_mode == 2) and player.network_icon == network_icon:
 			continue
 
-		var distance = global_position.distance_to(player.global_position)
+		var distance := global_position.distance_to(
+			player.global_position
+		)
 
 		if distance > bot_detection_range:
 			continue
+
+		# In CTF, prioritize enemies carrying our team's flag
+		# when this bot is carrying an enemy flag.
+		if game_mode == 2 and network_carrying_flag != -1:
+			if player.network_carrying_flag == network_icon:
+				if distance < closest_carrier_distance:
+					closest_carrier_distance = distance
+					closest_flag_carrier = player
 
 		if distance < closest_distance:
 			closest_distance = distance
 			closest_player = player
 
-	bot_target = closest_player
+	# Prioritize the enemy flag carrier when appropriate.
+	if closest_flag_carrier != null:
+		bot_target = closest_flag_carrier
+	else:
+		bot_target = closest_player
 
 # =========================
 # Find Bot Powerup
@@ -556,6 +603,188 @@ func _find_bot_powerup() -> void:
 			closest_powerup = powerup
 
 	bot_powerup_target = closest_powerup
+
+# =========================
+# Bot CTF Objectives
+# =========================
+
+func _handle_bot_ctf_objective(delta: float) -> bool:
+	var room = Fusion.get_room()
+
+	# Only use CTF objectives in Capture the Flag.
+	if room == null or room.custom_properties.get("game_mode", 0) != 2:
+		bot_ctf_objective = ""
+		bot_ctf_target_flag = null
+		return false
+
+	# Update objectives periodically instead of every frame.
+	bot_ctf_update_timer -= delta
+
+	if bot_ctf_update_timer <= 0.0:
+		_update_bot_ctf_objective()
+		bot_ctf_update_timer = 0.5
+
+	# When carrying a flag, stop pursuing powerups.
+	if network_carrying_flag != -1:
+		bot_powerup_target = null
+
+		# Attack an opponent carrying our team's flag.
+		if is_instance_valid(bot_target):
+			if bot_target.network_carrying_flag == network_icon:
+				bot_ctf_objective = "attack_flag_carrier"
+				return false
+
+	if bot_ctf_objective.is_empty():
+		return false
+
+	var target_position := bot_ctf_target_position
+
+	# Follow flags that are still moving in the world.
+	# Capture objectives always use the original base position.
+	if bot_ctf_objective != "capture":
+		if is_instance_valid(bot_ctf_target_flag):
+			target_position = bot_ctf_target_flag.global_position
+
+	# Ignore vertical distance when navigating.
+	target_position.y = global_position.y
+
+	var direction := global_position.direction_to(target_position)
+	var distance := global_position.distance_to(target_position)
+
+	# Stop when close enough to interact with the flag or capture area.
+	if distance <= bot_ctf_arrival_distance:
+		move_direction = Vector3.ZERO
+		move_input = Vector2.ZERO
+		velocity = Vector3.ZERO
+		return true
+
+	direction.y = 0.0
+	direction = direction.normalized()
+
+	move_direction = direction
+	last_movement_direction = direction
+
+	var forward := global_basis.z
+	var right := global_basis.x
+
+	move_input = Vector2(
+		direction.dot(right),
+		direction.dot(forward)
+	).normalized()
+
+	# Don't throw while returning to our own base to capture.
+	if bot_ctf_objective != "capture":
+		bot_object_throw_timer -= delta
+
+		if bot_object_throw_timer <= 0.0 and not is_throwing:
+			bot_object_throw_timer = bot_object_throw_interval
+			throw()
+
+	return true
+
+
+func _update_bot_ctf_objective() -> void:
+	var flags := get_tree().get_nodes_in_group("CTFFlag")
+
+	var own_flag: Flag = null
+	var closest_enemy_flag: Flag = null
+	var closest_distance := INF
+
+	for node in flags:
+		if not node is Flag:
+			continue
+
+		var flag: Flag = node
+
+		if flag.team_id == network_icon:
+			own_flag = flag
+			continue
+
+		# Ignore flags that are already carried or returning.
+		if flag.is_carried or flag.returning_to_base:
+			continue
+
+		if not flag.can_pickup:
+			continue
+
+		var distance := global_position.distance_to(
+			flag.global_position
+		)
+
+		# Only pursue nearby enemy flags.
+		if distance > bot_ctf_flag_detection_range:
+			continue
+
+		if distance < closest_distance:
+			closest_distance = distance
+			closest_enemy_flag = flag
+
+	# ========================================================
+	# PRIORITY 1: Recover our own nearby dropped flag.
+	# ========================================================
+
+	if own_flag != null and own_flag.is_dropped:
+		var own_flag_distance := global_position.distance_to(
+			own_flag.global_position
+		)
+
+		if own_flag_distance <= bot_ctf_flag_detection_range:
+			bot_ctf_objective = "recover_own_flag"
+			bot_ctf_target_flag = own_flag
+			bot_ctf_target_position = own_flag.global_position
+			return
+
+	# ========================================================
+	# PRIORITY 2: Return to base with an enemy flag.
+	# Only return when our own flag is safely at base.
+	# ========================================================
+
+	if network_carrying_flag != -1:
+		if own_flag != null and not own_flag.is_carried and not own_flag.is_dropped and not own_flag.returning_to_base:
+			bot_ctf_objective = "capture"
+			bot_ctf_target_flag = own_flag
+			bot_ctf_target_position = _get_bot_ctf_base_position(own_flag)
+			return
+
+		# Our flag is away from base.
+		# Leave the capture objective so normal combat AI can take over.
+		bot_ctf_objective = ""
+		bot_ctf_target_flag = null
+		return
+
+	# ========================================================
+	# PRIORITY 3: Find a nearby enemy flag.
+	# ========================================================
+
+	if closest_enemy_flag != null:
+		bot_ctf_objective = "steal_enemy_flag"
+		bot_ctf_target_flag = closest_enemy_flag
+		bot_ctf_target_position = closest_enemy_flag.global_position
+		return
+
+	# ========================================================
+	# No available objective.
+	# ========================================================
+
+	bot_ctf_objective = ""
+	bot_ctf_target_flag = null
+
+
+func _get_bot_ctf_base_position(flag: Flag) -> Vector3:
+	var base_parent_3d := flag.base_parent as Node3D
+
+	if base_parent_3d == null:
+		return flag.global_position
+
+	# Reconstruct the flag's original base transform.
+	# This still works when the flag is being carried.
+	var base_transform := base_parent_3d.global_transform * Transform3D(
+		Basis.from_euler(flag.base_rotation),
+		flag.base_position
+	)
+
+	# Target the actual capture area rather than just the flagpole.
+	return (base_transform * flag.capture_area.transform).origin
 
 # =========================
 # Bot Danger Detection
