@@ -1334,7 +1334,7 @@ func receive_powerup_ui_rpc(
 	temp_powerup.name = powerup_name
 	temp_powerup.duration = duration
 
-	SignalHub.emit_get_powerup(temp_powerup)
+	SignalHub.emit_get_powerup(temp_powerup, self)
 
 func update_ctf_flag() -> void:
 	# =========================

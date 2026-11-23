@@ -53,7 +53,11 @@ func _process(_delta: float) -> void:
 		if shoes_panel.visible and not shoes_panel.get_meta("is_hiding", false):
 			hide_panel_smoothly(shoes_panel)
 
-func on_get_power_up(powerup: PowerUp) -> void:
+func on_get_power_up(powerup: PowerUp, player: Player) -> void:
+	# Only update the UI for this player's powerups.
+	if not is_instance_valid(playerNode) or player != playerNode:
+		return
+
 	match powerup.name:
 		"HeartPowerup":
 			pop_up_panel(heart_panel)
@@ -83,6 +87,12 @@ func on_get_health(health: PlayerHealth) -> void:
 			heart_icons[i].self_modulate.a = 0.0
 
 func on_get_player(player: Player) -> void:
+	if not is_instance_valid(player):
+		return
+
+	if player.is_bot:
+		return
+
 	playerNode = player
 	update_waterballoon_icons()
 
