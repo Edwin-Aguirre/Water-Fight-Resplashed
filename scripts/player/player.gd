@@ -1157,6 +1157,12 @@ func play_death_particles_rpc() -> void:
 # Death
 # =========================
 func die(killer: Player = null):
+	# Only the victim's authority runs the death sequence.
+	# Any other peer forwards the request to the owner.
+	if not fusion_replicator.has_authority():
+		Fusion.rpc_to(Fusion.TARGET_OWNER, request_die_rpc, killer)
+		return
+
 	if is_dead:
 		return
 
@@ -1182,8 +1188,9 @@ func die(killer: Player = null):
 	current_anim = "dead"
 
 	var room = Fusion.get_room()
+	var is_ctf: bool = room != null and room.custom_properties.get("game_mode", 0) == 2
 
-	if not is_bot and (room == null or room.custom_properties.get("game_mode", 0) != 2):
+	if not is_bot and not is_ctf:
 		var camera_pivot = get_node_or_null("CameraPivot")
 
 		if camera_pivot != null:
@@ -1193,23 +1200,30 @@ func die(killer: Player = null):
 
 	await get_tree().create_timer(1.5).timeout
 
-	if fusion_replicator.has_authority():
-		Fusion.rpc(play_death_particles_rpc)
-	
-	drop_powerups()
-	
-	if room != null and room.custom_properties.get("game_mode", 0) == 2:
-		await power_up_manager.clear_all_powerups()
-		if not is_bot and fusion_replicator.has_authority():
-			var powerup_ui = get_tree().get_first_node_in_group("PowerUpUI")
+	Fusion.rpc(play_death_particles_rpc)
 
-			if powerup_ui != null:
-				powerup_ui.reset_powerup_ui()
-	
+	# Spawn drops first, while the dead player's power-up list is still intact.
+	drop_powerups()
+
+	# Reset the panel in every game mode, before anything that could stall.
+	if not is_bot:
+		var powerup_ui = get_tree().get_first_node_in_group("PowerUpUI")
+
+		if powerup_ui != null:
+			powerup_ui.reset_powerup_ui()
+
+	await power_up_manager.clear_all_powerups()
+
+	if is_ctf:
 		respawn_for_ctf()
 	else:
 		await get_tree().create_timer(0.5).timeout
 		Fusion.rpc(hide_after_death_rpc)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func request_die_rpc(killer: Player) -> void:
+	die(killer)
 
 func drop_powerups() -> void:
 	if not fusion_replicator.has_authority():
