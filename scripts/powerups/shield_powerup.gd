@@ -2,25 +2,13 @@ extends PowerUpEffect
 
 func apply():
 	player.collision_layer = 0
-	var shield = player.player_character.get_node("Body/Shield")
-
-	shield.visible = true
-	shield.scale = Vector3(0.01, 0.01, 0.01) # start small
-
-	var tween = create_tween()
-	tween.tween_property(shield, "scale", Vector3(1.5, 1.5, 1.5), 0.2) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Fusion.rpc(player.sync_shield_rpc, true)
 	AudioManager.play_sfx(AudioManager.SHIELD)
 
 
 func remove():
 	player.collision_layer = 1
-	var shield = player.player_character.get_node("Body/Shield")
+	Fusion.rpc(player.sync_shield_rpc, false)
 
-	var tween = create_tween()
-	tween.tween_property(shield, "scale", Vector3(0.01, 0.01, 0.01), 0.2) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-
-	await tween.finished
-
-	shield.visible = false
+	# Wait for the shrink animation so the death flow still waits for it.
+	await get_tree().create_timer(0.2).timeout

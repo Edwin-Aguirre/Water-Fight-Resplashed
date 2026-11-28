@@ -53,6 +53,7 @@ var is_dead := false
 var is_on_mount := false
 var mount_started := false
 var mount_idle_ready := false
+var _shield_tween: Tween
 
 # =========================
 # Bot AI
@@ -195,12 +196,11 @@ var network_capture_progress: float:
 # Ready
 # =========================
 func _ready():
-	# Give this Player their own copy of the animation library.
-	var animation_library = animation_player.get_animation_library("")
-
-	if animation_library:
-		var unique_library = animation_library.duplicate(true)
-
+	var library = animation_player.get_animation_library("")
+	if library:
+		var unique_library := AnimationLibrary.new()
+		for anim_name in library.get_animation_list():
+			unique_library.add_animation(anim_name, library.get_animation(anim_name).duplicate(true))
 		animation_player.remove_animation_library("")
 		animation_player.add_animation_library("", unique_library)
 
@@ -1088,7 +1088,10 @@ func spawn_single_projectile(angle_offset := 0.0):
 # =========================
 # Mount
 # =========================
-func start_mount():
+var is_dismounting := false
+var _mount_session := 0  # bumped on every mount start/stop
+
+func start_mount(frame: int):
 	if not fusion_replicator.has_authority():
 		return
 
@@ -1096,22 +1099,26 @@ func start_mount():
 	mount_started = true
 	current_anim = "mount_start"
 
-	Fusion.rpc(sync_mount_started_rpc)
+	Fusion.rpc(sync_mount_started_rpc, frame)
 
 
 @rpc("any_peer", "call_local", "reliable")
-func sync_mount_started_rpc() -> void:
+func sync_mount_started_rpc(frame: int) -> void:
+	_mount_session += 1  # cancels any dismount still in progress
+	is_dismounting = false
 	is_on_mount = true
 	mount_started = true
+	mount_idle_ready = false
 	current_anim = "mount_start"
 
-	var mount_node = player_character.get_node("Mount")
+	player_character.get_node("Mount").setup_mount(frame)
 
-	if not mount_node.visible:
-		mount_node.show_mount()
 
 func stop_mount() -> void:
 	if not fusion_replicator.has_authority():
+		return
+
+	if not is_on_mount or is_dismounting:
 		return
 
 	Fusion.rpc(sync_mount_stopped_rpc)
@@ -1119,7 +1126,14 @@ func stop_mount() -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func sync_mount_stopped_rpc() -> void:
+	if not is_on_mount or is_dismounting:
+		return
+
+	_mount_session += 1
+	var my_session := _mount_session
+
 	# Keep the mount state active while the dismount animation plays.
+	is_dismounting = true
 	is_on_mount = true
 	mount_started = true
 	mount_idle_ready = false
@@ -1128,20 +1142,47 @@ func sync_mount_stopped_rpc() -> void:
 	animation_player.play_backwards("mount_start")
 
 	var mount_node = player_character.get_node("Mount")
-
 	if mount_node.visible:
 		mount_node.hide_mount()
 
-	await animation_player.animation_finished
+	# A timer can't be interrupted by another animation, unlike animation_finished.
+	var length: float = animation_player.get_animation("mount_start").length
+	await get_tree().create_timer(length).timeout
+
+	if my_session != _mount_session:
+		return  # a new mount was picked up during the dismount
 
 	is_on_mount = false
 	mount_started = false
 	mount_idle_ready = false
+	is_dismounting = false
+
 
 func _on_animation_finished(anim_name: String) -> void:
-	if anim_name == "mount_start":
+	if anim_name == "mount_start" and not is_dismounting:
 		mount_started = false
 		mount_idle_ready = true
+
+
+@rpc("any_peer", "call_local", "reliable")
+func sync_shield_rpc(active: bool) -> void:
+	var shield: Node3D = player_character.get_node("Body/Shield")
+
+	# Stop any shield animation that's still running.
+	if _shield_tween != null and _shield_tween.is_valid():
+		_shield_tween.kill()
+
+	_shield_tween = create_tween()
+
+	if active:
+		shield.visible = true
+		shield.scale = Vector3(0.01, 0.01, 0.01)
+		_shield_tween.tween_property(shield, "scale", Vector3(1.5, 1.5, 1.5), 0.2) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		_shield_tween.tween_property(shield, "scale", Vector3(0.01, 0.01, 0.01), 0.2) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		_shield_tween.tween_callback(func(): shield.visible = false)
 
 @rpc("any_peer", "call_local", "reliable")
 func play_death_particles_rpc() -> void:
@@ -1274,6 +1315,11 @@ func sync_damage_visuals_rpc(current_health: int) -> void:
 	var player_health: PlayerHealth = get_node("PlayerCharacter/Head/Health")
 	player_health.show_hearts()
 	player_health.sync_damage_visuals(current_health)
+
+@rpc("any_peer", "call_local", "reliable")
+func sync_heart_gain_visuals_rpc(current_health: int) -> void:
+	var player_health: PlayerHealth = get_node("PlayerCharacter/Head/Health")
+	player_health.sync_heart_gain_visuals(current_health)
 
 # =========================
 # Death RPC

@@ -3,9 +3,16 @@ extends Node3D
 const PLAYER_SPEED: float = 5.0
 const PLAYER_ACCELERATION: float = 10.0
 
+const MOUNT_DATA := {
+	0: {"color": Color("b2434d"), "y": 0.0,  "z": 0.0},  # car
+	1: {"color": Color("643747"), "y": 0.25, "z": 0.0},  # snail
+	2: {"color": Color("a5b0b6"), "y": 0.0,  "z": 0.1},  # shopping cart
+}
+
 var particle_color: Color = Color.WHITE
 var original_position_keys: Dictionary = {}
 var has_cached_keys: bool = false
+var _hide_id := 0
 
 @onready var particle_explosion: GPUParticles3D = $ParticleExplosion
 @onready var mount: MeshInstance3D = $Mount
@@ -28,17 +35,29 @@ func reset_mount() -> void:
 	has_cached_keys = false
 	original_position_keys.clear()
 
+func setup_mount(frame: int) -> void:
+	var data: Dictionary = MOUNT_DATA[frame]
+	particle_color = data["color"]
+	mount.current_frame = frame
+	adjust_player_offset(data["y"], data["z"])
+	show_mount()
+
 func show_mount() -> void:
+	_hide_id += 1  # cancels any pending hide from a previous mount
 	show()
 	mount.show()
 	particle_explosion.material_override.albedo_color = particle_color
 
 func hide_mount() -> void:
+	_hide_id += 1
+	var my_id := _hide_id
 	mount.hide()
 	player.move_speed = PLAYER_SPEED
 	player.acceleration = PLAYER_ACCELERATION
 	start_particles()
 	await get_tree().create_timer(particle_explosion.lifetime).timeout
+	if my_id != _hide_id:
+		return  # a new mount was picked up in the meantime
 	reset_mount()
 	hide()
 

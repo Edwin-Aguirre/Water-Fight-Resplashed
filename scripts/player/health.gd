@@ -48,6 +48,23 @@ func take_damage() -> void:
 
 
 # =========================
+# Spawn Heart (shared helper)
+# =========================
+func _spawn_heart() -> void:
+	var new_heart = heart_scene.instantiate()
+	add_child(new_heart)
+
+	new_heart.scale = Vector3.ZERO
+
+	# Add to the array FIRST so layout is correct
+	hearts.append(new_heart)
+
+	# Animate scale
+	var tween = create_tween()
+	tween.tween_property(new_heart, "scale", Vector3.ONE, 0.2)
+
+
+# =========================
 # Add Heart (CAPPED)
 # =========================
 func add_heart() -> void:
@@ -57,18 +74,8 @@ func add_heart() -> void:
 	if health >= max_health:
 		return
 
-	var new_heart = heart_scene.instantiate()
-	add_child(new_heart)
-
-	new_heart.scale = Vector3.ZERO
-
-	# Add FIRST so layout is correct
-	hearts.append(new_heart)
+	_spawn_heart()
 	health += 1
-
-	# Animate scale
-	var tween = create_tween()
-	tween.tween_property(new_heart, "scale", Vector3.ONE, 0.2)
 
 	update_heart_positions()
 
@@ -192,3 +199,23 @@ func sync_damage_visuals(current_health: int) -> void:
 			lost_heart.queue_free()
 
 			update_heart_positions()
+
+
+# =========================
+# Sync Heart Gain Visuals
+# =========================
+func sync_heart_gain_visuals(current_health: int) -> void:
+	# Mirrors sync_damage_visuals. The player who picked up the heart
+	# already has this health value, so the call does nothing for them.
+	if current_health <= health:
+		return
+
+	var target_health: int = mini(current_health, max_health)
+
+	show_hearts()
+
+	while health < target_health:
+		_spawn_heart()
+		health += 1
+
+	update_heart_positions()

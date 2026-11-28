@@ -146,7 +146,11 @@ func _on_body_entered(body: Node3D) -> void:
 	# =========================
 	# Damage
 	# =========================
-	if not body.is_on_mount:
+	# The mount only protects the player while it is actually there,
+	# not while it is already being dismounted.
+	var protected_by_mount: bool = body.is_on_mount and not body.is_dismounting
+
+	if not protected_by_mount:
 		player_health.take_damage()
 		Fusion.rpc(
 			body.sync_damage_visuals_rpc,
@@ -174,7 +178,7 @@ func _on_body_entered(body: Node3D) -> void:
 # Remove Mount
 # =========================
 func remove_mount(player: Node3D) -> void:
-	if player.is_on_mount:
+	if player.is_on_mount and not player.is_dismounting:
 		player.stop_mount()
 		AudioManager.play_sfx(AudioManager.MOUNT_EXPLOSION)
 
