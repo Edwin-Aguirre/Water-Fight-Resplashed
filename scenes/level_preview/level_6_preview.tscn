@@ -122,6 +122,7 @@ light_specular = 0.0
 shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
+directional_shadow_max_distance = 30.0
 
 [node name="Ground" parent="." unique_id=145104145 instance=ExtResource("3_q27tf")]
 model_type = 5

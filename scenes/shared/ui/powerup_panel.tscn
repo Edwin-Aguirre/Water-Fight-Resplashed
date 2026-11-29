@@ -14,25 +14,7 @@
 shader = ExtResource("1_d23y1")
 shader_parameter/blur_lod = 0.750000035625
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xaso6"]
-shader = ExtResource("1_d23y1")
-shader_parameter/blur_lod = 0.750000035625
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spl71"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.12941177, 0.11372549, 0.14509805, 0.60784316)
-draw_center = false
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.01
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dthg2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jpxp5"]
 shader = ExtResource("7_t8mdv")
@@ -79,10 +61,9 @@ offset_bottom = 325.0
 
 [node name="HeartPanel" type="Panel" parent="VBoxContainer" unique_id=1020582438]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_xaso6")
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dthg2")
 
 [node name="PowerupIcon" type="MarginContainer" parent="VBoxContainer/HeartPanel" unique_id=358233746]
 custom_minimum_size = Vector2(50, 0)
@@ -126,10 +107,9 @@ stretch_mode = 5
 
 [node name="WaterballoonPanel" type="Panel" parent="VBoxContainer" unique_id=780748334]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_xaso6")
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dthg2")
 
 [node name="PowerupIcon" type="MarginContainer" parent="VBoxContainer/WaterballoonPanel" unique_id=1377256212]
 custom_minimum_size = Vector2(50, 0)
@@ -173,10 +153,9 @@ stretch_mode = 5
 
 [node name="DumbellPanel" type="Panel" parent="VBoxContainer" unique_id=1414894770]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_xaso6")
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dthg2")
 
 [node name="PowerupIcon" type="MarginContainer" parent="VBoxContainer/DumbellPanel" unique_id=900482791]
 custom_minimum_size = Vector2(50, 0)
@@ -211,10 +190,9 @@ stretch_mode = 5
 
 [node name="WaterbottlePanel" type="Panel" parent="VBoxContainer" unique_id=2107214789]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_xaso6")
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dthg2")
 
 [node name="PowerupIcon" type="MarginContainer" parent="VBoxContainer/WaterbottlePanel" unique_id=946451600]
 custom_minimum_size = Vector2(50, 0)
@@ -249,10 +227,9 @@ stretch_mode = 5
 
 [node name="ShoesPanel" type="Panel" parent="VBoxContainer" unique_id=2102329079]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_xaso6")
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dthg2")
 
 [node name="PowerupIcon" type="MarginContainer" parent="VBoxContainer/ShoesPanel" unique_id=721768173]
 custom_minimum_size = Vector2(50, 0)
@@ -273,10 +250,9 @@ stretch_mode = 5
 
 [node name="ShieldPanel" type="Panel" parent="VBoxContainer" unique_id=1421402093]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_xaso6")
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_spl71")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_dthg2")
 
 [node name="PowerupIcon" type="MarginContainer" parent="VBoxContainer/ShieldPanel" unique_id=441068254]
 custom_minimum_size = Vector2(50, 0)

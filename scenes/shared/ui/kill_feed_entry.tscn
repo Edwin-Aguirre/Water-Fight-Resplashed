@@ -1,31 +1,12 @@
 [gd_scene format=3 uid="uid://irhtwfj4w4do"]
 
-[ext_resource type="Shader" uid="uid://cv4esbb6kfyyv" path="res://shaders/ui_blur.gdshader" id="1_dthg2"]
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_oi6bn"]
 [ext_resource type="Script" uid="uid://ctif8rop51atv" path="res://scripts/ui/kill_feed_entry.gd" id="2_wjilq"]
 [ext_resource type="Shader" uid="uid://2xg5ejyd3pe6" path="res://shaders/outline.gdshader" id="3_wjilq"]
 [ext_resource type="Texture2D" uid="uid://juxfms8cuqn2" path="res://sprites/player_icons/Red.png" id="4_6iv3a"]
 [ext_resource type="Texture2D" uid="uid://cksefef7yn3fg" path="res://sprites/powerup_icons/Water Balloon.png" id="5_w15du"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p3wel"]
-shader = ExtResource("1_dthg2")
-shader_parameter/blur_lod = 0.750000035625
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a3mn6"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.12941177, 0.11372549, 0.14509805, 0.60784316)
-draw_center = false
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-corner_detail = 20
-shadow_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
-shadow_offset = Vector2(0, 2)
-anti_aliasing_size = 0.01
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o8s4s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yen1t"]
 font = ExtResource("2_oi6bn")
@@ -42,13 +23,12 @@ shader_parameter/fade_progress = 1.0
 
 [node name="KillFeedEntry" type="Panel" unique_id=1155393528]
 texture_filter = 1
-material = SubResource("ShaderMaterial_p3wel")
 custom_minimum_size = Vector2(300, 50)
 offset_right = 300.0
 offset_bottom = 50.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_a3mn6")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_o8s4s")
 script = ExtResource("2_wjilq")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2132966230]

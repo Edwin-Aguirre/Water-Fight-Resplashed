@@ -121,6 +121,7 @@ light_specular = 0.0
 shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
+directional_shadow_max_distance = 30.0
 
 [node name="LevelBoundary" type="CSGBox3D" parent="." unique_id=1166350468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)

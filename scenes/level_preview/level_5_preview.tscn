@@ -123,6 +123,7 @@ light_specular = 0.0
 shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
+directional_shadow_max_distance = 30.0
 
 [node name="Ground" parent="." unique_id=145104145 instance=ExtResource("3_4ik3p")]
 model_type = 8
@@ -639,7 +640,7 @@ script = ExtResource("12_llukn")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="RedKoi2" type="PathFollow3D" parent="Koi" unique_id=1168215749]
-transform = Transform3D(-0.00029293686, 0, -0.999986, 0, 1, 0, 0.999986, 0, -0.00029293686, -7.700153, 0, -9.184012)
+transform = Transform3D(-0.0002929368, 0, -0.9999859, 0, 1, 0, 0.9999859, 0, -0.0002929368, -7.700153, 0, -9.184012)
 progress = 38.0
 rotation_mode = 2
 script = ExtResource("12_llukn")
@@ -657,7 +658,7 @@ script = ExtResource("12_llukn")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.08838129, -0.59935963, 0.040881157)
 
 [node name="OrangeKoi2" type="PathFollow3D" parent="Koi" unique_id=1401436616]
-transform = Transform3D(-0.00029293724, 0, -0.99998736, 0, 1, 0, 0.99998736, 0, -0.00029293724, 0.30014706, 0, -9.18167)
+transform = Transform3D(-0.0002929372, 0, -0.99998724, 0, 1, 0, 0.99998724, 0, -0.0002929372, 0.30014706, 0, -9.18167)
 progress = 46.0
 rotation_mode = 2
 script = ExtResource("12_llukn")

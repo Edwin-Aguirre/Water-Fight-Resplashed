@@ -134,11 +134,13 @@ func _update_selected_button() -> void:
 			button.disabled = false
 			button.modulate.a = 1.0
 			button._on_mouse_entered()
+			button.get_node("SubViewport").render_target_update_mode = SubViewport.UPDATE_ALWAYS
 			UIPopTween.pop_in(button)
 		else:
 			button.disabled = true
 			button.modulate.a = 0.5
 			button._on_mouse_exited()
+			button.get_node("SubViewport").render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 	var lobby = owner
 
