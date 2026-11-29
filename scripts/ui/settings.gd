@@ -392,9 +392,6 @@ func _on_toggle_ssil() -> void:
 func _on_toggle_vibration(enabled: bool) -> void:
 	SettingsManager.set_vibration_enabled(enabled)
 
-	print("Vibration Enabled: ", enabled)
-
-
 # =========================
 # Audio Slider Setup
 # =========================

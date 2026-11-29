@@ -46,9 +46,6 @@ func start_spectating() -> void:
 
 	_set_target(alive_players[0])
 
-	print("Spectator mode started. Camera target: ", alive_players[0].name)
-
-
 # =========================================================
 # Get Living Players
 # =========================================================
@@ -112,9 +109,6 @@ func spectate_next() -> void:
 
 	_set_target(alive_players[next_index])
 
-	print("Spectating next: ", alive_players[next_index].name)
-
-
 # =========================================================
 # Spectate Previous
 # =========================================================
@@ -142,9 +136,6 @@ func spectate_previous() -> void:
 		previous_index = alive_players.size() - 1
 
 	_set_target(alive_players[previous_index])
-
-	print("Spectating previous: ", alive_players[previous_index].name)
-
 
 # =========================================================
 # Spectator UI

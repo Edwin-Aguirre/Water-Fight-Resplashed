@@ -86,7 +86,6 @@ func _set_default_volumes() -> void:
 func toggle_mute() -> void:
 	is_muted = not is_muted
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), is_muted)
-	print("Audio: ", "MUTED" if is_muted else "UNMUTED")
 
 # =========================
 # Main Background Music
@@ -166,11 +165,9 @@ func pause_music(target_song: AudioStream) -> void:
 
 func resume_music(target_song: AudioStream) -> void:
 	if music_player.stream != target_song:
-		print("Resume failed: Different song is loaded.")
 		return
 
 	if not music_player.stream_paused:
-		print("Resume skipped: Music is not paused.")
 		return
 
 	# Restore playback from the paused position.

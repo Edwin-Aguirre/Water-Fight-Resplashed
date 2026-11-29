@@ -23,39 +23,18 @@ func _ready() -> void:
 	Fusion.register_broadcast_receiver(self)
 	Fusion.player_left.connect(_on_player_left)
 
-	print("=== GameManager Started ===")
-
 	# CLIENTS: Wait only for their own player to spawn.
 	if not Fusion.is_master_client():
-		print("GameManager: Waiting for local player...")
-
 		await _wait_for_local_player()
-
-		print("GameManager: Local player spawned.")
 
 		LoadingScreen.hide_loading_screen()
 
 		return
 
 	# HOST: Wait for everyone to spawn.
-	print("GameManager: Waiting for all players to spawn...")
-
 	await _wait_for_all_players()
 
-	print("GameManager: All players have spawned.")
-
 	LoadingScreen.hide_loading_screen()
-
-	var game_mode := get_game_mode()
-
-	if game_mode == 0:
-		print("FFA Match Started!")
-	elif game_mode == 1:
-		print("Team Deathmatch Match Started!")
-	elif game_mode == 2:
-		print("Capture the Flag Match Started!")
-	else:
-		print("Unknown Game Mode: ", game_mode)
 
 	match_started = true
 
@@ -72,16 +51,12 @@ func _wait_for_local_player() -> void:
 		await get_tree().process_frame
 
 
-func _on_player_left(player_id: int, is_inactive: bool) -> void:
+func _on_player_left(_player_id: int, is_inactive: bool) -> void:
 	if not Fusion.is_master_client():
 		return
 	
 	if is_inactive:
 		return
-	
-	print("================================")
-	print("PLAYER DISCONNECTED: ", player_id)
-	print("================================")
 	
 	await get_tree().process_frame
 	
@@ -93,13 +68,6 @@ func _wait_for_all_players() -> void:
 	while true:
 		var expected_player_count := get_expected_player_count()
 		var spawned_player_count := get_spawned_player_count()
-		
-		print(
-			"Waiting for players... Expected: ",
-			expected_player_count,
-			" | Spawned: ",
-			spawned_player_count
-		)
 		
 		if expected_player_count > 0 and spawned_player_count >= expected_player_count:
 			register_players()
@@ -142,24 +110,6 @@ func register_players() -> void:
 	for node in player_nodes:
 		if node is Player:
 			players.append(node)
-	
-	print("================================")
-	print("Players Registered: ", players.size())
-	
-	for player in players:
-		print(
-			" - ",
-			player.name,
-			" | ",
-			player.network_name,
-			" | Color Index: ",
-			player.network_icon,
-			" | Dead: ",
-			player.is_dead
-		)
-	
-	print("================================")
-
 
 func get_game_mode() -> int:
 	var room = Fusion.get_room()
@@ -192,8 +142,6 @@ func check_ffa_winner() -> void:
 		if not player.is_dead:
 			alive_players.append(player)
 	
-	print("FFA Alive Players: ", alive_players.size())
-	
 	if alive_players.size() == 1:
 		declare_ffa_winner(alive_players[0])
 
@@ -203,12 +151,6 @@ func declare_ffa_winner(winner: Player) -> void:
 		return
 	
 	match_over = true
-	
-	print("================================")
-	print("FFA WINNER: ", winner.network_name)
-	print("WINNER ICON: ", winner.network_icon)
-	print("PLAYER NODE: ", winner.name)
-	print("================================")
 	
 	Fusion.rpc(
 		show_match_result_rpc,
@@ -236,9 +178,6 @@ func check_team_deathmatch_winner() -> void:
 		if not alive_teams.has(team_id):
 			alive_teams.append(team_id)
 	
-	print("TDM Alive Players: ", alive_players.size())
-	print("TDM Alive Teams: ", alive_teams)
-	
 	# One team remains.
 	if alive_teams.size() == 1:
 		var winning_team := alive_teams[0]
@@ -259,11 +198,6 @@ func declare_team_winner(winner: Player, winning_team: int) -> void:
 		return
 	
 	match_over = true
-	
-	print("================================")
-	print("TDM WINNING TEAM ICON: ", winning_team)
-	print("TDM WINNING PLAYER: ", winner.network_name)
-	print("================================")
 	
 	Fusion.rpc(
 		show_match_result_rpc,
@@ -287,14 +221,6 @@ func declare_ctf_score(scoring_team: int, scoring_player_name: String) -> void:
 
 	var current_score: int = ctf_team_scores[scoring_team]
 
-	print("================================")
-	print("CTF SCORE!")
-	print("SCORING TEAM: ", scoring_team)
-	print("SCORING PLAYER: ", scoring_player_name)
-	print("TEAM SCORE: ", current_score, " / ", ctf_points_to_win)
-	print("ALL TEAM SCORES: ", ctf_team_scores)
-	print("================================")
-
 	# Send the scoring team and its new score.
 	Fusion.rpc(
 		update_ctf_score_rpc,
@@ -316,13 +242,6 @@ func update_ctf_score_rpc(
 ) -> void:
 	ctf_team_scores[scoring_team] = new_score
 
-	print(
-		"CTF SCORE RPC RECEIVED | Team: ",
-		scoring_team,
-		" | Score: ",
-		new_score
-	)
-
 	var flags := get_tree().get_nodes_in_group("CTFFlag")
 
 	for flag in flags:
@@ -334,12 +253,6 @@ func declare_ctf_winner(winning_team: int, winning_player_name: String) -> void:
 		return
 	
 	match_over = true
-	
-	print("================================")
-	print("CTF WINNER!")
-	print("WINNING TEAM: ", winning_team)
-	print("SCORING PLAYER: ", winning_player_name)
-	print("================================")
 	
 	Fusion.rpc(
 		show_match_result_rpc,

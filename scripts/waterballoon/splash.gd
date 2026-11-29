@@ -64,11 +64,9 @@ func _set_water_color() -> void:
 	if game_mode == 1 or game_mode == 2:
 
 		if tdm_water_material == null:
-			print("Splash: TDM water material is not assigned.")
 			return
 
 		if thrower_team < 0 or thrower_team >= PlayerData.player_options.size():
-			print("Splash: Invalid thrower team: ", thrower_team)
 			return
 
 		# Make a unique copy of the material
@@ -133,12 +131,6 @@ func _on_body_entered(body: Node3D) -> void:
 
 		# Block damage to teammates.
 		if thrower_team == body.network_icon:
-			print(
-				"Friendly fire blocked: Team ",
-				thrower_team,
-				" -> Team ",
-				body.network_icon
-			)
 			remove_mount(body)
 			InputManager.stop_controller_vibration()
 			return

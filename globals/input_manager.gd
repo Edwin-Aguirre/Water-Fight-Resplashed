@@ -87,13 +87,9 @@ func _set_device(device: InputDevice) -> void:
 
 	input_device_changed.emit()
 
-	print("Input device changed: ", InputDevice.keys()[device])
-
-
 # =========================
 # UI Focus
 # =========================
-
 func set_focus_target(control: Control) -> void:
 	focus_target = control
 
@@ -197,9 +193,6 @@ func vibrate_player(
 		strong,
 		duration
 	)
-
-	print("Starting vibration on controller: ", current_controller_id)
-
 
 func stop_controller_vibration() -> void:
 	var controllers := Input.get_connected_joypads()

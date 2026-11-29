@@ -1487,13 +1487,6 @@ func update_ctf_flag() -> void:
 			0.35
 		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
-		print(
-			"CTF FLAG ATTACHED | Player: ",
-			network_name,
-			" | Flag Team: ",
-			flag.team_id
-		)
-
 		return
 
 @rpc("any_peer", "call_local", "reliable")

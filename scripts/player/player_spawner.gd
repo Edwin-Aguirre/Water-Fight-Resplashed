@@ -97,11 +97,6 @@ func spawn_player_ffa(spawns: Array) -> Player:
 
 	current_ids.sort()
 
-	print("================================")
-	print("FFA SPAWNING")
-	print("My ID: ", my_id)
-	print("Sorted Room IDs: ", current_ids)
-
 	var assigned_index = current_ids.find(my_id)
 
 	if assigned_index == -1:
@@ -114,10 +109,6 @@ func spawn_player_ffa(spawns: Array) -> Player:
 	]
 	
 	var spawn_point = spawns[spawn_index]
-
-	print("FFA Spawn Index: ", spawn_index)
-	print("FFA Spawn Point: ", spawn_point.name)
-	print("================================")
 
 	var player = player_spawner.spawn(PLAYER)
 
@@ -154,11 +145,6 @@ func spawn_player_at_team_spawn(spawns: Array) -> Player:
 		""
 	)
 
-	print("================================")
-	print("TEAM GAME SPAWNING")
-	print("My Player ID: ", my_id)
-	print("Saved Human Assignments: ", assignments_text)
-
 	if assignments_text.is_empty():
 		push_error("No human spawn assignments were found!")
 		return null
@@ -190,10 +176,6 @@ func spawn_player_at_team_spawn(spawns: Array) -> Player:
 		return null
 
 	var spawn_point = spawns[spawn_index]
-
-	print("Team Spawn Index: ", spawn_index)
-	print("Team Spawn Point: ", spawn_point.name)
-	print("================================")
 
 	var player = player_spawner.spawn(PLAYER)
 
@@ -344,14 +326,6 @@ func spawn_bots() -> void:
 
 		bot.global_position = bot_spawn_point.global_position
 
-		print(
-			"FFA Bot ",
-			i,
-			" spawned at index ",
-			bot_spawn_index
-		)
-
-
 # ============================================================
 # TDM / CTF BOT SPAWNING
 # ============================================================
@@ -371,10 +345,6 @@ func spawn_bots_at_team_spawns(spawns: Array) -> void:
 		"bot_spawn_assignments",
 		""
 	)
-
-	print("================================")
-	print("TEAM BOT SPAWNING")
-	print("Saved Bot Assignments: ", assignments_text)
 
 	if assignments_text.is_empty():
 		push_error("No bot spawn assignments were found!")
@@ -436,22 +406,9 @@ func spawn_bots_at_team_spawns(spawns: Array) -> void:
 		bot.global_position = spawn_point.global_position
 		bot.ctf_respawn_position = spawn_point.global_position
 
-		print(
-			"Bot Index: ",
-			i,
-			" | Spawn Index: ",
-			spawn_index,
-			" | Spawn Point: ",
-			spawn_point.name
-		)
-
-	print("================================")
-
-
 # ============================================================
 # DESPAWN
 # ============================================================
-
 func despawn_player() -> void:
 	var player = get_tree().get_first_node_in_group("Player")
 
@@ -462,11 +419,9 @@ func despawn_player() -> void:
 
 	Fusion.disconnect_from_photon()
 
-
 # ============================================================
 # CTF FLAGS
 # ============================================================
-
 func setup_ctf_flags() -> void:
 	var room = Fusion.get_room()
 
@@ -490,13 +445,11 @@ func setup_ctf_flags() -> void:
 				flag.visible = false
 				flag.set_flag_active(false)
 
-		print("CTF flags hidden because game mode is not CTF.")
 		return
 
 	# ========================================================
 	# CTF
 	# ========================================================
-
 	var team_ids_text: String = room.custom_properties.get(
 		"ctf_team_ids",
 		""
@@ -514,15 +467,9 @@ func setup_ctf_flags() -> void:
 
 	var team_ids: Array = parsed
 
-	print("================================")
-	print("SETTING UP CTF FLAGS")
-	print("CTF Teams: ", team_ids)
-	print("CTF Flags: ", flags.size())
-
 	# ========================================================
 	# Assign team colors to flags
 	# ========================================================
-
 	for i in range(flags.size()):
 		var flag = flags[i]
 
@@ -537,16 +484,6 @@ func setup_ctf_flags() -> void:
 		flag.update_appearance()
 		flag.visible = true
 		flag.set_flag_active(true)
-
-		print(
-			"CTF Flag ",
-			i,
-			" assigned to team color index ",
-			flag.team_id
-		)
-
-	print("================================")
-
 
 func get_expected_player_count() -> int:
 	var room = Fusion.get_room()
@@ -581,13 +518,10 @@ func play_level_gameplay_music() -> void:
 			AudioManager.play_music(AudioManager.LEVEL5)
 		"level_6":
 			AudioManager.play_music(AudioManager.LEVEL6)
-		_:
-			print("Gameplay music skipped for scene: ", scene_name)
 
 # ============================================================
 # WAIT FOR HUMAN PLAYERS
 # ============================================================
-
 func wait_for_human_players_then_spawn_bots() -> void:
 	if not Fusion.is_master_client():
 		return
@@ -617,7 +551,6 @@ func wait_for_human_players_then_spawn_bots() -> void:
 			return
 
 		if not Fusion.is_master_client():
-			print("[BOT SPAWNING] Master Client changed. Aborting.")
 			return
 
 		var expected_players: int = room.players.size()
@@ -630,7 +563,6 @@ func wait_for_human_players_then_spawn_bots() -> void:
 			
 			return
 
-		# Print progress once per second.
 		if wait_elapsed >= 1.0:
 			wait_elapsed = 0.0
 
