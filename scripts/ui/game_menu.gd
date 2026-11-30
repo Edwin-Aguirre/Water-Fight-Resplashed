@@ -30,9 +30,11 @@ func _toggle_menu() -> void:
 			return
 
 	if visible:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		InputManager.gameplay_input_enabled = true
 		UIPopTween.pop_out(self)
 	else:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		InputManager.gameplay_input_enabled = false
 		InputManager.set_focus_target(back_to_game_button)
 		UIPopTween.pop_in(self)

@@ -8,6 +8,7 @@ const BOT = preload("uid://deab81abqryk")
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	play_level_gameplay_music()
 
 	var lobbies = get_tree().get_nodes_in_group("Lobby")

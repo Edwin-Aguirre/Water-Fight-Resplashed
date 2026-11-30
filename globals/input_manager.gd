@@ -29,17 +29,14 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.pressed and not event.is_echo():
 			_set_device(InputDevice.KEYBOARD_MOUSE)
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	elif event is InputEventMouseButton:
 		if event.pressed:
 			_set_device(InputDevice.KEYBOARD_MOUSE)
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	elif event is InputEventMouseMotion:
 		if event.relative.length_squared() > 0.0:
 			_set_device(InputDevice.KEYBOARD_MOUSE)
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	elif event is InputEventJoypadButton:
 		if event.pressed:

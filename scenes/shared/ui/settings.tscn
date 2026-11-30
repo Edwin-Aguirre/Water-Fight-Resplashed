@@ -27,6 +27,8 @@
 [ext_resource type="Texture2D" uid="uid://0m6gjiin2osy" path="res://sprites/input_icons/controller/xbox_rb.png" id="20_kfsbr"]
 [ext_resource type="Script" uid="uid://cb04l8e2qcrbd" path="res://scripts/ui/ui_scroll.gd" id="20_ro18p"]
 [ext_resource type="Texture2D" uid="uid://cunrwbdig4q5i" path="res://sprites/input_icons/controller/playstation_trigger_r1.png" id="21_8yeso"]
+[ext_resource type="Texture2D" uid="uid://dc2e08p53y71i" path="res://sprites/input_icons/keyboard/keyboard_arrow_left.png" id="22_x8wpn"]
+[ext_resource type="Texture2D" uid="uid://dobfkpan8jc7p" path="res://sprites/input_icons/keyboard/keyboard_arrow_right.png" id="25_pcp26"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w0wix"]
 shader = ExtResource("1_ao6hw")
@@ -1402,7 +1404,7 @@ size_flags_horizontal = 3
 texture = ExtResource("11_o7fkr")
 stretch_mode = 3
 script = ExtResource("6_o7fkr")
-keyboard_texture = ExtResource("11_o7fkr")
+keyboard_texture = ExtResource("22_x8wpn")
 xbox_texture = ExtResource("18_t2o5v")
 playstation_texture = ExtResource("19_7wqr1")
 
@@ -1441,7 +1443,7 @@ size_flags_horizontal = 3
 texture = ExtResource("11_o7fkr")
 stretch_mode = 3
 script = ExtResource("6_o7fkr")
-keyboard_texture = ExtResource("11_o7fkr")
+keyboard_texture = ExtResource("25_pcp26")
 xbox_texture = ExtResource("20_kfsbr")
 playstation_texture = ExtResource("21_8yeso")
 
