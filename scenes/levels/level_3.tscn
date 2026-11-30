@@ -63,11 +63,13 @@ background_color = Color(0.16470589, 0.23137255, 0.2901961, 1)
 sky = SubResource("Sky_7o3do")
 ambient_light_source = 2
 ambient_light_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
+ambient_light_energy = 0.5
 tonemap_mode = 2
 ssao_enabled = true
-ssil_enabled = true
-glow_enabled = true
+ssao_radius = 0.25
+ssao_intensity = 16.0
 glow_intensity = 1.0
+adjustment_enabled = true
 
 [node name="Level 3" type="Node3D" unique_id=1684458348]
 script = ExtResource("1_josfm")
@@ -117,8 +119,10 @@ environment = SubResource("Environment_22mqa")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=624693361]
 transform = Transform3D(0.8660254, -0.43301272, 0.25, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.4330127, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 directional_shadow_max_distance = 30.0

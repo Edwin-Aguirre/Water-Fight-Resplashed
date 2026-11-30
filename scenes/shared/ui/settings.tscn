@@ -797,6 +797,7 @@ theme_override_colors/button_checked_color = Color(0.3529412, 0.77254903, 0.8078
 button_pressed = true
 
 [node name="SSIL" type="Panel" parent="Panel/ContentMarginContainer/Video/VideoScrollContainer/MarginContainer/Content" unique_id=813982058]
+visible = false
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3

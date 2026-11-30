@@ -46,9 +46,12 @@ background_color = Color(0.95686275, 0.7294118, 0.47843137, 1)
 sky = SubResource("Sky_sdqcg")
 ambient_light_source = 2
 ambient_light_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
+ambient_light_energy = 0.5
 tonemap_mode = 2
 ssao_enabled = true
-ssil_enabled = true
+ssao_radius = 0.25
+ssao_intensity = 16.0
+adjustment_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oe0wt"]
 vertex_color_use_as_albedo = true
@@ -258,8 +261,10 @@ environment = SubResource("Environment_sm3sa")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=705351611]
 transform = Transform3D(0.8660254, -0.43301272, 0.25, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.4330127, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 directional_shadow_max_distance = 30.0

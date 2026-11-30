@@ -23,5 +23,5 @@ void vertex() {
 
 void fragment() {
 	// COLOR contains MagicaVoxel's baked vertex colors
-	ALBEDO = pow(COLOR.rgb, vec3(2.2));
+	ALBEDO = COLOR.rgb;
 }

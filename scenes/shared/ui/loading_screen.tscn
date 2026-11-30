@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://fcps2rvv3rtg" path="res://scripts/ui/loading_screen.gd" id="1_3ovni"]
 [ext_resource type="Shader" uid="uid://cg3yrefgeuooh" path="res://shaders/stripe.gdshader" id="1_fdm3x"]
 [ext_resource type="FontFile" uid="uid://bptmtpcuac04" path="res://fonts/BoldPixels.ttf" id="2_3ovni"]
-[ext_resource type="Material" uid="uid://c55aemfie53tf" path="res://materials/main.tres" id="3_ejmf5"]
 [ext_resource type="Script" uid="uid://3ok6uhdu8yf1" path="res://addons/MagicaVoxel_Importer_with_Extensions/framed_mesh_instance.gd" id="4_x7ky6"]
 [ext_resource type="MeshLibrary" uid="uid://h65vvtwcv2cd" path="res://models/shared/environment/Splash.vox" id="5_8hus4"]
 
@@ -19,6 +18,15 @@ shader_parameter/color_b = Color(0.20392157, 0.3882353, 0.4627451, 1)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_7waqd"]
 viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fdm3x"]
+transparency = 1
+diffuse_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(1, 1, 1, 0.49803922)
+stencil_flags = 2
+stencil_outline_thickness = 0.073
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jyqe3"]
 vertex_color_use_as_albedo = true
@@ -49,9 +57,12 @@ background_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
 sky = SubResource("Sky_bqb0e")
 ambient_light_source = 2
 ambient_light_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
+ambient_light_energy = 0.5
 tonemap_mode = 2
 ssao_enabled = true
-ssil_enabled = true
+ssao_radius = 0.25
+ssao_intensity = 16.0
+adjustment_enabled = true
 
 [sub_resource type="Animation" id="Animation_ie8rv"]
 length = 0.001
@@ -176,7 +187,7 @@ outline_size = 8
 
 [node name="Splash" type="MeshInstance3D" parent="SubViewport" unique_id=2140486089]
 transform = Transform3D(10, 0, 0, 0, 5, 0, 0, 0, 10, 0, -2.3, 0)
-material_override = ExtResource("3_ejmf5")
+material_override = SubResource("StandardMaterial3D_fdm3x")
 transparency = 0.5
 mesh = SubResource("ArrayMesh_rynow")
 script = ExtResource("4_x7ky6")
@@ -188,8 +199,10 @@ environment = SubResource("Environment_wcmeo")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" unique_id=62098848]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 

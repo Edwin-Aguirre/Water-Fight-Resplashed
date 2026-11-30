@@ -13,6 +13,15 @@ effect = ExtResource("2_16r5p")
 max_stacks = 2
 metadata/_custom_type_script = "uid://c1q3ncnotj7aw"
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p2eh7"]
+transparency = 1
+diffuse_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(1, 1, 1, 0.49803922)
+stencil_flags = 2
+stencil_outline_thickness = 0.073
+
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fv8g1"]
 points = PackedVector3Array(-0.1, 0, -0.10000979, -0.1, 0, -1.9580126e-05, -0.1, 0.1, -0.2, -9.790063e-06, 0, -0.2, -9.790063e-06, 0, 0.10000001, -0.1, 0.1, 0.10000001, -0.1, 0.59999996, -0.2, 0.09998042, 0, -0.2, 0.09998042, 0, 0.10000001, -0.1, 0.59999996, 0.10000001, -0.1, 0.7, -0.10000979, -9.790063e-06, 0.7, -0.2, 0.20000002, 0, -0.10000979, 0.20000002, 0.1, -0.2, 0.20000002, 0, -1.9580126e-05, 0.20000002, 0.1, 0.10000001, -9.790063e-06, 0.7, 0.10000001, -0.1, 0.7, -1.9580126e-05, -9.790063e-06, 0.8, -0.10000979, 0.09998042, 0.7, -0.2, 0.20000002, 0.59999996, -0.2, 0.20000002, 0.59999996, 0.10000001, 0.09998042, 0.7, 0.10000001, -9.790063e-06, 0.8, -1.9580126e-05, 0.09998042, 0.8, -0.10000979, 0.20000002, 0.7, -0.10000979, 0.20000002, 0.7, -1.9580126e-05, 0.09998042, 0.8, -1.9580126e-05)
 
@@ -20,6 +29,7 @@ points = PackedVector3Array(-0.1, 0, -0.10000979, -0.1, 0, -1.9580126e-05, -0.1,
 powerup = SubResource("Resource_246kx")
 
 [node name="MeshInstance3D" parent="." index="0" unique_id=31950036]
+material_override = SubResource("StandardMaterial3D_p2eh7")
 transparency = 0.25
 mesh = ExtResource("3_16r5p")
 

@@ -21,6 +21,6 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = pow(COLOR.rgb, vec3(2.2)); // Use vertex color as the grass color
+	ALBEDO = COLOR.rgb; // Use vertex color as the grass color
 
 }

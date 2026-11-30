@@ -46,6 +46,8 @@ func show_result(
 
 	UIPopTween.pop_in(self)
 	_focus_return_lobby_button.call_deferred()
+	if InputManager.current_device == InputManager.InputDevice.KEYBOARD_MOUSE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _focus_return_lobby_button() -> void:
