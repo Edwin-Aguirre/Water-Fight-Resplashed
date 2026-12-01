@@ -3,6 +3,7 @@ entry_symbol = "fusion_init"
 compatibility_minimum = "4.6"
 
 [libraries]
+web.release.wasm32 = "bin/libfusion.web.template_release.wasm32.nothreads.release.so"
 windows.editor.x86_64 = "bin/libfusion.windows.editor.x86_64.release.dll"
 windows.debug.x86_64 = "bin/libfusion.windows.template_debug.x86_64.release.dll"
 windows.release.x86_64 = "bin/libfusion.windows.template_release.x86_64.release.dll"

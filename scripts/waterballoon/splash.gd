@@ -78,6 +78,8 @@ func _set_water_color() -> void:
 
 		# Apply the team color.
 		material.albedo_color = team_color
+		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		material.albedo_color.a = 0.5
 
 		# Apply the unique material to this splash.
 		water_mesh.material_override = material

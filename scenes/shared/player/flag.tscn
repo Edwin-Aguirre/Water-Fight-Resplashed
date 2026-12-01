@@ -91,7 +91,9 @@ metadata/_stencil_owned = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emklj"]
 next_pass = SubResource("StandardMaterial3D_qoj0g")
+transparency = 1
 diffuse_mode = 2
+albedo_color = Color(1, 1, 1, 0.49803922)
 stencil_mode = 2
 stencil_flags = 2
 stencil_color = Color(0.12941177, 0.11372549, 0.14509805, 1)
