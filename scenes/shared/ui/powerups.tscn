@@ -62,9 +62,12 @@ background_color = Color(0.16078432, 0.40784314, 0.2901961, 1)
 sky = SubResource("Sky_5mawj")
 ambient_light_source = 2
 ambient_light_color = Color(0.7647059, 0.7647059, 0.7647059, 1)
+ambient_light_energy = 0.5
 tonemap_mode = 2
 ssao_enabled = true
-ssil_enabled = true
+ssao_radius = 0.25
+ssao_intensity = 16.0
+adjustment_enabled = true
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_8yeso"]
 viewport_path = NodePath("Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon/Icon/SubViewport")
@@ -248,8 +251,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Heart/MarginContainer/Heart/Icon/SubViewport" unique_id=740805137]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
@@ -312,8 +317,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterballoon/MarginContainer/Waterballoon/Icon/SubViewport" unique_id=505266693]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
@@ -375,8 +382,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shoes/MarginContainer/Shoes/Icon/SubViewport" unique_id=19059728]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
@@ -438,8 +447,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Shield/MarginContainer/Shield/Icon/SubViewport" unique_id=680904346]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
@@ -501,8 +512,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Dumbell/MarginContainer/Dumbell/Icon/SubViewport" unique_id=1276028389]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
@@ -564,8 +577,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Waterbottle/MarginContainer/Waterbottle/Icon/SubViewport" unique_id=1315378876]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
@@ -656,8 +671,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Car/MarginContainer/Car/Icon/SubViewport" unique_id=1819146718]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
@@ -719,8 +736,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/ShoppingCart/MarginContainer/ShoppingCart/Icon/SubViewport" unique_id=2000004426]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
@@ -782,8 +801,10 @@ size = 1.5
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Panel/ContentMarginContainer/Powerups/ScrollContainer/MarginContainer/Content/Snail/MarginContainer/Snail/Icon/SubViewport" unique_id=827149559]
 transform = Transform3D(0.8660254, -0.43301272, 0.24999999, 0, 0.49999997, 0.86602545, -0.5, -0.75, 0.43301266, 0, 0, 0)
+light_energy = 0.5
 light_specular = 0.0
 shadow_enabled = true
+shadow_opacity = 0.9
 directional_shadow_mode = 1
 directional_shadow_split_1 = 0.007
 
